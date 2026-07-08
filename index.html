@@ -48,10 +48,6 @@ h1 {
 .toggle:hover {
   color: #fff;
 }
-.toggle.rotated {
-  transform: rotate(90deg);
-  display: inline-block;
-}
 .folder {
   color: #dcdcaa;
   cursor: pointer;
@@ -93,14 +89,6 @@ h1 {
 .search-box input::placeholder {
   color: #808080;
 }
-.match {
-  background: #6a5c00;
-  border-radius: 2px;
-  padding: 0 1px;
-}
-.highlight {
-  background: #5a3e00;
-}
 </style>
 </head>
 <body>
@@ -113,6 +101,7 @@ h1 {
     <span class="toggle" onclick="toggleNode(event)">▼</span>
     <span class="folder">📁 Maths-Riquet-Commun</span>
     <ul class="expanded">
+      <li class="file"><span class="file-icon">📄</span> -Lisez-moi.md</li>
       <li class="dir">
         <span class="toggle" onclick="toggleNode(event)">▶</span>
         <span class="folder">📁 1EDS</span>
@@ -1558,699 +1547,46 @@ h1 {
       </li>
       <li class="dir">
         <span class="toggle" onclick="toggleNode(event)">▶</span>
-        <span class="folder">📁 TEDS</span>
+        <span class="folder">📁 Automatismes</span>
         <ul class="collapsed">
+        <li class="file"><span class="file-icon">📄</span> -AutomaTEX.URL</li>
+        <li class="dir"><span class="folder">📁 1EDS Automatismes Diaporama + CodiMD [Eric]</span></li>
+        <li class="file"><span class="file-icon">📄</span> 1OB Automatisme questions flash [Anne].doc</li>
+        <li class="dir"><span class="folder">📁 1STI2D 202509 Doc [Emma]</span></li>
+        <li class="dir"><span class="folder">📁 1STI2D HACHETTE Automatismes Calao (complet)</span></li>
+        <li class="file"><span class="file-icon">📄</span> 1STI2D Livret automatismes v2.docx</li>
+        <li class="file"><span class="file-icon">📄</span> 1STI2D Livret automatismes v2.pdf</li>
+        <li class="dir"><span class="folder">📁 1STI2D Livret_Automatismes ac-Rennes</span></li>
         <li class="dir">
           <span class="toggle" onclick="toggleNode(event)">▶</span>
-          <span class="folder">📁 BV - Cours R22 - Evaluations - Progression</span>
+          <span class="folder">📁 1ère - HATIER - Automatismes</span>
           <ul class="collapsed">
-          <li class="dir">
-            <span class="toggle" onclick="toggleNode(event)">▶</span>
-            <span class="folder">📁 00 Evaluations flash</span>
-            <ul class="collapsed">
-            <li class="dir">
-              <span class="toggle" onclick="toggleNode(event)">▶</span>
-              <span class="folder">📁 QF - années précédentes</span>
-              <ul class="collapsed">
-              <li class="file"><span class="file-icon">📄</span> R21 QF 01 - ArithGéo et récurrence.odt</li>
-              <li class="file"><span class="file-icon">📄</span> R21 QF 01 - ArithGéo et récurrence.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> R21 QF 02 - Dérivation composée et tangente.odt</li>
-              <li class="file"><span class="file-icon">📄</span> R21 QF 02 - Dérivation composée et tangente.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> R21 QF 03 - Limite d&#x27;une suite.odt</li>
-              <li class="file"><span class="file-icon">📄</span> R21 QF 03 - Limite d&#x27;une suite.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> R21 QF 04 - Suite monotone bornée.odt</li>
-              <li class="file"><span class="file-icon">📄</span> R21 QF 04 - Suite monotone bornée.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> R21 QF 05 - Limite d&#x27;une fonction composée &amp; factorielle.odt</li>
-              <li class="file"><span class="file-icon">📄</span> R21 QF 05 - Limite d&#x27;une fonction composée &amp; factorielle.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> R22 QF 01 - Révision et arithgéo.odt</li>
-              <li class="file"><span class="file-icon">📄</span> R22 QF 01 - Révision et arithgéo.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> R22 QF 02 - Récurrence et Dérivation.odt</li>
-              <li class="file"><span class="file-icon">📄</span> R22 QF 02 - Récurrence et Dérivation.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> R22 QF 03 - Dérivation composée et tangente.odt</li>
-              <li class="file"><span class="file-icon">📄</span> R22 QF 03 - Dérivation composée et tangente.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> R22 QF 04 - Loi binomiale.odt</li>
-              <li class="file"><span class="file-icon">📄</span> R22 QF 04 - Loi binomiale.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> R22 QF 05 Sections.odt</li>
-              <li class="file"><span class="file-icon">📄</span> R22 QF 05 Sections.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> R22 QF 06 Equation cartésienne d&#x27;un plan.odt</li>
-              <li class="file"><span class="file-icon">📄</span> R22 QF 06 Equation cartésienne d&#x27;un plan.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> R22 QF 07 eq cart vers repr para &amp; croissances comparées.odt</li>
-              <li class="file"><span class="file-icon">📄</span> R22 QF 07 eq cart vers repr para &amp; croissances comparées.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> R22 QF 08 - Un peu de ln.odt</li>
-              <li class="file"><span class="file-icon">📄</span> R22 QF 08 - Un peu de ln.pdf</li>
-              </ul>
-            </li>
-            <li class="file"><span class="file-icon">📄</span> R23 QF 01 - Révision et arithgéo.odt</li>
-            <li class="file"><span class="file-icon">📄</span> R23 QF 01 - Révision et arithgéo.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> R23 QF 02 - Récurrence et dérivation.odt</li>
-            <li class="file"><span class="file-icon">📄</span> R23 QF 02 - Récurrence et dérivation.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> R23 QF 03 - Dérivation composée et tangente.odt</li>
-            <li class="file"><span class="file-icon">📄</span> R23 QF 03 - Dérivation composée et tangente.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> R23 QF 04 - Primitive.odt</li>
-            <li class="file"><span class="file-icon">📄</span> R23 QF 04 - Primitive.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> R23 QF 05 - formule primitive - equadiff .odt</li>
-            <li class="file"><span class="file-icon">📄</span> R23 QF 05 - formule primitive - equadiff .pdf</li>
-            <li class="file"><span class="file-icon">📄</span> R23 QF 06 Dénombrement.odt</li>
-            <li class="file"><span class="file-icon">📄</span> R23 QF 06 Dénombrement.pdf</li>
-            </ul>
-          </li>
-          <li class="dir">
-            <span class="toggle" onclick="toggleNode(event)">▶</span>
-            <span class="folder">📁 00 Evaluations multi-chapitres</span>
-            <ul class="collapsed">
-            <li class="file"><span class="file-icon">📄</span> Evaluation limites suites - dérivation - binomiale.odt</li>
-            <li class="file"><span class="file-icon">📄</span> Evaluation limites suites - dérivation - binomiale.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> R22 Evaluation Binomiale - Section.odt</li>
-            <li class="file"><span class="file-icon">📄</span> R22 Evaluation Binomiale - Section.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> R23 Evaluation limites suites.odt</li>
-            <li class="file"><span class="file-icon">📄</span> R23 Evaluation limites suites.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> Révisions  limites dérivation binomiale.odt</li>
-            <li class="file"><span class="file-icon">📄</span> Révisions  limites dérivation binomiale.pdf</li>
-            </ul>
-          </li>
-          <li class="dir">
-            <span class="toggle" onclick="toggleNode(event)">▶</span>
-            <span class="folder">📁 01 Recurrence et suites</span>
-            <ul class="collapsed">
-            <li class="file"><span class="file-icon">📄</span> 00 Suites et récurrence - Cours élèves.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 00 Suites et récurrence - Cours élèves.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 00 Suites et récurrence - Cours.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 00 Suites et récurrence - Cours.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 01 Rappels 1ère.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 01 Rappels 1ère.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 01 Rappels suites géo et arith.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 01 Rappels suites géo et arith.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 02 hérédité &amp; conjecture.ggb</li>
-            <li class="file"><span class="file-icon">📄</span> 02 hérédité &amp; conjecture.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 02 hérédité &amp; conjecture.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 03 DM suites monotone et fonction croissante.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 03 DM suites monotone et fonction croissante.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 03 suites monotone et fonction croissante.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 03 suites monotone et fonction croissante.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 04 R21 évaluation.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 04 R21 évaluation.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 04 R22 évaluation v1 - Guide de correction.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 04 R22 évaluation v1 - Guide de correction.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 04 R22 évaluation v1.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 04 R22 évaluation v1.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 04 R22 évaluation v2.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 04 R22 évaluation v2.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 04 R23 évaluation v1.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 04 R23 évaluation v1.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 04 R23 évaluation v2.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 04 R23 évaluation v2.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 05 R22 Term Spé - DM 01 - Récurrence.pdf</li>
-            <li class="dir">
-              <span class="toggle" onclick="toggleNode(event)">▶</span>
-              <span class="folder">📁 Annexes</span>
-              <ul class="collapsed">
-              <li class="file"><span class="file-icon">📄</span> 01 Découpe d&#x27;un cercle.ggb</li>
-              </ul>
-            </li>
-            <li class="file"><span class="file-icon">📄</span> Exos pour le jeudi 21 septembre.odt</li>
-            <li class="file"><span class="file-icon">📄</span> Exos pour le jeudi 21 septembre.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> Exos récurrence et égalité.odt</li>
-            <li class="file"><span class="file-icon">📄</span> Exos récurrence et égalité.pdf</li>
-            <li class="dir">
-              <span class="toggle" onclick="toggleNode(event)">▶</span>
-              <span class="folder">📁 TP info - TD</span>
-              <ul class="collapsed">
-              <li class="file"><span class="file-icon">📄</span> 00 tangente et hérédité.odt</li>
-              <li class="file"><span class="file-icon">📄</span> 00 tangente et hérédité.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> 00 tangente et récurrence.odt</li>
-              <li class="file"><span class="file-icon">📄</span> 00 tangente et récurrence.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> 03 Suite et algo - boucles pour et tant que.odt</li>
-              <li class="file"><span class="file-icon">📄</span> 03 Suite et algo - boucles pour et tant que.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> 04 TP 1 - somme des carrés - tableur et récurrence.odt</li>
-              <li class="file"><span class="file-icon">📄</span> 04 TP 1 - somme des carrés - tableur et récurrence.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> 06 representation et variation u_(n+1)=f(u_n).odt</li>
-              <li class="file"><span class="file-icon">📄</span> 06 representation et variation u_(n+1)=f(u_n).pdf</li>
-              <li class="file"><span class="file-icon">📄</span> Hérédité &amp; conjecture + preuve.odt</li>
-              <li class="file"><span class="file-icon">📄</span> Hérédité &amp; conjecture + preuve.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> hérédité &amp; conjecture + preuve.ggb</li>
-              </ul>
-            </li>
-            <li class="dir">
-              <span class="toggle" onclick="toggleNode(event)">▶</span>
-              <span class="folder">📁 TS</span>
-              <ul class="collapsed">
-              <li class="file"><span class="file-icon">📄</span> 00 cours Suites et récurrence.odt</li>
-              <li class="file"><span class="file-icon">📄</span> 00 cours Suites et récurrence.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> 01 Rappels suites géo et arith.odt</li>
-              <li class="file"><span class="file-icon">📄</span> 01 Rappels suites géo et arith.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> 02 Initiation au raisonnement par récurrence.odt</li>
-              <li class="file"><span class="file-icon">📄</span> 02 Initiation au raisonnement par récurrence.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> 03 Boucle POUR.odt</li>
-              <li class="file"><span class="file-icon">📄</span> 03 Boucle POUR.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> 03 DM1 (1).alg</li>
-              <li class="file"><span class="file-icon">📄</span> 03 DM1 Récurrence - CN - CS.odt</li>
-              <li class="file"><span class="file-icon">📄</span> 03 DM1 Récurrence - CN - CS.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> 04 DM stes arith &amp; géom.odt</li>
-              <li class="file"><span class="file-icon">📄</span> 04 DM stes arith &amp; géom.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> 04 algo éval exo n°3.alg</li>
-              <li class="file"><span class="file-icon">📄</span> 05 suite complexe arithmético-géométrique.odt</li>
-              <li class="file"><span class="file-icon">📄</span> 05 suite complexe arithmético-géométrique.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> 10 suite croissante non majorée DM.odt</li>
-              <li class="file"><span class="file-icon">📄</span> 10 suite croissante non majorée DM.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> 11 Approfondissement.odt</li>
-              <li class="file"><span class="file-icon">📄</span> 11 Approfondissement.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> 2011 2012 évaluation Suites et récurrence.odt</li>
-              <li class="file"><span class="file-icon">📄</span> 2011 2012 évaluation Suites et récurrence.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> 2012 2013 Evaluation récurrence absents.doc</li>
-              <li class="file"><span class="file-icon">📄</span> 2012 2013 Evaluation récurrence absents.odt</li>
-              <li class="file"><span class="file-icon">📄</span> 2012 2013 Evaluation récurrence absents.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> 2012 2013 Retravail évaluation suites et récurrence.doc</li>
-              <li class="file"><span class="file-icon">📄</span> 2012 2013 évaluation récurrence absents.odt</li>
-              <li class="file"><span class="file-icon">📄</span> 2012 2013 évaluation récurrence absents.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> 2012 2013 évaluation récurrence corrigé.odt</li>
-              <li class="file"><span class="file-icon">📄</span> 2012 2013 évaluation récurrence corrigé.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> 2012 2013 évaluation récurrence.odt</li>
-              <li class="file"><span class="file-icon">📄</span> 2012 2013 évaluation récurrence.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> 2013 05 30 Amérique du nord.odt</li>
-              <li class="file"><span class="file-icon">📄</span> 2013 05 30 Amérique du nord.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> 2013 2014 Evaluation récurrence texte.odt</li>
-              <li class="file"><span class="file-icon">📄</span> 2013 2014 Evaluation récurrence texte.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> 2013 2014 Evaluation récurrence.odt</li>
-              <li class="file"><span class="file-icon">📄</span> 2013 2014 évaluation récurrence absents 2.odt</li>
-              <li class="file"><span class="file-icon">📄</span> 2013 2014 évaluation récurrence absents 2.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> 2013 2014 évaluation récurrence absents.odt</li>
-              <li class="file"><span class="file-icon">📄</span> 2013 2014 évaluation récurrence absents.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> 2013 2014 repésentation graphique &amp; algorithme.odt</li>
-              <li class="file"><span class="file-icon">📄</span> 2013 2014 repésentation graphique &amp; algorithme.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> 2014 2015 évaluation récurrence.odt</li>
-              <li class="file"><span class="file-icon">📄</span> 2014 2015 évaluation récurrence.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> 2015 2016 évaluation récurrence.odt</li>
-              <li class="file"><span class="file-icon">📄</span> 2015 2016 évaluation récurrence.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> 2016 2017 évaluation récurrence. &amp; trigo ratt.odt</li>
-              <li class="file"><span class="file-icon">📄</span> 2016 2017 évaluation récurrence. &amp; trigo ratt.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> 2016 2017 évaluation récurrence. &amp; trigo.odt</li>
-              <li class="file"><span class="file-icon">📄</span> 2016 2017 évaluation récurrence. &amp; trigo.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> 2017 2018 évaluation récurrence.odt</li>
-              <li class="file"><span class="file-icon">📄</span> 2017 2018 évaluation récurrence.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> 2017 TD suite et récurrence - Corrigé.odt</li>
-              <li class="file"><span class="file-icon">📄</span> 2017 TD suite et récurrence - Corrigé.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> Algo éval exo n°3.odt</li>
-              <li class="file"><span class="file-icon">📄</span> DM démonstration par récurrence.doc</li>
-              <li class="file"><span class="file-icon">📄</span> Escargot.ggb</li>
-              <li class="file"><span class="file-icon">📄</span> Rattrapage exo 3.odt</li>
-              <li class="file"><span class="file-icon">📄</span> Rattrapage exo 3.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> Révision suite et récurrence - corrigé exo 3.odt</li>
-              <li class="file"><span class="file-icon">📄</span> Révision suite et récurrence - corrigé exo 3.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> Suite de Héron TD algo.odt</li>
-              <li class="file"><span class="file-icon">📄</span> Suite de Héron TD algo.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> Suite de Héron.odt</li>
-              <li class="file"><span class="file-icon">📄</span> Suite définie implicitement.ggb</li>
-              <li class="file"><span class="file-icon">📄</span> Suite définie implicitement.odt</li>
-              <li class="file"><span class="file-icon">📄</span> Suite définie implicitement.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> Suites adjacentes.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> Suites arithmético-géométriques.doc</li>
-              <li class="file"><span class="file-icon">📄</span> TD 16 oct .odt</li>
-              <li class="file"><span class="file-icon">📄</span> TD 16 oct .pdf</li>
-              <li class="file"><span class="file-icon">📄</span> TD 17 oct .odt</li>
-              <li class="file"><span class="file-icon">📄</span> TD 17 oct .pdf</li>
-              <li class="file"><span class="file-icon">📄</span> TD 2016 Limites et série harmonique.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> algo éval exo n°3.txt</li>
-              <li class="file"><span class="file-icon">📄</span> récurrence et fonction n°1.ggb</li>
-              <li class="file"><span class="file-icon">📄</span> u²÷(u+v) et v²÷(u+v) .odt</li>
-              <li class="file"><span class="file-icon">📄</span> u²÷(u+v) et v²÷(u+v) .pdf</li>
-              </ul>
-            </li>
-            <li class="file"><span class="file-icon">📄</span> {4fbca53c-e8d6-4170-819b-eed2a2066c5e}.tmp</li>
-            </ul>
-          </li>
-          <li class="dir">
-            <span class="toggle" onclick="toggleNode(event)">▶</span>
-            <span class="folder">📁 02 Révision fonctions</span>
-            <ul class="collapsed">
-            <li class="file"><span class="file-icon">📄</span> 01 Rappel Dérivation.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 01 Rappel Dérivation.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 02 Cours Fonction composée et dérivation.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 02 Cours Fonction composée et dérivation.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> HP &amp; Ackermann.odt</li>
-            <li class="file"><span class="file-icon">📄</span> HP &amp; Ackermann.pdf</li>
-            </ul>
-          </li>
-          <li class="dir">
-            <span class="toggle" onclick="toggleNode(event)">▶</span>
-            <span class="folder">📁 03 Limites d&#x27;une suite</span>
-            <ul class="collapsed">
-            <li class="file"><span class="file-icon">📄</span> 00 Cours élèves.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 00 Cours élèves.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 00 Cours.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 00 Cours.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 00 Exemples cours.ggb</li>
-            <li class="file"><span class="file-icon">📄</span> 01 Annexe - suites et outils numériques.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 01 Annexe - suites et outils numériques.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 02 Outils Python - suites &amp; seuils.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 02 Outils Python - suites &amp; seuils.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 03 Outils Python - suites &amp; seuils.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 03 Outils Python - suites &amp; seuils.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 04 Outils Python - approfondissements.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 04 Outils Python - approfondissements.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 05 Exo suite monotone bornée 1.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 05 Exo suite monotone bornée 1.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 06 Exo suite monotone bornée 2.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 06 Exo suite monotone bornée 2.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 07 Limite et continuite.ggb</li>
-            <li class="file"><span class="file-icon">📄</span> 07 Limite et continuité.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 07 Limite et continuité.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 08 Exos - méthodes variées.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 08 Exos - méthodes variées.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> R22 - Evaluation limites d&#x27;une suite - corrigé.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> R22 - Evaluation limites d&#x27;une suite.odt</li>
-            <li class="file"><span class="file-icon">📄</span> R22 - Evaluation limites d&#x27;une suite.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> Révisions  limites dérivation - Corrigé.odt</li>
-            <li class="file"><span class="file-icon">📄</span> Révisions  limites dérivation - Corrigé.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> Révisions  limites dérivation.odt</li>
-            <li class="file"><span class="file-icon">📄</span> Révisions  limites dérivation.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> TD suite harmonique et autre.odt</li>
-            <li class="file"><span class="file-icon">📄</span> TD suite harmonique et autre.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> limite et variations d&#x27;une suite géométrique.ggb</li>
-            </ul>
-          </li>
-          <li class="dir">
-            <span class="toggle" onclick="toggleNode(event)">▶</span>
-            <span class="folder">📁 04 Loi binomiale</span>
-            <ul class="collapsed">
-            <li class="file"><span class="file-icon">📄</span> 00 Junior et Sibor.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 00 Junior et Sibor.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 00 Le chien de monsieur Thiers.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 00 Le chien de monsieur Thiers.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 00 Sibor.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 00 Sibor.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 02 Cours loi binomiale.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 02 Cours loi binomiale.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 02 Factorielle d&#x27;un nombre.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 02 Factorielle d&#x27;un nombre.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 03 Exos loi binomiale.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 03 Exos loi binomiale.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 04 Synthèse loi binomiale.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 04 Synthèse loi binomiale.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 05 Révisions binomiale et coeff.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 05 Révisions binomiale et coeff.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 06 R23 binomiale et coeff bin - Rattrapage.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 06 R23 binomiale et coeff bin - Rattrapage.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 06 R23 binomiale et coeff bin.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 06 R23 binomiale et coeff bin.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> Exo supp - Julia.odt</li>
-            <li class="file"><span class="file-icon">📄</span> Exo supp - Julia.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> Propriété de la variance et de l&#x27;espérance.odt</li>
-            <li class="file"><span class="file-icon">📄</span> Propriété de la variance et de l&#x27;espérance.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> n°83 et 84 page 423.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> n°95 page 425.pdf</li>
-            </ul>
-          </li>
-          <li class="dir">
-            <span class="toggle" onclick="toggleNode(event)">▶</span>
-            <span class="folder">📁 05 Limites d&#x27;une fonction</span>
-            <ul class="collapsed">
-            <li class="file"><span class="file-icon">📄</span> 01 Cours.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 01 Cours.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> a+1 sur x-b.ggb</li>
-            <li class="file"><span class="file-icon">📄</span> discontinue - 2.ggb</li>
-            <li class="file"><span class="file-icon">📄</span> discontinue.ggb</li>
-            </ul>
-          </li>
-          <li class="dir">
-            <span class="toggle" onclick="toggleNode(event)">▶</span>
-            <span class="folder">📁 06 Espace - configurations</span>
-            <ul class="collapsed">
-            <li class="file"><span class="file-icon">📄</span> 00 Cours.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 00 Cours.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 02 Reprise.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 02 Reprise.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 05 Calcul d&#x27;angle dans un pavé droit - Raccourci.lnk</li>
-            <li class="file"><span class="file-icon">📄</span> 05 repère orthonormé 3 - Raccourci.lnk</li>
-            <li class="file"><span class="file-icon">📄</span> 05 trois plans concourants - Raccourci.lnk</li>
-            <li class="file"><span class="file-icon">📄</span> 10 Cours PS produit scalaire.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 10 Cours PS produit scalaire.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 20 BAC Am-Nord 30 mai 2014.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 20 ex 4 NK mars 2014.pdf</li>
-            <li class="dir">
-              <span class="toggle" onclick="toggleNode(event)">▶</span>
-              <span class="folder">📁 Argonautica</span>
-              <ul class="collapsed">
-              <li class="file"><span class="file-icon">📄</span> Argonautica 1.g3w</li>
-              <li class="file"><span class="file-icon">📄</span> Argonautica 2009.ppt</li>
-              <li class="file"><span class="file-icon">📄</span> Argonautica.doc</li>
-              </ul>
-            </li>
-            <li class="dir">
-              <span class="toggle" onclick="toggleNode(event)">▶</span>
-              <span class="folder">📁 Constructions</span>
-              <ul class="collapsed">
-              <li class="file"><span class="file-icon">📄</span> 01 Section de cubes et d&#x27;une pyramide 1.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> 02 Section de cubes et d&#x27;une pyramide.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> 03 Section de cubes et d&#x27;une pyramide.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> 04 Zones éclairées.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> Entrainement section 1.ggb</li>
-              <li class="file"><span class="file-icon">📄</span> Entrainement section 2.ggb</li>
-              <li class="file"><span class="file-icon">📄</span> Entrainement section 3.ggb</li>
-              </ul>
-            </li>
-            <li class="file"><span class="file-icon">📄</span> Des programmes.odt</li>
-            <li class="file"><span class="file-icon">📄</span> Des programmes.pdf</li>
-            <li class="dir">
-              <span class="toggle" onclick="toggleNode(event)">▶</span>
-              <span class="folder">📁 Evaluations</span>
-              <ul class="collapsed">
-              <li class="dir">
-                <span class="toggle" onclick="toggleNode(event)">▶</span>
-                <span class="folder">📁 Anciens programmes</span>
-                <ul class="collapsed">
-                <li class="file"><span class="file-icon">📄</span> 11 évaluation 2013 ex1.odt</li>
-                <li class="file"><span class="file-icon">📄</span> 11 évaluation 2013 ex1.pdf</li>
-                <li class="file"><span class="file-icon">📄</span> 11 évaluation 2013 figures.doc</li>
-                <li class="file"><span class="file-icon">📄</span> 11 évaluation 2013 figures.pdf</li>
-                <li class="file"><span class="file-icon">📄</span> 11 évaluation 2013.odt</li>
-                <li class="file"><span class="file-icon">📄</span> 11 évaluation 2013.pdf</li>
-                <li class="file"><span class="file-icon">📄</span> 12 évaluation 2015 rattrapage.ggb</li>
-                <li class="file"><span class="file-icon">📄</span> 12 évaluation 2015.ggb</li>
-                <li class="file"><span class="file-icon">📄</span> 12 évaluation 2015.odt</li>
-                <li class="file"><span class="file-icon">📄</span> 12 évaluation 2015.pdf</li>
-                <li class="file"><span class="file-icon">📄</span> 13 Evaluation 2018.ggb</li>
-                <li class="file"><span class="file-icon">📄</span> 13 évaluation 2018.odt</li>
-                <li class="file"><span class="file-icon">📄</span> 13 évaluation 2018.pdf</li>
-                <li class="file"><span class="file-icon">📄</span> 13 évaluation courte 2015 rattrapage.odt</li>
-                <li class="file"><span class="file-icon">📄</span> 13 évaluation courte 2015 rattrapage.pdf</li>
-                <li class="file"><span class="file-icon">📄</span> 13 évaluation courte 2015 sujet A.odt</li>
-                <li class="file"><span class="file-icon">📄</span> 13 évaluation courte 2015 sujet A.pdf</li>
-                <li class="file"><span class="file-icon">📄</span> 13 évaluation courte 2015 sujet B.odt</li>
-                <li class="file"><span class="file-icon">📄</span> 13 évaluation courte 2015 sujet B.pdf</li>
-                <li class="file"><span class="file-icon">📄</span> 15 - ds2Espace mm.odt</li>
-                <li class="file"><span class="file-icon">📄</span> 20 annale .odt</li>
-                <li class="file"><span class="file-icon">📄</span> 20 annale .pdf</li>
-                </ul>
-              </li>
-              <li class="file"><span class="file-icon">📄</span> Pavé droit.ggb</li>
-              <li class="file"><span class="file-icon">📄</span> Pyramide.ggb</li>
-              <li class="file"><span class="file-icon">📄</span> R21 Evaluation 2021 v2.ggb</li>
-              <li class="file"><span class="file-icon">📄</span> R21 évaluation courte v1.odt</li>
-              <li class="file"><span class="file-icon">📄</span> R21 évaluation courte v1.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> R21 évaluation courte v2.odt</li>
-              <li class="file"><span class="file-icon">📄</span> R21 évaluation courte v2.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> R22 Entrainement.odt</li>
-              <li class="file"><span class="file-icon">📄</span> R22 Entrainement.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> R22 évaluation partie 1.odt</li>
-              <li class="file"><span class="file-icon">📄</span> R22 évaluation partie 1.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> R22 évaluation rattrapage.odt</li>
-              <li class="file"><span class="file-icon">📄</span> R22 évaluation rattrapage.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> R22 rattrapage.ggb</li>
-              <li class="file"><span class="file-icon">📄</span> R23 évaluation.odt</li>
-              <li class="file"><span class="file-icon">📄</span> R23 évaluation.pdf</li>
-              <li class="file"><span class="file-icon">📄</span> R23.ggb</li>
-              </ul>
-            </li>
-            <li class="file"><span class="file-icon">📄</span> Metropole septembre 2021.odt</li>
-            <li class="file"><span class="file-icon">📄</span> Metropole septembre 2021.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> Plans de coordonnées.ggb</li>
-            <li class="file"><span class="file-icon">📄</span> Plans et intersections.ggb</li>
-            <li class="file"><span class="file-icon">📄</span> PositionsRelativesEspace - Raccourci.lnk</li>
-            <li class="file"><span class="file-icon">📄</span> Repère orthogonal.ggb</li>
-            </ul>
-          </li>
-          <li class="dir">
-            <span class="toggle" onclick="toggleNode(event)">▶</span>
-            <span class="folder">📁 07 TVI et fonctions convexes</span>
-            <ul class="collapsed">
-            <li class="file"><span class="file-icon">📄</span> 01 Cours TVI et fonctions convexes.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 01 Cours TVI et fonctions convexes.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 02 TVI exemples.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 02 TVI exemples.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 03 Exos TVI et Convexité v2.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 03 Exos TVI et Convexité v2.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 03 Exos TVI et Convexité.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 03 Exos TVI et Convexité.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 04 TP info TVI et Convexité.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 04 TP info TVI et Convexité.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 10 R21 Evaluation convexité - v1 corrigé.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 10 R21 Evaluation convexité - v1 corrigé.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 10 R21 Evaluation convexité - v1.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 10 R21 Evaluation convexité - v1.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 10 R21 Evaluation convexité - v2.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 10 R21 Evaluation convexité - v2.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 10 R22 Evaluation TVI et convexité - rattrapage.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 10 R22 Evaluation TVI et convexité - rattrapage.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 10 R22 Evaluation convexité - v1.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 10 R22 Evaluation convexité - v1.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 10 R23 Evaluation TVI et convexité - corrigé.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 10 R23 Evaluation TVI et convexité - rattrapage.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 10 R23 Evaluation TVI et convexité - rattrapage.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 10 R23 Evaluation TVI et convexité.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 10 R23 Evaluation TVI et convexité.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> Découverte point d&#x27;inflexion.ggb</li>
-            <li class="file"><span class="file-icon">📄</span> Dichotomie.py</li>
-            <li class="file"><span class="file-icon">📄</span> R22 évaluation n°1.ggb</li>
-            <li class="file"><span class="file-icon">📄</span> Une fonction continue pas dérivable.ggb</li>
-            <li class="file"><span class="file-icon">📄</span> des fonctions pas continues.ggb</li>
-            </ul>
-          </li>
-          <li class="dir">
-            <span class="toggle" onclick="toggleNode(event)">▶</span>
-            <span class="folder">📁 08 Fonction ln</span>
-            <ul class="collapsed">
-            <li class="file"><span class="file-icon">📄</span> 00 Fonctions logarithmes.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 00 Fonctions logarithmes.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 01 Dérivée de ln.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 01 Dérivée de ln.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 01 Première propriété de ln version courte.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 01 Première propriété de ln version courte.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 02 Première propriété de ln.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 02 Première propriété de ln.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 03 Annexe 1 Inéquations prog géom.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 03 Annexe 1 Inéquations prog géom.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 03 tangente et progression géométrique.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 03 tangente et progression géométrique.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 04 Activité d&#x27;attente - primitives et découverte.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 04 inéquations progression et parité corrigé.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 05 TD - Algo de Briggs.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 05 TD - Algo de Briggs.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 05 TD - Algo de Briggs.py</li>
-            <li class="file"><span class="file-icon">📄</span> 06 Eval ln - prop alg v1.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 06 Eval ln - prop alg v1.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 06 Eval ln - prop alg v2.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 06 Eval ln - prop alg v2.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 06 Eval ln 2023 - v1.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 06 Eval ln 2023 - v1.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 06 Eval ln 2023 - v2.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 06 Eval ln 2023 - v2.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 07 DM ln et TVI.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 07 DM ln et TVI.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 08 Eval ln et TVI et corrigé.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 08 Eval ln et TVI et corrigé.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 08 Metropole 2013.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 08 Metropole 2013.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 09 - ln qq questions flash corrigé.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 09 - ln qq questions flash corrigé.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 09 - ln qq questions flash.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 09 - ln qq questions flash.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 10 Courbe ln 2.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 10 Courbe ln 2.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 2018 Fin ln sous forme de TD.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 2018 Fin ln sous forme de TD.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> AS nov 2017.ggb</li>
-            <li class="file"><span class="file-icon">📄</span> AS nov 2017.odt</li>
-            <li class="file"><span class="file-icon">📄</span> AS nov 2017.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> Musique - Raccourci.lnk</li>
-            <li class="file"><span class="file-icon">📄</span> animation exp vers ln.ggb</li>
-            </ul>
-          </li>
-          <li class="dir">
-            <span class="toggle" onclick="toggleNode(event)">▶</span>
-            <span class="folder">📁 09 Primitives et équadiff</span>
-            <ul class="collapsed">
-            <li class="file"><span class="file-icon">📄</span> 00 Primitives et Equadiff - Cours.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 00 Primitives et Equadiff - Cours.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 01 Méthode d&#x27;Euler TP 2.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 01 Méthode d&#x27;Euler TP 2.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 01 Méthode d&#x27;Euler TP.ggb</li>
-            <li class="file"><span class="file-icon">📄</span> 01 Méthode d&#x27;Euler TP.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 01 Méthode d&#x27;Euler TP.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 01 Méthode d&#x27;Euler TP.py</li>
-            <li class="file"><span class="file-icon">📄</span> 02 Primitives et Equadiff - Eval R21 &amp; R22.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 02 Primitives et Equadiff - Eval R21 &amp; R22.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 02 Primitives et Equadiff - Eval R21 - v2.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 02 Primitives et Equadiff - Eval R21 - v2.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 02 Primitives et Equadiff - Eval R21.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 02 Primitives et Equadiff - Eval R21.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 02 Primitives et Equadiff - Eval R22.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 02 Primitives et Equadiff - Eval R22.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 02 Primitives et Equadiff - Eval R23 - Corrigé.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 02 Primitives et Equadiff - Eval R23 v1.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 02 Primitives et Equadiff - Eval R23 v1.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 02 Primitives et Equadiff - Eval R23 v2.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 02 Primitives et Equadiff - Eval R23 v2.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 03 Les exercices du 1er tableau.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 03 Les exercices du 1er tableau.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 04 Activité d&#x27;attente - primitives et découverte.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 04 Activité d&#x27;attente - primitives et découverte.pdf</li>
-            </ul>
-          </li>
-          <li class="dir">
-            <span class="toggle" onclick="toggleNode(event)">▶</span>
-            <span class="folder">📁 10 Dénombrement</span>
-            <ul class="collapsed">
-            <li class="file"><span class="file-icon">📄</span> 00 Dénombrement - Cours.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 00 Dénombrement - Cours.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 01 Dénombrement - Exos.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 01 Dénombrement - Exos.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 02 Dénombrement  - Evaluation R21 - 8 piques.ggb</li>
-            <li class="file"><span class="file-icon">📄</span> 02 Dénombrement - Evaluation R21 - v2.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 02 Dénombrement - Evaluation R21 - v2.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 02 Dénombrement - Evaluation R21.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 02 Dénombrement - Evaluation R21.pdf</li>
-            </ul>
-          </li>
-          <li class="dir">
-            <span class="toggle" onclick="toggleNode(event)">▶</span>
-            <span class="folder">📁 11 Calcul intégral</span>
-            <ul class="collapsed">
-            <li class="file"><span class="file-icon">📄</span> 00 Cours élève.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 00 Cours élève.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 00 Integrale de g moins f v2.ggb</li>
-            <li class="file"><span class="file-icon">📄</span> 00 Integrale de g moins f.ggb</li>
-            <li class="file"><span class="file-icon">📄</span> 00 TD 2017.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 00 TD 2017.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 00 TD 2018 - réponses.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 00 TD 2018 - réponses.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 00 TD 2018.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 00 TD 2018.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 00 plan du cours.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 00 plan du cours.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 01 Intégrale et minimum d&#x27;une aire.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 01 Intégrale et minimum d&#x27;une aire.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 01 Minimum d&#x27;une aire.ggb</li>
-            <li class="file"><span class="file-icon">📄</span> 02 Fiche de reprise - entrainement.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 02 Fiche de reprise - entrainement.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 03 Théorème fondamental - preuve.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 03 Théorème fondamental - preuve.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 03 th fondamental.ggb</li>
-            <li class="file"><span class="file-icon">📄</span> 04 Approche probabiliste d&#x27;une intégrale.doc</li>
-            <li class="file"><span class="file-icon">📄</span> 04 Approche probabiliste sans l&#x27;intégration par parties.doc</li>
-            <li class="file"><span class="file-icon">📄</span> 04 Approche probabiliste sans l&#x27;intégration par parties.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 04 Courbe de Gauss - aire par approche probabiliste - version courte.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 04 Courbe de Gauss - aire par approche probabiliste - version courte.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 04 Courbe de Gauss - aire par approche probabiliste.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 04 Courbe de Gauss - aire par approche probabiliste.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 04 Lien F - f.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 04 Lien F - f.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 05 Méthode des rectangles sous la parabole TP - version courte.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 05 Méthode des rectangles sous la parabole TP - version courte.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 05 Méthode des rectangles sous la parabole TP.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 05 Méthode des rectangles sous la parabole TP.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 05 Rectangles sous la parabole dessins.doc</li>
-            <li class="file"><span class="file-icon">📄</span> 05 Rectangles sous la parabole dessins.ggb</li>
-            <li class="file"><span class="file-icon">📄</span> 05 Rectangles sous la parabole dessins.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 06 TD suites et intégrales - encadrement.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 06 TD suites et intégrales - encadrement.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 06 Valeur moyenne et Chasles.doc</li>
-            <li class="file"><span class="file-icon">📄</span> 06 Valeur moyenne et Chasles.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 07 Centre de gravité d&#x27;une plaque homogène.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 07 Centre de gravité d&#x27;une plaque homogène.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 10 Evaluation 2011.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 10 Evaluation 2011.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 10 Evaluation 2013.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 10 Evaluation 2013.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 10 Evaluation 2014 - AH.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 10 Evaluation 2014 version entrainement.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 10 Evaluation 2014 version entrainement.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 10 Evaluation 2014.ggb</li>
-            <li class="file"><span class="file-icon">📄</span> 10 Evaluation 2014.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 10 Evaluation 2014.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 10 Evaluation 2015 corrigé.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 10 Evaluation 2015 corrigé.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 10 Evaluation 2015.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 10 Evaluation 2015.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 10 Evaluation 2016.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 10 Evaluation 2016.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 10 Evaluation 2017.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 10 Evaluation 2017.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 10 Evaluation 2018.ggb</li>
-            <li class="file"><span class="file-icon">📄</span> 10 Evaluation 2018.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 10 Evaluation 2018.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 10 Evaluation 2023.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 10 Evaluation 2023.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 10 Evaluation 2024 - Rattrapage.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 10 Evaluation 2024 - Rattrapage.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 10 Evaluation 2024.ggb</li>
-            <li class="file"><span class="file-icon">📄</span> 10 Evaluation 2024.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 10 Evaluation 2024.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 15 Fiche d&#x27;entrainement 2018 solutions.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 15 Fiche d&#x27;entrainement 2018 solutions.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 15 Fiche d&#x27;entrainement 2018.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 15 Fiche d&#x27;entrainement 2018.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> Fiche entrainement - IPP dans le n°1doc.doc</li>
-            <li class="file"><span class="file-icon">📄</span> Fiche entrainement - n°1 et n°2.doc</li>
-            <li class="file"><span class="file-icon">📄</span> Intégrale par la méthode des rectangles.pdf</li>
-            </ul>
-          </li>
-          <li class="dir">
-            <span class="toggle" onclick="toggleNode(event)">▶</span>
-            <span class="folder">📁 12 Trigonométrie</span>
-            <ul class="collapsed">
-            <li class="file"><span class="file-icon">📄</span> 01 Cours trigonometrie.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 01 Cours trigonometrie.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 01 Enroulement de l&#x27;axe.ggb</li>
-            <li class="file"><span class="file-icon">📄</span> 02 Définition sin et cos.ggb</li>
-            <li class="file"><span class="file-icon">📄</span> 02 mesures principales.odt</li>
-            <li class="file"><span class="file-icon">📄</span> Cercles repérés.odt</li>
-            <li class="file"><span class="file-icon">📄</span> Lignes trigo.ggb</li>
-            <li class="file"><span class="file-icon">📄</span> Valeurs particulières.ggb</li>
-            <li class="file"><span class="file-icon">📄</span> courbe cosinus.ggb</li>
-            <li class="file"><span class="file-icon">📄</span> courbe sinus.ggb</li>
-            <li class="file"><span class="file-icon">📄</span> formule d&#x27;addition.ggb</li>
-            </ul>
-          </li>
-          <li class="dir">
-            <span class="toggle" onclick="toggleNode(event)">▶</span>
-            <span class="folder">📁 13 Somme de variables aléatoires</span>
-            <ul class="collapsed">
-            <li class="file"><span class="file-icon">📄</span> 01 Cours Variance - Ecart type.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 01 Cours Variance - Ecart type.pdf</li>
-            </ul>
-          </li>
-          <li class="dir">
-            <span class="toggle" onclick="toggleNode(event)">▶</span>
-            <span class="folder">📁 14 Loi de concentration et loi des grands nombres</span>
-            <ul class="collapsed">
-            <li class="file"><span class="file-icon">📄</span> 01 Cours YM.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> 01 Cours.odt</li>
-            <li class="file"><span class="file-icon">📄</span> 01 Cours.pdf</li>
-            </ul>
-          </li>
-          <li class="dir">
-            <span class="toggle" onclick="toggleNode(event)">▶</span>
-            <span class="folder">📁 15 Python</span>
-            <ul class="collapsed">
-            <li class="file"><span class="file-icon">📄</span> Listes python - version eds.odt</li>
-            <li class="file"><span class="file-icon">📄</span> Listes python - version eds.pdf</li>
-            <li class="file"><span class="file-icon">📄</span> Listes python.pdf</li>
-            </ul>
-          </li>
-          <li class="file"><span class="file-icon">📄</span> R21 - Progression EDS v2.odt</li>
-          <li class="file"><span class="file-icon">📄</span> R21 - Progression EDS v2.pdf</li>
+          <li class="dir"><span class="folder">📁 Hatier_Maths1re_Fiches_Automatismes</span></li>
           </ul>
         </li>
+        <li class="file"><span class="file-icon">📄</span> 1re Éléa Automatismes MathALÉA.URL</li>
+        <li class="file"><span class="file-icon">📄</span> 1re QCM CodiMD.URL</li>
+        <li class="file"><span class="file-icon">📄</span> 1re QCM CodiMD.pdf</li>
+        <li class="file"><span class="file-icon">📄</span> 2019-Educsol-RA19_Lycee_GT_2-1_MATH_Automatismes_1163842.pdf</li>
+        <li class="file"><span class="file-icon">📄</span> 2de &amp; 1re 2019-Educsol-MATH_Automatismes_1163842.pdf</li>
+        <li class="file"><span class="file-icon">📄</span> 2de &amp; 1re QCM H5P sur mathsbidouille [JL].URL</li>
         <li class="dir">
           <span class="toggle" onclick="toggleNode(event)">▶</span>
-          <span class="folder">📁 BV - Oral 2nd groupe</span>
+          <span class="folder">📁 2de Automatismes Diaporama [Eric]</span>
           <ul class="collapsed">
-          <li class="file"><span class="file-icon">📄</span> Sujet A.odt</li>
-          <li class="file"><span class="file-icon">📄</span> Sujet A.pdf</li>
-          <li class="file"><span class="file-icon">📄</span> Sujet B.odt</li>
-          <li class="file"><span class="file-icon">📄</span> Sujet B.pdf</li>
-          <li class="file"><span class="file-icon">📄</span> Sujet C.odt</li>
-          <li class="file"><span class="file-icon">📄</span> Sujet C.pdf</li>
-          <li class="file"><span class="file-icon">📄</span> Sujet D.odt</li>
-          <li class="file"><span class="file-icon">📄</span> Sujet D.pdf</li>
-          <li class="file"><span class="file-icon">📄</span> Sujet E.odt</li>
-          <li class="file"><span class="file-icon">📄</span> Sujet E.pdf</li>
-          <li class="file"><span class="file-icon">📄</span> Sujet F.odt</li>
-          <li class="file"><span class="file-icon">📄</span> Sujet F.pdf</li>
+          <li class="file"><span class="file-icon">📄</span> Automatismes (1).pptx</li>
+          <li class="file"><span class="file-icon">📄</span> Automatismes (2).pptx</li>
+          <li class="file"><span class="file-icon">📄</span> Automatismes (3).pptx</li>
+          <li class="file"><span class="file-icon">📄</span> Automatismes (4).pptx</li>
+          <li class="file"><span class="file-icon">📄</span> Automatismes (5).pptx</li>
+          <li class="file"><span class="file-icon">📄</span> Automatismes CodiMD .url</li>
           </ul>
         </li>
+        <li class="file"><span class="file-icon">📄</span> 2de Éléa Automatismes MathALÉA.URL</li>
         </ul>
       </li>
+      <li class="file"><span class="file-icon">📄</span> Google-Drive-Maths@lyceeriquet.URL</li>
+      <li class="dir"><span class="folder">📁 TEDS</span></li>
       <li class="dir">
         <span class="toggle" onclick="toggleNode(event)">▶</span>
         <span class="folder">📁 TSTI2D</span>
@@ -2998,7 +2334,6 @@ function toggleNode(event) {
   }
 }
 
-// Click on folder name also toggles
 document.querySelectorAll('.folder').forEach(folder => {
   folder.addEventListener('click', function(e) {
     const li = this.parentElement;
@@ -3011,7 +2346,6 @@ function filterTree() {
   const query = document.getElementById('search').value.toLowerCase();
   const allLis = document.querySelectorAll('.tree li');
   
-  // Reset all
   allLis.forEach(li => {
     li.style.display = '';
     const spans = li.querySelectorAll('span:not(.toggle):not(.folder):not(.file-icon)');
@@ -3021,7 +2355,6 @@ function filterTree() {
   });
   
   if (!query) {
-    // Re-collapse all except root
     document.querySelectorAll('.tree ul').forEach(ul => {
       ul.classList.remove('expanded');
       ul.classList.add('collapsed');
@@ -3037,14 +2370,12 @@ function filterTree() {
     return;
   }
   
-  // Show all first
   document.querySelectorAll('.tree ul').forEach(ul => {
     ul.classList.remove('collapsed');
     ul.classList.add('expanded');
   });
   document.querySelectorAll('.toggle').forEach(t => t.textContent = '▼');
   
-  // Hide non-matching
   allLis.forEach(li => {
     const text = li.textContent.toLowerCase();
     if (!text.includes(query)) {
