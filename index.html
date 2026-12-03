@@ -89,9 +89,46 @@ h1 {
 .search-box input::placeholder {
   color: #808080;
 }
+.pages-publiees {
+  background: #252526;
+  border: 1px solid #333;
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.pages-publiees h2 {
+  color: #569cd6;
+  font-size: 1.05em;
+  margin-bottom: 6px;
+}
+.pages-publiees .niveau {
+  color: #dcdcaa;
+  margin-top: 4px;
+}
+.pages-publiees ul {
+  list-style: none;
+  padding-left: 20px;
+}
+.pages-publiees a {
+  color: #4ec9b0;
+  text-decoration: none;
+}
+.pages-publiees a:hover {
+  text-decoration: underline;
+}
 </style>
 </head>
 <body>
+<section class="pages-publiees">
+  <h2>🌐 Pages publiées</h2>
+  <div class="niveau">📁 1STI</div>
+  <ul>
+    <li>📄 <a href="1STI/Cours/1STI_Ch03_Trigo/1STI_Ch03_DS1B_Trigo.html">Chapitre III — Trigonométrie : DS1 sujet B</a></li>
+    <li>📄 <a href="1STI/Cours/1STI_Ch05_Deg2/1STI_Ch05_Activite-preparatoire_Deg2.html">Chapitre V — Degré 2 : activité préparatoire</a></li>
+  </ul>
+</section>
 <h1>📂 Arborescence de Maths-Riquet-Commun</h1>
 <div class="search-box">
   <input type="text" id="search" placeholder="🔍 Filtrer..." oninput="filterTree()">
