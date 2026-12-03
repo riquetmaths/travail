@@ -14,4 +14,4 @@ Chaque page propose « Afficher le corrigé » et « PDF » ; ajouter `?corrige`
 ## Organisation
 
 - Les dossiers reprennent l'arborescence du dépôt de travail (`1STI/Cours/…`) ; seuls les `.html` produits par les `.qmd` (Quarto) sont publiés ici.
-- `Font/` : polices partagées par toutes les pages (Source Sans 3, TeX Gyre Schola Math, α de Garamond-Math, DejaVu Sans Mono). Chaque page cherche d'abord la police installée, puis `Font/` à côté d'elle et dans les dossiers parents (jusqu'à 3 niveaux), sinon les polices habituelles du navigateur. Un seul dossier `Font/` à la racine suffit donc : ne pas le déplacer.
+- `Font/` : polices partagées par toutes les pages (Source Sans 3, TeX Gyre Schola Math, α de Garamond-Math, 𝒮 de STIX Two Math, DejaVu Sans Mono). Chaque page cherche d'abord la police installée, puis `Font/` à côté d'elle et dans les dossiers parents (jusqu'à 3 niveaux), sinon les polices habituelles du navigateur. Un seul dossier `Font/` à la racine suffit donc : ne pas le déplacer.

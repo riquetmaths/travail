@@ -611,9 +611,11 @@ font-size: 1.08em;
     ["Source Sans 3", "Source Sans 3 Bold", "SourceSans3-Bold", "SourceSans3-Bold", 700, "normal"],
     ["Source Sans 3", "Source Sans 3 Bold Italic", "SourceSans3-BoldIt", "SourceSans3-BoldIt", 700, "italic"],
     /* Maths : TeX Gyre Schola Math, sauf α pris dans Garamond-Math (agrandi 115 %),
-       plus distinct du a. Les deux règles forment une seule famille « Maths Schola ». */
+       plus distinct du a, et 𝒮 (ensemble des solutions) pris dans STIX Two Math,
+       comme dans les .typ. Ces règles forment une seule famille « Maths Schola ». */
     ["Maths Schola", "TeX Gyre Schola Math", "TeXGyreScholaMath-Regular", "texgyreschola-math", 400, "normal"],
     ["Maths Schola", "Garamond-Math", "Garamond-Math", "Garamond-Math", 400, "normal", "unicode-range: U+03B1, U+1D6FC; size-adjust: 115%;"],
+    ["Maths Schola", "STIX Two Math", "STIXTwoMath-Regular", "STIXTwoMath-Regular", 400, "normal", "unicode-range: U+1D4AE;"],
     ["DejaVu Sans Mono", "DejaVu Sans Mono", "DejaVuSansMono", "DejaVuSansMono", 400, "normal"]
   ];
   const css = faces.map(function (f) {
