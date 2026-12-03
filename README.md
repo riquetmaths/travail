@@ -6,8 +6,6 @@ Site publié : **https://riquetmaths.github.io/travail/**
 
 ### 1STI
 
-- Chapitre III — Trigonométrie : DS1 sujet B
-  https://riquetmaths.github.io/travail/1STI/Cours/1STI_Ch03_Trigo/1STI_Ch03_DS1B_Trigo.html
 - Chapitre V — Degré 2 : activité préparatoire
   https://riquetmaths.github.io/travail/1STI/Cours/1STI_Ch05_Deg2/1STI_Ch05_Activite-preparatoire_Deg2.html
 
