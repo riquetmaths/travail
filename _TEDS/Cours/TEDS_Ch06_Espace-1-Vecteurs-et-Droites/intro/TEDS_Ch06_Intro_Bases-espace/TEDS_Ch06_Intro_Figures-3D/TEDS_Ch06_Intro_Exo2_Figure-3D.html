@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercice 2 — Intersection de deux plans (figure 3D)</title>
+<style>
+  :root { --bleu:#173e62; --vert:#008343; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Source Sans 3","Segoe UI",system-ui,sans-serif; color:#1d2b38; background:#f4f7fa; }
+  header { padding:14px 20px 6px; }
+  h1 { margin:0; font-size:1.35rem; color:var(--bleu); }
+  .sous-titre { color:#5a6b7b; font-size:.9rem; margin-top:2px; }
+  main { display:flex; flex-wrap:wrap; gap:16px; padding:10px 20px 20px; }
+  #zone { flex:1 1 560px; height:72vh; min-height:460px; background:#fff; border:1px solid #c8d3de; border-radius:6px; position:relative; }
+  canvas { position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; cursor:grab; }
+  canvas:active { cursor:grabbing; }
+  aside { flex:0 1 330px; display:flex; flex-direction:column; gap:12px; }
+  .carte { background:#fff; border:1px solid #c8d3de; border-radius:6px; padding:12px 14px; }
+  .carte h2 { margin:0 0 6px; font-size:1rem; color:var(--bleu); }
+  .boutons { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+  button { font:inherit; font-size:.95rem; padding:7px 4px; border:1px solid #9fb2c4; background:#eef3f8; border-radius:5px; cursor:pointer; color:#1d2b38; }
+  button:hover { background:#dde8f2; }
+  button.actif { background:var(--vert); color:#fff; border-color:var(--vert); }
+  .large { grid-column:span 3; }
+  .reponse { display:none; border-left:4px solid var(--vert); padding-left:8px; color:#143e26; }
+  .reponse.visible { display:block; }
+  .aide { font-size:.85rem; color:#5a6b7b; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Exercice 2 : Intersection de deux plans</h1>
+  <div class="sous-titre">Terminale EDS — Chapitre 6 · Intro : bases de l’espace · figure orientable</div>
+</header>
+<main>
+  <div id="zone"><canvas id="toile"></canvas></div>
+  <aside>
+    <div class="carte"><h2>Énoncé</h2><div>ABCD est un tétraèdre. P est le milieu de [AD], R celui de [CD], et Q ∈ (ABC). Déterminer (PQR) ∩ (ABC).</div></div>
+    <div class="carte">
+      <h2>Orientation</h2>
+      <div class="boutons">
+        <button data-r="gauche" title="Tourner vers la gauche">⟲ Gauche</button>
+        <button data-r="haut" title="Basculer vers le haut">▲ Haut</button>
+        <button data-r="droite" title="Tourner vers la droite">Droite ⟳</button>
+        <button data-r="zoomm" title="Réduire">− Zoom</button>
+        <button data-r="bas" title="Basculer vers le bas">▼ Bas</button>
+        <button data-r="zoomp" title="Agrandir">Zoom +</button>
+        <button id="auto" class="large">Rotation automatique</button>
+        <button id="reinit" class="large">Vue initiale</button>
+      </div>
+      <p class="aide">Faire glisser la figure avec la souris ou le doigt pour la tourner ; molette pour zoomer. Les arêtes et les tracés cachés sont en pointillés.</p>
+    </div>
+    <div class="carte" id="carte-plan" style="display:none">
+      <h2>Plans</h2>
+      <div id="boutons-plans" style="display:flex;flex-direction:column;gap:6px"></div>
+    </div>
+    <div class="carte">
+      <h2>Correction</h2>
+      <button id="corr" class="large" style="width:100%">Afficher la correction</button>
+      <p id="reponse" class="reponse">(PR) // (AC) (droite des milieux) ; d’après le théorème du toit, (PQR) ∩ (ABC) est la parallèle (d) à (AC) passant par Q.</p>
+    </div>
+  </aside>
+</main>
+<script>
+"use strict";
+// ---------- Géométrie ----------
+const add=(a,b)=>a.map((x,i)=>x+b[i]), sub=(a,b)=>a.map((x,i)=>x-b[i]), mul=(a,k)=>a.map(x=>x*k);
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+const lerp=(a,b,t)=>add(a,mul(sub(b,a),t));
+const prolonger=(a,b)=>[lerp(a,b,-0.2), lerp(a,b,1.2)];
+// Intersection de deux droites coplanaires (p1p2) et (q1q2).
+function inter(p1,p2,q1,q2){
+  const u=sub(p2,p1), v=sub(q2,q1), w=sub(p1,q1);
+  const a=dot(u,u), b=dot(u,v), c=dot(v,v), d=dot(u,w), e=dot(v,w);
+  const t=(b*e-c*d)/(a*c-b*b);
+  return add(p1,mul(u,t));
+}
+// ---------- Données de l'exercice ----------
+const V = {A:[0.2,0.0,2.6], B:[-1.7,0.5,0], C:[-0.4,-1.5,0], D:[1.9,0.6,0]};
+const ARETES = ["AB","AC","AD","BC","CD","BD"], FACES = ["ABC","ABD","ACD","BCD"];
+function construire(V){ 
+  const P = lerp(V.A,V.D,0.5), R = lerp(V.C,V.D,0.5);
+  const Q = lerp(lerp(V.A,V.B,0.53), lerp(V.A,V.C,0.53), 0.68);
+  const u = sub(V.C,V.A);
+  const da = add(Q,mul(u,-0.75)), db = add(Q,mul(u,0.75));
+  return {points:{P,Q,R}, corr:{}, traits:[[P,R]],
+    plans:[{nom:"(PQR)", pts:[P,Q,R,da,db], marge:0.1}, {nom:"(ABC)", pts:[V.A,V.B,V.C,da,db], marge:0.06}],
+    droites:[{nom:"(d)", a:da, b:db}], contour:[]};
+}
+const FIG = construire(V);
+const VUE0 = {yaw:0.25, pitch:0.3, zoom:1};
+// ---------- Plans des faces (normales sortantes) ----------
+const noms = Object.keys(V);
+const G = mul(noms.reduce((s,n)=>add(s,V[n]),[0,0,0]), 1/noms.length);
+const PLANS = FACES.map(f=>{
+  const [a,b,c]=[...f].slice(0,3).map(n=>V[n]);
+  let n=cross(sub(b,a),sub(c,a)); const l=Math.hypot(...n); n=mul(n,1/l);
+  let d=dot(n,a); if(dot(n,G)>d){ n=mul(n,-1); d=-d; }
+  return {n,d,sommets:[...f]};
+});
+// ---------- Vue ----------
+let vue = {...VUE0}, auto=false, correction=false;
+FIG.plans = FIG.plans || [];
+// Rectangle du plan englobant ses points, avec une marge relative.
+const TEINTES = [["rgba(240,150,20,0.20)","rgba(200,110,0,0.9)","#b8650a"],
+                 ["rgba(120,90,220,0.16)","rgba(95,65,190,0.85)","#5b3fb8"]];
+FIG.plans.forEach((pl,k)=>{
+  const p0=pl.pts[0]; let n=null;
+  for(let i=1;i<pl.pts.length && !n;i++) for(let j=i+1;j<pl.pts.length && !n;j++){
+    const c=cross(sub(pl.pts[i],p0),sub(pl.pts[j],p0)); if(Math.hypot(...c)>1e-6) n=c; }
+  const e1=mul(sub(pl.pts[1],p0),1/Math.hypot(...sub(pl.pts[1],p0)));
+  let e2=cross(n,e1); e2=mul(e2,1/Math.hypot(...e2));
+  const cs=pl.pts.map(P=>[dot(sub(P,p0),e1),dot(sub(P,p0),e2)]);
+  let [a0,a1]=[Math.min(...cs.map(c=>c[0])),Math.max(...cs.map(c=>c[0]))];
+  let [b0,b1]=[Math.min(...cs.map(c=>c[1])),Math.max(...cs.map(c=>c[1]))];
+  const m=pl.marge*Math.max(a1-a0,b1-b0); a0-=m; a1+=m; b0-=m; b1+=m;
+  const pt=(a,b)=>add(p0,add(mul(e1,a),mul(e2,b)));
+  pl.coins=[pt(a0,b0),pt(a1,b0),pt(a1,b1),pt(a0,b1)];
+  pl.teinte=TEINTES[k%TEINTES.length]; pl.visible=false;
+});
+function repere(){
+  const cy=Math.cos(vue.yaw), sy=Math.sin(vue.yaw), cp=Math.cos(vue.pitch), sp=Math.sin(vue.pitch);
+  const w=[sy*cp, -cy*cp, sp];          // vers l'observateur
+  const r=[cy, sy, 0];                    // droite de l'écran
+  const u=cross(w,r);                     // haut de l'écran
+  return {w,r,u};
+}
+// Point caché : le rayon vers l'observateur entre dans le solide.
+function cache(P,w){
+  let lo=1e-3, hi=1e9;
+  for(const {n,d} of PLANS){
+    const a=dot(n,w), b=d-dot(n,P);
+    if(Math.abs(a)<1e-9){ if(b<1e-7) return false; }
+    else if(a>0) hi=Math.min(hi,b/a); else lo=Math.max(lo,b/a);
+  }
+  return hi-lo>1e-4;
+}
+function morceaux(a,b,w){
+  const n=60, et=[]; for(let i=0;i<n;i++) et.push(cache(lerp(a,b,(i+0.5)/n),w));
+  const res=[]; let deb=0;
+  for(let i=0;i<n-1;i++) if(et[i]!==et[i+1]){
+    let g=(i+0.5)/n, d=(i+1.5)/n;
+    for(let k=0;k<22;k++){ const m=(g+d)/2; if(cache(lerp(a,b,m),w)===et[i]) g=m; else d=m; }
+    res.push([lerp(a,b,deb), lerp(a,b,(g+d)/2), et[i]]); deb=(g+d)/2;
+  }
+  res.push([lerp(a,b,deb), b, et[n-1]]);
+  return res;
+}
+// ---------- Dessin ----------
+const toile=document.getElementById("toile"), ctx=toile.getContext("2d");
+const COUL={arete:"#526578", sommet:"#173e62", donne:"#b21f32", trace:"#008343", fluo:"rgba(99,242,0,0.85)"};
+function dessiner(){
+  const zone=document.getElementById("zone"), dpr=window.devicePixelRatio||1;
+  const L=zone.clientWidth, H=zone.clientHeight;
+  toile.width=L*dpr; toile.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,L,H);
+  const {w,r,u}=repere();
+  // Cadrage fixe : tous les points et tracés, correction comprise, restent visibles.
+  const tous=Object.values(V).concat(Object.values(FIG.points), Object.values(FIG.corr),
+    FIG.traits.flat(), FIG.droites.flatMap(d=>[d.a,d.b]), FIG.plans.flatMap(p=>p.coins));
+  const rayon=Math.max(...tous.map(P=>Math.hypot(dot(sub(P,G),r),dot(sub(P,G),u))));
+  const ech=Math.min(L,H)*0.46/rayon*vue.zoom;
+  const pr=P=>{const q=sub(P,G); return [L/2+dot(q,r)*ech, H/2-dot(q,u)*ech];};
+  // Faces vues, légèrement teintées.
+  for(const {n,sommets} of PLANS){
+    if(dot(n,w)<=0) continue;
+    ctx.beginPath(); sommets.forEach((s,i)=>{const [x,y]=pr(V[s]); i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+    ctx.closePath(); ctx.fillStyle="rgba(205,225,245,0.28)"; ctx.fill();
+  }
+  const trait=(a,b,coul,ep,epCache,fluo)=>{
+    for(const [p,q,h] of morceaux(a,b,w)){
+      const [x1,y1]=pr(p), [x2,y2]=pr(q);
+      if(fluo){ ctx.setLineDash(h?[9,7]:[]); ctx.strokeStyle=COUL.fluo; ctx.lineWidth=7;
+        ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); }
+      ctx.setLineDash(h?(coul===COUL.arete?[5,5]:[9,7]):[]);
+      ctx.strokeStyle=coul; ctx.lineWidth=h?epCache:ep;
+      ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+    }
+    ctx.setLineDash([]);
+  };
+  // Plans affichés à la demande : rectangles translucides, nommés près du coin le plus bas.
+  const posees=[];
+  for(const pl of FIG.plans){ if(!pl.visible) continue;
+    const q=pl.coins.map(pr);
+    ctx.beginPath(); q.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+    ctx.closePath(); ctx.fillStyle=pl.teinte[0]; ctx.fill();
+    ctx.strokeStyle=pl.teinte[1]; ctx.lineWidth=1.3; ctx.stroke();
+    // Coin le plus bas, sauf s'il est trop proche du nom d'un autre plan déjà placé.
+    const tri=[...q].sort((u,v)=>v[1]-u[1]);
+    const [x,y]=tri.find(([u,v])=>posees.every(([pu,pv])=>Math.hypot(u-pu,v-pv)>70))||tri[0];
+    posees.push([x,y]);
+    ctx.font='bold 16px "Source Sans 3","Segoe UI",sans-serif'; ctx.fillStyle=pl.teinte[2];
+    ctx.textAlign="center"; ctx.textBaseline="top"; ctx.fillText(pl.nom, x, y+6);
+  }
+  // Section : remplissage translucide.
+  if(correction && FIG.contour.length){
+    ctx.beginPath(); FIG.contour.forEach((P,i)=>{const [x,y]=pr(P); i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+    ctx.closePath(); ctx.fillStyle="rgba(99,242,0,0.18)"; ctx.fill();
+  }
+  for(const a of ARETES) trait(V[a[0]],V[a[1]],COUL.arete,1.6,1.2,false);
+  if(correction){
+    for(const [a,b] of FIG.traits) trait(a,b,COUL.trace,2,2,false);
+    for(const dr of FIG.droites) trait(dr.a,dr.b,COUL.trace,2,2,true);
+    const c=FIG.contour; for(let i=0;i<c.length;i++) trait(c[i],c[(i+1)%c.length],COUL.trace,2,2,true);
+  }
+  // Points et noms.
+  const [gx,gy]=pr(G);
+  const etiquette=(nom,P,coul,point,gros)=>{
+    const [x,y]=pr(P);
+    if(point){ ctx.beginPath(); ctx.arc(x,y,gros?5:4,0,2*Math.PI); ctx.fillStyle=coul; ctx.fill(); }
+    let dx=x-gx, dy=y-gy; const l=Math.hypot(dx,dy)||1; dx/=l; dy/=l;
+    ctx.font=(gros?"bold 17px":"600 15px")+' "Source Sans 3","Segoe UI",sans-serif';
+    ctx.fillStyle=coul; ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.fillText(nom, x+dx*16, y+dy*16);
+  };
+  for(const n of noms) etiquette(n,V[n],COUL.sommet,false,false);
+  for(const [n,P] of Object.entries(FIG.points)) etiquette(n,P,COUL.donne,true,false);
+  if(correction){
+    for(const [n,P] of Object.entries(FIG.corr)) etiquette(n,P,COUL.trace,true,n===FIG.resultat);
+    // Nom de la droite près de son extrémité b, décalé perpendiculairement.
+    for(const dr of FIG.droites){ const [x1,y1]=pr(dr.a), [x2,y2]=pr(dr.b);
+      let nx=-(y2-y1), ny=x2-x1; const l=Math.hypot(nx,ny)||1; nx/=l; ny/=l; if(ny>0){nx=-nx; ny=-ny;}
+      const x=x1+(x2-x1)*0.93+nx*18, y=y1+(y2-y1)*0.93+ny*18;
+      ctx.font='bold 16px "Source Sans 3","Segoe UI",sans-serif'; ctx.fillStyle=COUL.trace;
+      ctx.fillText(dr.nom, x, y); }
+  }
+}
+// ---------- Interactions ----------
+let glisse=null;
+toile.addEventListener("pointerdown",e=>{glisse=[e.clientX,e.clientY]; toile.setPointerCapture(e.pointerId);});
+toile.addEventListener("pointermove",e=>{ if(!glisse) return;
+  vue.yaw-=(e.clientX-glisse[0])*0.01; vue.pitch+=(e.clientY-glisse[1])*0.01;
+  vue.pitch=Math.max(-1.5,Math.min(1.5,vue.pitch)); glisse=[e.clientX,e.clientY]; dessiner(); });
+toile.addEventListener("pointerup",()=>glisse=null);
+toile.addEventListener("wheel",e=>{e.preventDefault(); vue.zoom*=e.deltaY<0?1.08:1/1.08; dessiner();},{passive:false});
+const PAS=Math.PI/12;
+document.querySelectorAll("[data-r]").forEach(b=>b.addEventListener("click",()=>{
+  const k=b.dataset.r;
+  if(k==="gauche") vue.yaw+=PAS; if(k==="droite") vue.yaw-=PAS;
+  if(k==="haut") vue.pitch=Math.min(1.5,vue.pitch+PAS); if(k==="bas") vue.pitch=Math.max(-1.5,vue.pitch-PAS);
+  if(k==="zoomp") vue.zoom*=1.15; if(k==="zoomm") vue.zoom/=1.15;
+  dessiner();
+}));
+document.getElementById("reinit").onclick=()=>{vue={...VUE0}; dessiner();};
+const bAuto=document.getElementById("auto");
+bAuto.onclick=()=>{auto=!auto; bAuto.classList.toggle("actif",auto); if(auto) tourner();};
+function tourner(){ if(!auto) return; vue.yaw-=0.008; dessiner(); requestAnimationFrame(tourner); }
+const bCorr=document.getElementById("corr");
+bCorr.onclick=()=>{correction=!correction; bCorr.classList.toggle("actif",correction);
+  bCorr.textContent=correction?"Masquer la correction":"Afficher la correction";
+  document.getElementById("reponse").classList.toggle("visible",correction); dessiner();};
+if(FIG.plans.length){
+  document.getElementById("carte-plan").style.display="";
+  const zoneB=document.getElementById("boutons-plans");
+  for(const pl of FIG.plans){
+    const b=document.createElement("button"); b.textContent="Afficher le plan "+pl.nom;
+    b.style.borderLeft="6px solid "+pl.teinte[1];
+    b.onclick=()=>{pl.visible=!pl.visible; b.classList.toggle("actif",pl.visible);
+      b.textContent=(pl.visible?"Masquer":"Afficher")+" le plan "+pl.nom; dessiner();};
+    zoneB.appendChild(b);
+  }
+}
+window.addEventListener("resize",dessiner);
+dessiner();
+</script>
+</body>
+</html>

@@ -9,9 +9,27 @@ Site publié : **https://riquetmaths.github.io/travail/**
 - Chapitre V — Degré 2 : activité préparatoire
   https://riquetmaths.github.io/travail/1STI/Cours/1STI_Ch05_Deg2/1STI_Ch05_Activite-preparatoire_Deg2.html
 
-Chaque page propose « Afficher le corrigé » et « PDF » ; ajouter `?corrige` à l'adresse ouvre directement le corrigé.
+### TEDS
+
+- Chapitre 6 — Espace : introduction, exercice 1 (figure 3D interactive)
+  https://riquetmaths.github.io/travail/_TEDS/Cours/TEDS_Ch06_Espace-1-Vecteurs-et-Droites/intro/TEDS_Ch06_Intro_Bases-espace/TEDS_Ch06_Intro_Figures-3D/TEDS_Ch06_Intro_Exo1_Figure-3D.html
+- Chapitre 6 — Espace : introduction, exercice 2 (figure 3D interactive)
+  https://riquetmaths.github.io/travail/_TEDS/Cours/TEDS_Ch06_Espace-1-Vecteurs-et-Droites/intro/TEDS_Ch06_Intro_Bases-espace/TEDS_Ch06_Intro_Figures-3D/TEDS_Ch06_Intro_Exo2_Figure-3D.html
+- Chapitre 6 — Espace : introduction, exercice 3 (figure 3D interactive)
+  https://riquetmaths.github.io/travail/_TEDS/Cours/TEDS_Ch06_Espace-1-Vecteurs-et-Droites/intro/TEDS_Ch06_Intro_Bases-espace/TEDS_Ch06_Intro_Figures-3D/TEDS_Ch06_Intro_Exo3_Figure-3D.html
+- Chapitre 6 — Espace : introduction, exercice 4 (figure 3D interactive)
+  https://riquetmaths.github.io/travail/_TEDS/Cours/TEDS_Ch06_Espace-1-Vecteurs-et-Droites/intro/TEDS_Ch06_Intro_Bases-espace/TEDS_Ch06_Intro_Figures-3D/TEDS_Ch06_Intro_Exo4_Figure-3D.html
+- Chapitre 6 — Espace : introduction, exercice 5 (figure 3D interactive)
+  https://riquetmaths.github.io/travail/_TEDS/Cours/TEDS_Ch06_Espace-1-Vecteurs-et-Droites/intro/TEDS_Ch06_Intro_Bases-espace/TEDS_Ch06_Intro_Figures-3D/TEDS_Ch06_Intro_Exo5_Figure-3D.html
+- Chapitre 6 — Espace : introduction, exercice 6 (figure 3D interactive)
+  https://riquetmaths.github.io/travail/_TEDS/Cours/TEDS_Ch06_Espace-1-Vecteurs-et-Droites/intro/TEDS_Ch06_Intro_Bases-espace/TEDS_Ch06_Intro_Figures-3D/TEDS_Ch06_Intro_Exo6_Figure-3D.html
+- Chapitre 6 — Espace : introduction, exercice 7 (figure 3D interactive)
+  https://riquetmaths.github.io/travail/_TEDS/Cours/TEDS_Ch06_Espace-1-Vecteurs-et-Droites/intro/TEDS_Ch06_Intro_Bases-espace/TEDS_Ch06_Intro_Figures-3D/TEDS_Ch06_Intro_Exo7_Figure-3D.html
+
+Les pages des 1STI proposent « Afficher le corrigé » et « PDF » ; ajouter `?corrige` à l'adresse ouvre directement le corrigé.
 
 ## Organisation
 
-- Les dossiers reprennent l'arborescence du dépôt de travail (`1STI/Cours/…`) ; seuls les `.html` produits par les `.qmd` (Quarto) sont publiés ici.
+- Les dossiers reprennent l'arborescence du dépôt de travail (`1STI/Cours/…`) ; seuls des `.html` autonomes sont publiés ici (pages Quarto, figures 3D interactives).
+- `.nojekyll` : indispensable pour que GitHub Pages serve les dossiers commençant par `_` (`_TEDS/`).
 - `Font/` : polices partagées par toutes les pages (Source Sans 3, TeX Gyre Schola Math, α de Garamond-Math, 𝒮 de STIX Two Math, DejaVu Sans Mono). Chaque page cherche d'abord la police installée, puis `Font/` à côté d'elle et dans les dossiers parents (jusqu'à 3 niveaux), sinon les polices habituelles du navigateur. Un seul dossier `Font/` à la racine suffit donc : ne pas le déplacer.
