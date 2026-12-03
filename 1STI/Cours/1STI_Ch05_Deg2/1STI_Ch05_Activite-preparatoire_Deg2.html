@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>1STI_Ch05_Activite-preparatoire_Deg2</title>
+<style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+width: 0.8em;
+margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
+}
+</style>
+
+
+<style>
+:root {
+--bg-app: #e5e7eb;
+--bg-page: #ffffff;
+--texte: #111827;
+--texte-secondaire: #4b5563;
+--bordure: #cbd5e1;
+--bordure-forte: #1e293b;
+--accent: #1e3a8a;
+--accent-clair: #f1f5f9;
+--corrige-couleur: #14532d;
+--fab-bg: #1e293b;
+--fab-texte: #ffffff;
+}
+* { box-sizing: border-box; }
+html, body {
+margin: 0;
+padding: 0;
+background-color: var(--bg-app);
+color: var(--texte);
+-webkit-font-smoothing: antialiased;
+}
+.viewer-wrapper {
+width: 100%;
+min-height: 100vh;
+padding: 14px 10px 88px;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 14px;
+overflow-x: auto;
+-webkit-overflow-scrolling: touch;
+}
+
+.page {
+width: 210mm;
+min-width: 210mm;
+height: 297mm;
+min-height: 297mm;
+max-height: 297mm;
+padding: 9mm 11mm;
+background-color: var(--bg-page);
+color: var(--texte);
+box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+border-radius: 3px;
+display: flex;
+flex-direction: column;
+overflow: hidden;
+flex-shrink: 0;
+}
+
+.exam-header {
+border: 1.5px solid var(--bordure-forte);
+border-radius: 7px;
+padding: 6px 11px;
+background-color: var(--accent-clair);
+display: flex;
+align-items: center;
+gap: 10px;
+}
+.title-group {
+display: flex;
+align-items: center;
+gap: 9px;
+flex-wrap: wrap;
+}
+.exam-title {
+margin: 0;
+font-size: 14.5px;
+font-weight: 700;
+color: var(--accent);
+letter-spacing: -0.01em;
+}
+.badge-corrige {
+display: inline-block;
+padding: 1.5px 8px;
+border-radius: 4px;
+font-size: 9.5px;
+font-weight: 800;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+color: #14532d;
+background-color: #dcfce7;
+border: 1.5px solid #14532d;
+opacity: 0;
+visibility: hidden;
+}
+.meta-duration {
+margin-left: auto;
+font-size: 11px;
+font-weight: 600;
+color: var(--texte-secondaire);
+white-space: nowrap;
+}
+.intro {
+margin-top: 2.5mm !important;
+font-size: 11.8px;
+line-height: 1.35;
+color: var(--texte-secondaire);
+}
+
+.cols {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 4mm;
+margin-top: 3mm;
+flex: 1;
+min-height: 0;
+}
+.col {
+display: flex;
+flex-direction: column;
+gap: 2.5mm;
+min-width: 0;
+}
+.col > .exo-block.remplir {
+flex: 1;
+}
+
+.exo-block.repartir > .lignes {
+flex: 1;
+justify-content: space-around;
+}
+
+.exo-block {
+border: 1px solid var(--bordure);
+border-radius: 7px;
+padding: 6px 8.5px;
+background-color: var(--bg-page);
+display: flex;
+flex-direction: column;
+gap: 3px;
+}
+.exo-block > h2 {
+margin: 0 0 2px 0;
+padding: 0;
+border: none;
+font-size: 12px;
+font-weight: 700;
+line-height: 1.3;
+text-transform: uppercase;
+letter-spacing: 0.03em;
+color: var(--accent);
+display: flex;
+align-items: center;
+gap: 5px;
+}
+.exo-block > h2::before {
+content: "";
+display: inline-block;
+width: 3.5px;
+height: 10px;
+background-color: var(--accent);
+border-radius: 2px;
+}
+.exo-block > p,
+.exo-block p {
+margin: 0;
+font-size: 11.8px;
+line-height: 1.34;
+}
+.sous-titre {
+font-weight: 700;
+font-size: 11.6px !important;
+color: var(--texte-secondaire);
+margin-top: 2px !important;
+}
+
+.rappel {
+border-left: 3px solid var(--accent);
+background-color: var(--accent-clair);
+border-radius: 0 5px 5px 0;
+padding: 3px 7px;
+}
+.rappel p {
+font-size: 11.4px !important;
+}
+.rappel ul {
+margin: 1px 0 0 0;
+padding-left: 15px;
+font-size: 11.4px;
+line-height: 1.34;
+}
+.rappel p + p {
+margin-top: 1.5px;
+}
+
+.lignes {
+display: flex;
+flex-direction: column;
+gap: 1px;
+}
+.lignes > p {
+display: flex;
+align-items: center;
+gap: 5px;
+font-size: 11.8px;
+}
+.q-idx {
+font-weight: 700;
+width: 13px;
+flex-shrink: 0;
+}
+.blank-slot {
+display: inline-flex;
+align-items: flex-end;
+justify-content: center;
+min-height: 8.5mm;
+vertical-align: middle;
+border-bottom: 1.5px dotted #6b7280;
+padding: 0 3px 1px;
+overflow: visible;
+}
+.blank-slot.grow {
+flex: 1;
+min-width: 14mm;
+}
+.blank-slot.w-sm { width: 12mm; flex-shrink: 0; }
+.blank-slot.w-md { width: 22mm; flex-shrink: 0; }
+.blank-slot.w-lg { width: 34mm; flex-shrink: 0; }
+.blank-slot .corrige {
+font-size: 11.8px;
+line-height: 1.15;
+white-space: nowrap;
+}
+.nowrap { white-space: nowrap; }
+
+.blank-slot.grow { justify-content: flex-start; }
+.blank-slot.grow .corrige {
+white-space: normal;
+font-size: 11.4px;
+line-height: 1.35;
+padding: 1px 0;
+}
+
+.resultat {
+background-color: #dcfce7;
+border: 1.3px solid #14532d;
+border-radius: 3px;
+display: inline-block;
+padding: 1px 3px;
+line-height: 1.2;
+font-weight: 800;
+white-space: nowrap;
+-webkit-box-decoration-break: clone;
+box-decoration-break: clone;
+-webkit-print-color-adjust: exact;
+print-color-adjust: exact;
+}
+.resultat math {
+font-weight: 700;
+}
+
+.two-cols-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 2.5mm;
+}
+.write-frame {
+border: 1px solid var(--bordure);
+border-radius: 6px;
+padding: 4px 7px;
+background-color: var(--bg-page);
+display: flex;
+flex-direction: column;
+overflow: hidden;
+}
+.frame-enonce {
+font-size: 11.8px;
+padding-bottom: 2px;
+border-bottom: 1px dashed var(--bordure);
+flex-shrink: 0;
+}
+.frame-body {
+position: relative;
+flex: 1;
+padding-top: 2px;
+overflow: hidden;
+}
+.student-ruled-lines {
+position: absolute;
+inset: 2px 0 0 0;
+display: flex;
+flex-direction: column;
+justify-content: space-evenly;
+pointer-events: none;
+}
+.student-ruled-lines span {
+display: block;
+width: 100%;
+border-bottom: 1px dotted #cbd5e1;
+height: 1px;
+}
+.frame-corrige-text {
+position: relative;
+z-index: 1;
+font-size: 9.2pt;
+line-height: 1.3;
+}
+.frame-corrige-text p {
+font-size: 9.2pt !important;
+}
+.frame-corrige-text > p + p,
+.frame-corrige-text > div + p,
+.frame-corrige-text > p + div {
+margin-top: 2px;
+}
+
+.fig-wrap {
+display: flex;
+justify-content: center;
+}
+.fig-parabole { width: 86mm; height: auto; display: block; }
+.fig-tableau { width: 86mm; height: auto; display: block; }
+.fig-parabole .grille line { stroke: #dbe3ee; stroke-width: 0.5; }
+.fig-parabole .grille line.fin { stroke: #eef2f7; stroke-width: 0.4; }
+.fig-parabole .axes line { stroke: #374151; stroke-width: 0.9; }
+.fig-parabole .axes polygon { fill: #374151; }
+.fig-parabole .courbe { fill: none; stroke: var(--accent); stroke-width: 1.4; }
+.fig-parabole .nom-courbe { fill: var(--accent); }
+.fig-parabole .labels text, .fig-tableau .labels text { fill: var(--texte); }
+.fig-tableau .cadre rect, .fig-tableau .cadre line { fill: none; stroke: #374151; stroke-width: 0.8; }
+.corrige-svg { opacity: 0; visibility: hidden; }
+.corrige-svg text, .corrige-svg circle, .corrige-svg polygon { fill: var(--corrige-couleur); stroke: none; }
+.corrige-svg line { stroke: var(--corrige-couleur); stroke-width: 0.8; }
+.corrige-svg line.tir { stroke-dasharray: 2.5 1.8; }
+.corrige-svg line.fin { stroke-width: 0.6; }
+.corrige-svg line.epais { stroke-width: 2.2; }
+.corrige-svg line.fleche { stroke-width: 1.1; }
+.corrige-svg circle.ouvert { fill: #ffffff; stroke: var(--corrige-couleur); stroke-width: 1; }
+.corrige-svg circle.fond-blanc { fill: #ffffff; }
+.corrige-svg text { font-weight: 400; }
+.corrige-svg text.txt { font-weight: 700; font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+.corrige,
+.corrige math {
+color: var(--corrige-couleur) !important;
+}
+.corrige {
+font-weight: 600;
+opacity: 0;
+visibility: hidden;
+}
+body.show-corrige .corrige,
+body.show-corrige .corrige-svg,
+body.show-corrige .badge-corrige,
+.page.is-corrige .corrige,
+.page.is-corrige .corrige-svg,
+.page.is-corrige .badge-corrige {
+opacity: 1;
+visibility: visible;
+}
+body.show-corrige .student-ruled-lines,
+.page.is-corrige .student-ruled-lines {
+opacity: 0;
+visibility: hidden;
+}
+.page.is-eleve .corrige,
+.page.is-eleve .corrige-svg,
+.page.is-eleve .badge-corrige {
+opacity: 0 !important;
+visibility: hidden !important;
+}
+.page.is-eleve .student-ruled-lines {
+opacity: 1 !important;
+visibility: visible !important;
+}
+
+.propriete-corrige {
+border: 0.6pt solid #c00000;
+padding: 1mm;
+margin: 1mm 0;
+}
+.propriete-corrige,
+.propriete-corrige p,
+.propriete-corrige math {
+color: var(--texte) !important;
+font-weight: 400;
+}
+.page p { margin: 0; }
+
+#fab-container {
+position: fixed;
+bottom: 18px;
+right: 18px;
+z-index: 1000;
+display: flex;
+flex-direction: column;
+align-items: flex-end;
+gap: 9px;
+}
+.fab-row { display: flex; gap: 9px; }
+.fab-btn {
+height: 44px;
+padding: 0 16px;
+border-radius: 9999px;
+border: none;
+background-color: var(--fab-bg);
+color: var(--fab-texte);
+font-family: inherit;
+font-size: 13px;
+font-weight: 600;
+box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+cursor: pointer;
+display: flex;
+align-items: center;
+gap: 8px;
+transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+.fab-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.34); }
+.fab-btn:active { transform: scale(0.96); }
+.fab-btn.is-active { background-color: #14532d; }
+#pdf-menu {
+width: 250px;
+background-color: var(--fab-bg);
+color: var(--fab-texte);
+border-radius: 13px;
+padding: 9px;
+box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34);
+border: 1px solid rgba(255, 255, 255, 0.14);
+display: flex;
+flex-direction: column;
+gap: 5px;
+transform-origin: bottom right;
+opacity: 0;
+transform: translateY(8px) scale(0.96);
+pointer-events: none;
+transition: opacity 0.16s ease, transform 0.16s ease;
+}
+#pdf-menu.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+.fab-menu-title {
+font-size: 10.5px;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+opacity: 0.72;
+padding: 2px 6px 4px;
+border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+margin-bottom: 2px;
+}
+.fab-action {
+width: 100%;
+border: none;
+border-radius: 8px;
+padding: 8.5px 10px;
+background: rgba(255, 255, 255, 0.09);
+color: var(--fab-texte);
+font-family: inherit;
+font-size: 12.5px;
+font-weight: 600;
+text-align: left;
+cursor: pointer;
+display: flex;
+align-items: center;
+gap: 8px;
+transition: background-color 0.14s ease;
+}
+.fab-action:hover { background: rgba(255, 255, 255, 0.18); }
+.fab-action small { display: block; font-weight: 400; opacity: 0.7; font-size: 11px; }
+#print-combined-container { display: none; }
+
+@media screen and (max-width: 840px) {
+.viewer-wrapper { padding: 8px 6px 96px; overflow-x: visible; }
+.page {
+width: 100%;
+min-width: 0;
+height: auto;
+min-height: 0;
+max-height: none;
+padding: 12px 10px;
+overflow: visible;
+border-radius: 6px;
+}
+.exam-header { flex-wrap: wrap; }
+.exam-title { font-size: 17px; }
+.meta-duration { font-size: 13px; margin-left: 0; }
+.cols { grid-template-columns: 1fr; gap: 3mm; }
+.two-cols-grid { grid-template-columns: 1fr; }
+.exo-block { padding: 10px 12px; }
+.exo-block > h2 { font-size: 13.5px; }
+.intro,
+.exo-block > p,
+.exo-block p,
+.lignes > p,
+.frame-enonce,
+.rappel p,
+.sous-titre {
+font-size: 15px !important;
+}
+.blank-slot { min-height: 10mm; }
+.blank-slot .corrige { font-size: 15px; }
+.write-frame { height: auto !important; min-height: 26mm; }
+.frame-corrige-text, .frame-corrige-text p { font-size: 14px !important; line-height: 1.45; }
+.fig-parabole { width: 100%; max-width: 520px; }
+.fig-tableau { width: 100%; max-width: 480px; }
+.fab-btn { height: 42px; padding: 0 14px; }
+}
+
+@page { size: A4 portrait; margin: 0; }
+@media print {
+:root {
+--bg-app: #ffffff !important;
+--bg-page: #ffffff !important;
+}
+html, body {
+width: 210mm;
+height: auto;
+background: #ffffff !important;
+margin: 0 !important;
+padding: 0 !important;
+-webkit-print-color-adjust: exact !important;
+print-color-adjust: exact !important;
+}
+#fab-container, #pdf-menu { display: none !important; }
+.viewer-wrapper {
+padding: 0 !important;
+margin: 0 !important;
+min-height: 0 !important;
+display: block !important;
+overflow: visible !important;
+}
+body.printing-combined .viewer-wrapper { display: none !important; }
+body.printing-combined #print-combined-container { display: block !important; }
+.page {
+width: 210mm !important;
+min-width: 210mm !important;
+height: 297mm !important;
+min-height: 297mm !important;
+max-height: 297mm !important;
+box-shadow: none !important;
+border-radius: 0 !important;
+margin: 0 !important;
+padding: 9mm 11mm !important;
+overflow: hidden !important;
+}
+.page + .page {
+break-before: page;
+page-break-before: always;
+}
+}
+
+html, body, .page, button {
+font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+code, pre, kbd, samp {
+font-family: "DejaVu Sans Mono", ui-monospace, Menlo, Consolas, monospace;
+font-size: 1em;
+}
+pre code, pre {
+font-size: 0.9em;
+}
+math {
+font-family: "Maths Schola", math;
+font-size: 1.08em;
+}
+.corrige math { color: var(--corrige-couleur); }
+</style>
+<script>
+/* =====================================================================
+   polices — mêmes polices que les modèles Typst :
+     texte  Source Sans 3     code  DejaVu Sans Mono
+     maths  TeX Gyre Schola Math (α de Garamond-Math)
+   Pour chaque police, le navigateur cherche dans l'ordre :
+     1. la police installée sur l'appareil ;
+     2. le fichier d'un dossier Font/ placé à côté du .html ou dans un dossier
+        parent, jusqu'à 3 niveaux (publication web : un seul Font/ à la racine
+        du site suffit ; fichiers .woff2, .otf ou .ttf copiés depuis Font/) ;
+     3. sinon, police habituelle du navigateur (texte système ; pour les
+        maths, police mathématique par défaut : STIX Two Math sur Mac,
+        Cambria Math sous Windows…).
+   Déclaration par script : Quarto (embed-resources) n'essaie donc pas
+   d'intégrer les polices au .html, et l'absence du dossier ne gêne rien.
+   ===================================================================== */
+(function () {
+  "use strict";
+  const dossiers = ["Font/", "../Font/", "../../Font/", "../../../Font/"];
+  const faces = [
+    /* famille, nom complet, nom PostScript, fichier, graisse, style */
+    ["Source Sans 3", "Source Sans 3", "SourceSans3-Regular", "SourceSans3-Regular", 400, "normal"],
+    ["Source Sans 3", "Source Sans 3 Italic", "SourceSans3-It", "SourceSans3-RegularIt", 400, "italic"],
+    ["Source Sans 3", "Source Sans 3 Semibold", "SourceSans3-Semibold", "SourceSans3-Semibold", 600, "normal"],
+    ["Source Sans 3", "Source Sans 3 Semibold Italic", "SourceSans3-SemiboldIt", "SourceSans3-SemiboldIt", 600, "italic"],
+    ["Source Sans 3", "Source Sans 3 Bold", "SourceSans3-Bold", "SourceSans3-Bold", 700, "normal"],
+    ["Source Sans 3", "Source Sans 3 Bold Italic", "SourceSans3-BoldIt", "SourceSans3-BoldIt", 700, "italic"],
+    /* Maths : TeX Gyre Schola Math, sauf α pris dans Garamond-Math (agrandi 115 %),
+       plus distinct du a. Les deux règles forment une seule famille « Maths Schola ». */
+    ["Maths Schola", "TeX Gyre Schola Math", "TeXGyreScholaMath-Regular", "texgyreschola-math", 400, "normal"],
+    ["Maths Schola", "Garamond-Math", "Garamond-Math", "Garamond-Math", 400, "normal", "unicode-range: U+03B1, U+1D6FC; size-adjust: 115%;"],
+    ["DejaVu Sans Mono", "DejaVu Sans Mono", "DejaVuSansMono", "DejaVuSansMono", 400, "normal"]
+  ];
+  const css = faces.map(function (f) {
+    const urls = dossiers.map(function (d) {
+      const u = d + f[3];
+      return 'url("' + u + '.woff2") format("woff2"), url("' + u + '.otf") format("opentype"), url("' + u + '.ttf") format("truetype")';
+    }).join(", ");
+    return '@font-face { font-family: "' + f[0] + '"; ' +
+      'src: local("' + f[1] + '"), local("' + f[2] + '"), ' + urls + "; " +
+      "font-weight: " + f[4] + "; font-style: " + f[5] + "; font-display: swap;" + (f[6] ? " " + f[6] : "") + " }";
+  }).join("\n");
+  const style = document.createElement("style");
+  style.id = "polices-projet";
+  style.textContent = css;
+  document.head.appendChild(style);
+})();
+</script>
+
+
+</head>
+
+<body>
+
+
+
+
+
+<!-- ===================================================================== -->
+<!-- PAGE 1 (RECTO) — CALCUL LITTÉRAL                                       -->
+<!-- ===================================================================== -->
+<div class="page" data-pdf="1STI_Ch05_Activite-preparatoire_Deg2" data-pdf-eleve="1STI_Ch05_Activite-preparatoire_ELEVE_Deg2" data-pdf-corrige="1STI_Ch05_Activite-preparatoire_CORRIGE_Deg2">
+<div class="entete" data-titre="1STI2D — Activité préparatoire : fonctions polynômes de degré 2" data-infos="Chapitre V • Recto">
+
+</div>
+<div class="intro">
+<p>Tous les outils de seconde utilisés dans le chapitre V : calcul littéral, équations, signe, fonction carré. Compléter les pointillés et les cadres.</p>
+</div>
+<div class="cols">
+<!-- ---------- Colonne gauche ---------- -->
+<div class="col">
+<!-- 1. Développer -->
+<section id="développer-et-réduire" class="exo-block">
+<h2>1. Développer et réduire</h2>
+<div class="rappel">
+<p><strong>Distributivité.</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>k</mi><mi>a</mi><mo>+</mo><mi>k</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">k(a+b) = ka + kb</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo>+</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>a</mi><mi>c</mi><mo>+</mo><mi>a</mi><mi>d</mi><mo>+</mo><mi>b</mi><mi>c</mi><mo>+</mo><mi>b</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">(a+b)(c+d) = ac + ad + bc + bd</annotation></semantics></math>.</p>
+</div>
+<div class="lignes">
+<p><span class="q-idx">a)</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo></mrow><annotation encoding="application/x-tex">3(2x-5) =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>3</mn><mo>×</mo><mn>5</mn><mo>=</mo></mrow><annotation encoding="application/x-tex">3 \times 2x - 3 \times 5 =</annotation></semantics></math> <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi>x</mi><mo>−</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">6x - 15</annotation></semantics></math></span></span></span></p>
+<p><span class="q-idx">b)</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo></mrow><annotation encoding="application/x-tex">-2x(x-3) =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn><mi>x</mi><mo>×</mo><mi>x</mi><mo>−</mo><mn>2</mn><mi>x</mi><mo>×</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo></mrow><annotation encoding="application/x-tex">-2x \times x - 2x \times (-3) =</annotation></semantics></math> <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>6</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">-2x^2 + 6x</annotation></semantics></math></span></span></span></p>
+<p><span class="q-idx">c)</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo></mrow><annotation encoding="application/x-tex">(x+3)(x-2) =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>×</mo><mi>x</mi><mo>+</mo><mi>x</mi><mo>×</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>3</mn><mo>×</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo>×</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo></mrow><annotation encoding="application/x-tex">x \times x + x \times (-2) + 3 \times x + 3 \times (-2) =</annotation></semantics></math> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>3</mn><mi>x</mi><mo>−</mo><mn>6</mn><mo>=</mo></mrow><annotation encoding="application/x-tex">x^2 - 2x + 3x - 6 =</annotation></semantics></math> <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi><mo>−</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">x^2 + x - 6</annotation></semantics></math></span></span></span></p>
+<p><span class="q-idx">d)</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo></mrow><annotation encoding="application/x-tex">(2x-1)(x+4) =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>x</mi><mo>×</mo><mi>x</mi><mo>+</mo><mn>2</mn><mi>x</mi><mo>×</mo><mn>4</mn><mo>−</mo><mn>1</mn><mo>×</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>×</mo><mn>4</mn><mo>=</mo></mrow><annotation encoding="application/x-tex">2x \times x + 2x \times 4 - 1 \times x - 1 \times 4 =</annotation></semantics></math> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>8</mn><mi>x</mi><mo>−</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo>=</mo></mrow><annotation encoding="application/x-tex">2x^2 + 8x - x - 4 =</annotation></semantics></math> <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>7</mn><mi>x</mi><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">2x^2 + 7x - 4</annotation></semantics></math></span></span></span></p>
+</div>
+</section>
+<!-- 2. Identités remarquables -->
+<section id="identités-remarquables" class="exo-block">
+<h2>2. Identités remarquables</h2>
+<div class="rappel">
+<p><strong>Pour tous réels <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> :</strong></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>a</mi><mi>b</mi><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(a+b)^2 = a^2 + 2ab + b^2</annotation></semantics></math> ; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>−</mo><mi>b</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>a</mi><mi>b</mi><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(a-b)^2 = a^2 - 2ab + b^2</annotation></semantics></math> ; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(a-b)(a+b) = a^2 - b^2</annotation></semantics></math></p>
+</div>
+<p>Développer en utilisant une identité remarquable.</p>
+<div class="lignes">
+<p><span class="q-idx">a)</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>5</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>=</mo></mrow><annotation encoding="application/x-tex">(x+5)^2 =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mo>×</mo><mi>x</mi><mo>×</mo><mn>5</mn><mo>+</mo><msup><mn>5</mn><mn>2</mn></msup><mo>=</mo></mrow><annotation encoding="application/x-tex">x^2 + 2 \times x \times 5 + 5^2 =</annotation></semantics></math> <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>10</mn><mi>x</mi><mo>+</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">x^2 + 10x + 25</annotation></semantics></math></span></span></span></p>
+<p><span class="q-idx">b)</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mi>x</mi><mo>−</mo><mn>2</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>=</mo></mrow><annotation encoding="application/x-tex">(3x-2)^2 =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mi>x</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>−</mo><mn>2</mn><mo>×</mo><mn>3</mn><mi>x</mi><mo>×</mo><mn>2</mn><mo>+</mo><msup><mn>2</mn><mn>2</mn></msup><mo>=</mo></mrow><annotation encoding="application/x-tex">(3x)^2 - 2 \times 3x \times 2 + 2^2 =</annotation></semantics></math> <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>12</mn><mi>x</mi><mo>+</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">9x^2 - 12x + 4</annotation></semantics></math></span></span></span></p>
+<p><span class="q-idx">c)</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>7</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>7</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo></mrow><annotation encoding="application/x-tex">(x-7)(x+7) =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><msup><mn>7</mn><mn>2</mn></msup><mo>=</mo></mrow><annotation encoding="application/x-tex">x^2 - 7^2 =</annotation></semantics></math> <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>49</mn></mrow><annotation encoding="application/x-tex">x^2 - 49</annotation></semantics></math></span></span></span></p>
+<p><span class="q-idx">d)</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>4</mn><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>4</mn><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo></mrow><annotation encoding="application/x-tex">(1-4x)(1+4x) =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>1</mn><mn>2</mn></msup><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mi>x</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>=</mo></mrow><annotation encoding="application/x-tex">1^2 - (4x)^2 =</annotation></semantics></math> <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>16</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1 - 16x^2</annotation></semantics></math></span></span></span></p>
+</div>
+</section>
+<!-- 3. Factoriser -->
+<section id="factoriser" class="exo-block remplir repartir">
+<h2>3. Factoriser</h2>
+<div class="rappel">
+<p><strong>Factoriser</strong>, c’est écrire une expression sous la forme d’un produit.</p>
+<p><strong>Facteur commun :</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mi>a</mi><mo>+</mo><mi>k</mi><mi>b</mi><mo>=</mo><mi>k</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">ka + kb = k(a+b)</annotation></semantics></math>. <strong>Identités remarquables</strong> : on les lit de droite à gauche.</p>
+</div>
+<p><span class="sous-titre">Avec un facteur commun</span></p>
+<div class="lignes">
+<p><span class="q-idx">a)</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>5</mn><mi>x</mi><mo>=</mo></mrow><annotation encoding="application/x-tex">x^2 - 5x =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>×</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>×</mo><mi>x</mi><mo>=</mo></mrow><annotation encoding="application/x-tex">x \times x - 5 \times x =</annotation></semantics></math> <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x(x-5)</annotation></semantics></math></span></span></span></p>
+<p><span class="q-idx">b)</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>x</mi><mo>=</mo></mrow><annotation encoding="application/x-tex">6x^2 + 4x =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>x</mi><mo>×</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>2</mn><mi>x</mi><mo>×</mo><mn>2</mn><mo>=</mo></mrow><annotation encoding="application/x-tex">2x \times 3x + 2x \times 2 =</annotation></semantics></math> <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">2x(3x+2)</annotation></semantics></math></span></span></span></p>
+<p><span class="q-idx">c)</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x+1)(2x-3) + (x+1)(x+4)</annotation></semantics></math></p>
+<p><span class="q-idx"></span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>=</mo><annotation encoding="application/x-tex">=</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">]</mo><mo>=</mo></mrow><annotation encoding="application/x-tex">(x+1)\big[(2x-3) + (x+4)\big] =</annotation></semantics></math> <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x+1)(3x+1)</annotation></semantics></math></span></span></span></p>
+</div>
+<p><span class="sous-titre">Avec une identité remarquable</span></p>
+<div class="lignes">
+<p><span class="q-idx">d)</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>9</mn><mo>=</mo></mrow><annotation encoding="application/x-tex">x^2 - 9 =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><msup><mn>3</mn><mn>2</mn></msup><mo>=</mo></mrow><annotation encoding="application/x-tex">x^2 - 3^2 =</annotation></semantics></math> <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x-3)(x+3)</annotation></semantics></math></span></span></span></p>
+<p><span class="q-idx">e)</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>25</mn><mo>=</mo></mrow><annotation encoding="application/x-tex">4x^2 - 25 =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>x</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>−</mo><msup><mn>5</mn><mn>2</mn></msup><mo>=</mo></mrow><annotation encoding="application/x-tex">(2x)^2 - 5^2 =</annotation></semantics></math> <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2x-5)(2x+5)</annotation></semantics></math></span></span></span></p>
+<p><span class="q-idx">f)</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>6</mn><mi>x</mi><mo>+</mo><mn>9</mn><mo>=</mo></mrow><annotation encoding="application/x-tex">x^2 + 6x + 9 =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mo>×</mo><mi>x</mi><mo>×</mo><mn>3</mn><mo>+</mo><msup><mn>3</mn><mn>2</mn></msup><mo>=</mo></mrow><annotation encoding="application/x-tex">x^2 + 2 \times x \times 3 + 3^2 =</annotation></semantics></math> <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>3</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(x+3)^2</annotation></semantics></math></span></span></span></p>
+<p><span class="q-idx">g)</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>10</mn><mi>x</mi><mo>+</mo><mn>25</mn><mo>=</mo></mrow><annotation encoding="application/x-tex">x^2 - 10x + 25 =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mo>×</mo><mi>x</mi><mo>×</mo><mn>5</mn><mo>+</mo><msup><mn>5</mn><mn>2</mn></msup><mo>=</mo></mrow><annotation encoding="application/x-tex">x^2 - 2 \times x \times 5 + 5^2 =</annotation></semantics></math> <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>5</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(x-5)^2</annotation></semantics></math></span></span></span></p>
+<p><span class="q-idx">h)</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>−</mo><mn>16</mn><mo>=</mo></mrow><annotation encoding="application/x-tex">(x+2)^2 - 16 =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>−</mo><msup><mn>4</mn><mn>2</mn></msup><mo>=</mo></mrow><annotation encoding="application/x-tex">(x+2)^2 - 4^2 =</annotation></semantics></math> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>−</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>+</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo></mrow><annotation encoding="application/x-tex">(x+2-4)(x+2+4) =</annotation></semantics></math> <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>6</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x-2)(x+6)</annotation></semantics></math></span></span></span></p>
+</div>
+</section>
+</div>
+<!-- ---------- Colonne droite ---------- -->
+<div class="col">
+<!-- 4. Équation produit nul -->
+<section id="équation-produit-nul" class="exo-block">
+<h2>4. Équation produit nul</h2>
+<div class="rappel">
+<p><strong>Un produit est nul si et seulement si l’un au moins de ses facteurs est nul :</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>×</mo><mi>B</mi><mo>=</mo><mn>0</mn><mo>⇔</mo><mi>A</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A \times B = 0 \iff A = 0</annotation></semantics></math> ou <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">B = 0</annotation></semantics></math>.</p>
+</div>
+<p>Résoudre dans <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="double-struck">ℝ</mi><annotation encoding="application/x-tex">\mathbb{R}</annotation></semantics></math>.</p>
+<div class="two-cols-grid">
+<div class="write-frame" data-lignes="4" style="height:40mm">
+<p><strong>a)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">(x-3)(2x+5) = 0</annotation></semantics></math></p>
+<div class="corrige">
+<p>Produit nul : <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>−</mo><mn>3</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x - 3 = 0</annotation></semantics></math> ou <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>x</mi><mo>+</mo><mn>5</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">2x + 5 = 0</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x = 3</annotation></semantics></math> ou <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>x</mi><mo>=</mo><mi>−</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">2x = -5</annotation></semantics></math>, soit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>−</mi><mstyle displaystyle="true"><mfrac><mn>5</mn><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">x = -\dfrac{5}{2}</annotation></semantics></math></p>
+<p><span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒮</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mi>−</mi><mstyle displaystyle="true"><mfrac><mn>5</mn><mn>2</mn></mfrac></mstyle><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mn>3</mn><mo stretchy="true" form="postfix">}</mo></mrow></mrow><annotation encoding="application/x-tex">\mathcal{S} = \left\{-\dfrac{5}{2} \,;\, 3\right\}</annotation></semantics></math></span></p>
+</div>
+</div>
+<div class="write-frame" data-lignes="4" style="height:40mm">
+<p><strong>b)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo>−</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x(4-x) = 0</annotation></semantics></math></p>
+<div class="corrige">
+<p>Produit nul : <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x = 0</annotation></semantics></math> ou <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>−</mo><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">4 - x = 0</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x = 0</annotation></semantics></math> ou <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">x = 4</annotation></semantics></math></p>
+<p><span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒮</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mn>4</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\mathcal{S} = \{0 \,;\, 4\}</annotation></semantics></math></span></p>
+</div>
+</div>
+<div class="write-frame" data-lignes="4" style="height:37mm">
+<p><strong>c)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>5</mn><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x^2 - 5x = 0</annotation></semantics></math> (voir 3. a)</p>
+<div class="corrige">
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x(x-5) = 0</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x = 0</annotation></semantics></math> ou <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>−</mo><mn>5</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x - 5 = 0</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x = 0</annotation></semantics></math> ou <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">x = 5</annotation></semantics></math></p>
+<p><span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒮</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mn>5</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\mathcal{S} = \{0 \,;\, 5\}</annotation></semantics></math></span></p>
+</div>
+</div>
+<div class="write-frame" data-lignes="4" style="height:37mm">
+<p><strong>d)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mn>4</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">x^2 = 4x</annotation></semantics></math></p>
+<div class="corrige">
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x^2 - 4x = 0</annotation></semantics></math> (sans diviser par <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>)</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x(x-4) = 0</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x = 0</annotation></semantics></math> ou <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">x = 4</annotation></semantics></math></p>
+<p><span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒮</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mn>4</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\mathcal{S} = \{0 \,;\, 4\}</annotation></semantics></math></span></p>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. Signe d'un produit -->
+<section id="signe-dun-produit" class="exo-block remplir">
+<h2>5. Signe d’un produit</h2>
+<div class="rappel">
+<p><strong>Signe de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">ax + b</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a \neq 0</annotation></semantics></math>).</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">ax + b</annotation></semantics></math> s’annule en <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>−</mi><mstyle displaystyle="true"><mfrac><mi>b</mi><mi>a</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">x = -\dfrac{b}{a}</annotation></semantics></math> ; il est du signe de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> à droite de cette valeur et du signe contraire à gauche.</p>
+<p><strong>Règle des signes.</strong> Un produit de deux facteurs est positif si les facteurs sont de même signe, négatif s’ils sont de signes contraires.</p>
+</div>
+<p><strong>a)</strong> Compléter le tableau de signes de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x-1)(x+3)</annotation></semantics></math>.</p>
+<div class="fig-wrap">
+<svg class="fig-tableau" viewbox="-1 -1 178 80" role="img" aria-label="Tableau de signes à compléter"><g class="cadre"><rect x="0" y="0" width="176" height="78" /><line x1="0" y1="18" x2="176" y2="18"></line><line x1="0" y1="38" x2="176" y2="38"></line><line x1="0" y1="58" x2="176" y2="58"></line><line x1="52" y1="0" x2="52" y2="78"></line></g><g class="labels" font-family="&#39;Maths Schola&#39;, math, serif" font-size="8"><text x="26.0" y="11.8" text-anchor="middle">𝑥</text><text x="26.0" y="30.8" text-anchor="middle">𝑥 + 3</text><text x="26.0" y="50.8" text-anchor="middle">𝑥 − 1</text><text x="26.0" y="70.8" text-anchor="middle">(𝑥 − 1)(𝑥 + 3)</text><text x="64" y="12" text-anchor="middle">−∞</text><text x="166" y="12" text-anchor="middle">+∞</text></g><g class="corrige-svg" font-family="&#39;Maths Schola&#39;, math, serif" font-size="8.5"><text x="96" y="12" text-anchor="middle">−3</text><text x="132" y="12" text-anchor="middle">1</text><line x1="96" y1="18" x2="96" y2="78" class="tir fin"></line><line x1="132" y1="18" x2="132" y2="78" class="tir fin"></line><text x="83.0" y="31.0" text-anchor="middle">−</text><text x="114.0" y="31.0" text-anchor="middle">+</text><text x="146.0" y="31.0" text-anchor="middle">+</text><circle cx="96" cy="28.2" r="4" class="fond-blanc"></circle><text x="96" y="31.0" text-anchor="middle">0</text><text x="83.0" y="51.0" text-anchor="middle">−</text><text x="114.0" y="51.0" text-anchor="middle">−</text><text x="146.0" y="51.0" text-anchor="middle">+</text><circle cx="132" cy="48.2" r="4" class="fond-blanc"></circle><text x="132" y="51.0" text-anchor="middle">0</text><text x="83.0" y="71.0" text-anchor="middle">+</text><text x="114.0" y="71.0" text-anchor="middle">−</text><text x="146.0" y="71.0" text-anchor="middle">+</text><circle cx="96" cy="68.2" r="4" class="fond-blanc"></circle><text x="96" y="71.0" text-anchor="middle">0</text><circle cx="132" cy="68.2" r="4" class="fond-blanc"></circle><text x="132" y="71.0" text-anchor="middle">0</text></g></svg>
+</div>
+<div class="lignes">
+<p><span class="q-idx">b)</span> Solutions de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">(x-1)(x+3) &lt; 0</annotation></semantics></math> :</p>
+<p><span class="q-idx"></span> <span class="blank-slot grow"><span class="corrige">produit négatif (signe <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>−</mi><annotation encoding="application/x-tex">-</annotation></semantics></math> du tableau) : <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒮</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">]</mo><mi>−</mi><mn>3</mn><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mn>1</mn><mo stretchy="true" form="postfix">[</mo></mrow></mrow><annotation encoding="application/x-tex">\mathcal{S} = \left]-3 \,;\, 1\right[</annotation></semantics></math></span></span></span></p>
+<p><span class="q-idx">c)</span> Solutions de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">(x-1)(x+3) \geqslant 0</annotation></semantics></math> :</p>
+<p><span class="q-idx"></span> <span class="blank-slot grow"><span class="corrige">signe <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>+</mi><annotation encoding="application/x-tex">+</annotation></semantics></math> ou <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math> (bornes incluses) : <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒮</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">]</mo><mi>−</mi><mi>∞</mi><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mo>−</mo><mn>3</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo>∪</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mo>+</mo><mi>∞</mi><mo stretchy="true" form="postfix">[</mo></mrow></mrow><annotation encoding="application/x-tex">\mathcal{S} = \left]-\infty \,;\, -3\right] \cup \left[1 \,;\, +\infty\right[</annotation></semantics></math></span></span></span></p>
+</div>
+<div class="write-frame" data-lignes="6" style="flex:1; min-height:30mm">
+<p><strong>d)</strong> Dresser le tableau de signes de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>−</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x(2-x)</annotation></semantics></math>, puis résoudre <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>−</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x(2-x) &gt; 0</annotation></semantics></math>.</p>
+<div class="corrige">
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> : s’annule en <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math> ; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>1</mn><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a = 1 &gt; 0</annotation></semantics></math>, donc <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>−</mi><annotation encoding="application/x-tex">-</annotation></semantics></math> avant <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>+</mi><annotation encoding="application/x-tex">+</annotation></semantics></math> après.</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>−</mo><mi>x</mi><mo>=</mo><mi>−</mi><mi>x</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2 - x = -x + 2</annotation></semantics></math> : s’annule en <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math> ; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>−</mi><mn>1</mn><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a = -1 &lt; 0</annotation></semantics></math>, donc <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>+</mi><annotation encoding="application/x-tex">+</annotation></semantics></math> avant <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>−</mi><annotation encoding="application/x-tex">-</annotation></semantics></math> après.</p>
+<p>Règle des signes : <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>−</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x(2-x)</annotation></semantics></math> est <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>−</mi><annotation encoding="application/x-tex">-</annotation></semantics></math> sur <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">]</mo><mi>−</mi><mi>∞</mi><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo stretchy="true" form="postfix">[</mo></mrow><annotation encoding="application/x-tex">\left]-\infty \,;\, 0\right[</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>+</mi><annotation encoding="application/x-tex">+</annotation></semantics></math> sur <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">]</mo><mn>0</mn><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mn>2</mn><mo stretchy="true" form="postfix">[</mo></mrow><annotation encoding="application/x-tex">\left]0 \,;\, 2\right[</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>−</mi><annotation encoding="application/x-tex">-</annotation></semantics></math> sur <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">]</mo><mn>2</mn><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mo>+</mo><mi>∞</mi><mo stretchy="true" form="postfix">[</mo></mrow><annotation encoding="application/x-tex">\left]2 \,;\, +\infty\right[</annotation></semantics></math>, nul en <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math> et en <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>.</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>−</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x(2-x) &gt; 0</annotation></semantics></math> : <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒮</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">]</mo><mn>0</mn><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mn>2</mn><mo stretchy="true" form="postfix">[</mo></mrow></mrow><annotation encoding="application/x-tex">\mathcal{S} = \left]0 \,;\, 2\right[</annotation></semantics></math></span></p>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+<!-- ===================================================================== -->
+<!-- PAGE 2 (VERSO) — FONCTION CARRÉ, ÉQUATIONS, INÉQUATIONS                -->
+<!-- ===================================================================== -->
+<div class="page">
+<div class="entete" data-titre="1STI2D — Activité préparatoire : fonctions polynômes de degré 2" data-infos="Chapitre V • Verso">
+
+</div>
+<div class="cols">
+<!-- ---------- Colonne gauche ---------- -->
+<div class="col">
+<!-- 6. La fonction carré -->
+<section id="la-fonction-carré" class="exo-block remplir">
+<h2>6. La fonction carré</h2>
+<p>On note <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> la fonction définie sur <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="double-struck">ℝ</mi><annotation encoding="application/x-tex">\mathbb{R}</annotation></semantics></math> par <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">f(x) = x^2</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒞</mi><annotation encoding="application/x-tex">\mathcal{C}</annotation></semantics></math> sa courbe.</p>
+<div class="fig-wrap">
+<svg class="fig-parabole" viewbox="-96 -166 192 189" role="img" aria-label="Courbe de la fonction carré"><g class="grille"><line x1="-72" y1="16" x2="-72" y2="-156.8"></line><line x1="-48" y1="16" x2="-48" y2="-156.8"></line><line x1="-24" y1="16" x2="-24" y2="-156.8"></line><line x1="0" y1="16" x2="0" y2="-156.8"></line><line x1="24" y1="16" x2="24" y2="-156.8"></line><line x1="48" y1="16" x2="48" y2="-156.8"></line><line x1="72" y1="16" x2="72" y2="-156.8"></line><line x1="-88.80000000000001" y1="16" x2="88.80000000000001" y2="16"></line><line x1="-88.80000000000001" y1="0" x2="88.80000000000001" y2="0"></line><line x1="-88.80000000000001" y1="-16" x2="88.80000000000001" y2="-16"></line><line x1="-88.80000000000001" y1="-32" x2="88.80000000000001" y2="-32"></line><line x1="-88.80000000000001" y1="-48" x2="88.80000000000001" y2="-48"></line><line x1="-88.80000000000001" y1="-64" x2="88.80000000000001" y2="-64"></line><line x1="-88.80000000000001" y1="-80" x2="88.80000000000001" y2="-80"></line><line x1="-88.80000000000001" y1="-96" x2="88.80000000000001" y2="-96"></line><line x1="-88.80000000000001" y1="-112" x2="88.80000000000001" y2="-112"></line><line x1="-88.80000000000001" y1="-128" x2="88.80000000000001" y2="-128"></line><line x1="-88.80000000000001" y1="-144" x2="88.80000000000001" y2="-144"></line><line x1="-84.0" y1="16" x2="-84.0" y2="-156.8" class="fin"></line><line x1="-60.0" y1="16" x2="-60.0" y2="-156.8" class="fin"></line><line x1="-36.0" y1="16" x2="-36.0" y2="-156.8" class="fin"></line><line x1="-12.0" y1="16" x2="-12.0" y2="-156.8" class="fin"></line><line x1="12.0" y1="16" x2="12.0" y2="-156.8" class="fin"></line><line x1="36.0" y1="16" x2="36.0" y2="-156.8" class="fin"></line><line x1="60.0" y1="16" x2="60.0" y2="-156.8" class="fin"></line><line x1="84.0" y1="16" x2="84.0" y2="-156.8" class="fin"></line></g><g class="axes"><line x1="-91.19999999999999" y1="0" x2="90.0" y2="0"></line><polygon points="90.0,-2.5 96.0,0 90.0,2.5"></polygon><line x1="0" y1="16" x2="0" y2="-158.4"></line><polygon points="-2.5,-158.4 0,-164.4 2.5,-158.4"></polygon></g><g class="labels" font-family="&#39;Maths Schola&#39;, math, serif" font-size="7.5"><text x="-72" y="8.5" text-anchor="middle">−3</text><text x="-48" y="8.5" text-anchor="middle">−2</text><text x="-24" y="8.5" text-anchor="middle">−1</text><text x="24" y="8.5" text-anchor="middle">1</text><text x="48" y="8.5" text-anchor="middle">2</text><text x="72" y="8.5" text-anchor="middle">3</text><text x="-3" y="-13.4" text-anchor="end">1</text><text x="-3" y="-29.4" text-anchor="end">2</text><text x="-3" y="-45.4" text-anchor="end">3</text><text x="-3" y="-61.4" text-anchor="end">4</text><text x="-3" y="-77.4" text-anchor="end">5</text><text x="-3" y="-93.4" text-anchor="end">6</text><text x="-3" y="-109.4" text-anchor="end">7</text><text x="-3" y="-125.4" text-anchor="end">8</text><text x="-3" y="-141.4" text-anchor="end">9</text><text x="-3" y="8.5" text-anchor="end">0</text><text x="92.0" y="-4">𝑥</text><text x="4" y="-159.4">𝑦</text></g><polyline class="courbe" points="-74.75,-155.20 -74.00,-152.11 -73.25,-149.05 -72.51,-146.03 -71.76,-143.03 -71.01,-140.07 -70.26,-137.13 -69.52,-134.23 -68.77,-131.36 -68.02,-128.52 -67.27,-125.71 -66.53,-122.93 -65.78,-120.19 -65.03,-117.47 -64.28,-114.79 -63.54,-112.13 -62.79,-109.51 -62.04,-106.92 -61.29,-104.36 -60.55,-101.83 -59.80,-99.33 -59.05,-96.86 -58.30,-94.42 -57.56,-92.02 -56.81,-89.64 -56.06,-87.30 -55.31,-84.99 -54.57,-82.71 -53.82,-80.46 -53.07,-78.24 -52.32,-76.05 -51.58,-73.89 -50.83,-71.76 -50.08,-69.67 -49.33,-67.61 -48.59,-65.57 -47.84,-63.57 -47.09,-61.60 -46.34,-59.66 -45.60,-57.75 -44.85,-55.87 -44.10,-54.03 -43.35,-52.21 -42.61,-50.42 -41.86,-48.67 -41.11,-46.95 -40.36,-45.26 -39.62,-43.60 -38.87,-41.97 -38.12,-40.37 -37.37,-38.80 -36.63,-37.26 -35.88,-35.76 -35.13,-34.28 -34.38,-32.84 -33.64,-31.43 -32.89,-30.05 -32.14,-28.70 -31.39,-27.38 -30.65,-26.09 -29.90,-24.83 -29.15,-23.61 -28.40,-22.41 -27.66,-21.25 -26.91,-20.11 -26.16,-19.01 -25.41,-17.94 -24.67,-16.90 -23.92,-15.89 -23.17,-14.91 -22.42,-13.97 -21.68,-13.05 -20.93,-12.17 -20.18,-11.31 -19.43,-10.49 -18.69,-9.70 -17.94,-8.94 -17.19,-8.21 -16.44,-7.51 -15.70,-6.84 -14.95,-6.21 -14.20,-5.60 -13.45,-5.03 -12.71,-4.49 -11.96,-3.97 -11.21,-3.49 -10.46,-3.04 -9.72,-2.62 -8.97,-2.23 -8.22,-1.88 -7.47,-1.55 -6.73,-1.26 -5.98,-0.99 -5.23,-0.76 -4.48,-0.56 -3.74,-0.39 -2.99,-0.25 -2.24,-0.14 -1.49,-0.06 -0.75,-0.02 0.00,-0.00 0.75,-0.02 1.49,-0.06 2.24,-0.14 2.99,-0.25 3.74,-0.39 4.48,-0.56 5.23,-0.76 5.98,-0.99 6.73,-1.26 7.47,-1.55 8.22,-1.88 8.97,-2.23 9.72,-2.62 10.46,-3.04 11.21,-3.49 11.96,-3.97 12.71,-4.49 13.45,-5.03 14.20,-5.60 14.95,-6.21 15.70,-6.84 16.44,-7.51 17.19,-8.21 17.94,-8.94 18.69,-9.70 19.43,-10.49 20.18,-11.31 20.93,-12.17 21.68,-13.05 22.42,-13.97 23.17,-14.91 23.92,-15.89 24.67,-16.90 25.41,-17.94 26.16,-19.01 26.91,-20.11 27.66,-21.25 28.40,-22.41 29.15,-23.61 29.90,-24.83 30.65,-26.09 31.39,-27.38 32.14,-28.70 32.89,-30.05 33.64,-31.43 34.38,-32.84 35.13,-34.28 35.88,-35.76 36.63,-37.26 37.37,-38.80 38.12,-40.37 38.87,-41.97 39.62,-43.60 40.36,-45.26 41.11,-46.95 41.86,-48.67 42.61,-50.42 43.35,-52.21 44.10,-54.03 44.85,-55.87 45.60,-57.75 46.34,-59.66 47.09,-61.60 47.84,-63.57 48.59,-65.57 49.33,-67.61 50.08,-69.67 50.83,-71.76 51.58,-73.89 52.32,-76.05 53.07,-78.24 53.82,-80.46 54.57,-82.71 55.31,-84.99 56.06,-87.30 56.81,-89.64 57.56,-92.02 58.30,-94.42 59.05,-96.86 59.80,-99.33 60.55,-101.83 61.29,-104.36 62.04,-106.92 62.79,-109.51 63.54,-112.13 64.28,-114.79 65.03,-117.47 65.78,-120.19 66.53,-122.93 67.27,-125.71 68.02,-128.52 68.77,-131.36 69.52,-134.23 70.26,-137.13 71.01,-140.07 71.76,-143.03 72.51,-146.03 73.25,-149.05 74.00,-152.11 74.75,-155.20"></polyline><text x="58.800000000000004" y="-115.2" font-family="&#39;Maths Schola&#39;, math, serif" font-size="9" class="nom-courbe">𝒞</text><g class="corrige-svg"><line x1="-88.80000000000001" y1="-64" x2="88.80000000000001" y2="-64" class="tir"></line><text x="-87.6" y="-66" font-size="6.5" font-family="&#39;Maths Schola&#39;, math, serif">𝑦 = 4</text><line x1="-48" y1="-64" x2="-48" y2="0" class="tir fin"></line><circle cx="-48" cy="-64" r="1.6"></circle><line x1="48" y1="-64" x2="48" y2="0" class="tir fin"></line><circle cx="48" cy="-64" r="1.6"></circle><line x1="-48" y1="-2.2" x2="48" y2="-2.2" class="epais"></line><circle cx="-48" cy="-2.2" r="1.7" class="ouvert"></circle><circle cx="48" cy="-2.2" r="1.7" class="ouvert"></circle><text x="-34.8" y="-5" font-size="7" font-weight="700" class="txt">a</text><line x1="-88.80000000000001" y1="-48" x2="88.80000000000001" y2="-48" class="tir"></line><text x="66.0" y="-50" font-size="6.5" font-family="&#39;Maths Schola&#39;, math, serif">𝑦 = 3</text><line x1="-41.57" y1="-48" x2="-41.57" y2="13" class="tir fin"></line><circle cx="-41.57" cy="-48" r="1.6"></circle><line x1="41.57" y1="-48" x2="41.57" y2="13" class="tir fin"></line><circle cx="41.57" cy="-48" r="1.6"></circle><line x1="-91.19999999999999" y1="13" x2="-41.57" y2="13" class="epais"></line><line x1="41.57" y1="13" x2="91.19999999999999" y2="13" class="epais"></line><circle cx="-41.57" cy="13" r="1.7" class="ouvert"></circle><circle cx="41.57" cy="13" r="1.7" class="ouvert"></circle><text x="-79.19999999999999" y="20.5" font-size="7" font-weight="700" class="txt">b</text><text x="-41.57" y="20.5" font-size="6.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">−√3</text><text x="41.57" y="20.5" font-size="6.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">√3</text></g></svg>
+</div>
+<div class="lignes">
+<p><span class="q-idx">a)</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo></mrow><annotation encoding="application/x-tex">f(-3) =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>3</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>=</mo></mrow><annotation encoding="application/x-tex">(-3)^2 =</annotation></semantics></math> <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>9</mn><annotation encoding="application/x-tex">9</annotation></semantics></math></span></span></span></p>
+<p><span class="q-idx"></span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mtext mathvariant="normal">,</mtext><mn>5</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo></mrow><annotation encoding="application/x-tex">f(1\text{,}5) =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mtext mathvariant="normal">,</mtext><msup><mn>5</mn><mn>2</mn></msup><mo>=</mo></mrow><annotation encoding="application/x-tex">1\text{,}5^2 =</annotation></semantics></math> <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mtext mathvariant="normal">,</mtext><mn>25</mn></mrow><annotation encoding="application/x-tex">2\text{,}25</annotation></semantics></math></span></span></span></p>
+<p><span class="q-idx"></span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mtext mathvariant="normal">,</mtext><mn>5</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo></mrow><annotation encoding="application/x-tex">f(-1\text{,}5) =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mtext mathvariant="normal">,</mtext><mn>5</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>=</mo></mrow><annotation encoding="application/x-tex">(-1\text{,}5)^2 =</annotation></semantics></math> <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mtext mathvariant="normal">,</mtext><mn>25</mn></mrow><annotation encoding="application/x-tex">2\text{,}25</annotation></semantics></math></span> (même image que <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mtext mathvariant="normal">,</mtext><mn>5</mn></mrow><annotation encoding="application/x-tex">1\text{,}5</annotation></semantics></math>)</span></span></p>
+<p><span class="q-idx">b)</span> Antécédents de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math> par <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> : <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mn>4</mn><mo>⇔</mo><mi>x</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x^2 = 4 \iff x = 2</annotation></semantics></math> ou <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x = -2</annotation></semantics></math> : <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math></span></span></span></p>
+<p><span class="q-idx">c)</span> La courbe <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒞</mi><annotation encoding="application/x-tex">\mathcal{C}</annotation></semantics></math> s’appelle une <span class="blank-slot grow"><span class="corrige"><span class="resultat">parabole</span></span></span></p>
+<p><span class="q-idx"></span> Son sommet est le point <span class="blank-slot grow"><span class="corrige"><span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(0\,;\,0)</annotation></semantics></math></span>, point le plus bas de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒞</mi><annotation encoding="application/x-tex">\mathcal{C}</annotation></semantics></math></span></span></p>
+</div>
+<p><span class="q-idx">d)</span> Pour tout réel <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>x</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(-x)^2 = x^2</annotation></semantics></math>, donc <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(-x) = f(x)</annotation></semantics></math>. Interpréter sur la courbe :</p>
+<div class="lignes">
+<p><span class="q-idx"></span> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(x \,;\, x^2)</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>M</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>x</mi><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M&#39;(-x \,;\, x^2)</annotation></semantics></math> sont sur <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒞</mi><annotation encoding="application/x-tex">\mathcal{C}</annotation></semantics></math> : <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒞</mi><annotation encoding="application/x-tex">\mathcal{C}</annotation></semantics></math> est symétrique par rapport à l’axe des ordonnées</span>.</span></span></p>
+</div>
+<p><span class="q-idx">e)</span> Compléter le tableau de variations de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>.</p>
+<div class="fig-wrap">
+<svg class="fig-tableau" viewbox="-1 -1 178 54" role="img" aria-label="Tableau de variations à compléter"><g class="cadre"><rect x="0" y="0" width="176" height="52" /><line x1="0" y1="16" x2="176" y2="16"></line><line x1="40" y1="0" x2="40" y2="52"></line></g><g class="labels" font-family="&#39;Maths Schola&#39;, math, serif" font-size="8"><text x="20.0" y="10.8" text-anchor="middle">𝑥</text><text x="20.0" y="37.0" text-anchor="middle">𝑓</text><text x="52" y="10.8" text-anchor="middle">−∞</text><text x="164" y="10.8" text-anchor="middle">+∞</text></g><g class="corrige-svg" font-family="&#39;Maths Schola&#39;, math, serif" font-size="8.5"><text x="108.0" y="10.8" text-anchor="middle">0</text><text x="108.0" y="49" text-anchor="middle">0</text><line x1="54" y1="22" x2="100.0" y2="42" class="fleche"></line><line x1="116.0" y1="42" x2="162" y2="22" class="fleche"></line><polygon points="100.0,42 93.5,38.5 96.8,35"></polygon><polygon points="162,22 159.4,29.2 155.7,26.2"></polygon></g></svg>
+</div>
+<div class="lignes">
+<p><span class="q-idx">f)</span> Minimum de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> : <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>≥</mo><mn>0</mn><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x^2 \geqslant 0 = f(0)</annotation></semantics></math>, donc le minimum est <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></span></span></span></p>
+<p><span class="q-idx"></span> atteint en <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo></mrow><annotation encoding="application/x-tex">x =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></span></span></span></p>
+</div>
+<div class="write-frame" data-lignes="5" style="flex:1; min-height:28mm">
+<p><strong>g)</strong> Sans calculer, comparer <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>2</mn><mtext mathvariant="normal">,</mtext><mn>3</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(-2\text{,}3)^2</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mtext mathvariant="normal">,</mtext><mn>7</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(-1\text{,}7)^2</annotation></semantics></math> à l’aide du tableau de variations.</p>
+<div class="corrige">
+<div class="propriete-corrige">
+<p>Une fonction décroissante sur un intervalle change l’ordre : si <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&lt;</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a &lt; b</annotation></semantics></math> dans cet intervalle, alors <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(a) &gt; f(b)</annotation></semantics></math>.</p>
+</div>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn><mtext mathvariant="normal">,</mtext><mn>3</mn></mrow><annotation encoding="application/x-tex">-2\text{,}3</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn><mtext mathvariant="normal">,</mtext><mn>7</mn></mrow><annotation encoding="application/x-tex">-1\text{,}7</annotation></semantics></math> appartiennent à <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">]</mo><mi>−</mi><mi>∞</mi><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\left]-\infty \,;\, 0\right]</annotation></semantics></math>, où <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> est décroissante.</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn><mtext mathvariant="normal">,</mtext><mn>3</mn><mo>&lt;</mo><mi>−</mi><mn>1</mn><mtext mathvariant="normal">,</mtext><mn>7</mn></mrow><annotation encoding="application/x-tex">-2\text{,}3 &lt; -1\text{,}7</annotation></semantics></math>, donc <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>2</mn><mtext mathvariant="normal">,</mtext><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mtext mathvariant="normal">,</mtext><mn>7</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(-2\text{,}3) &gt; f(-1\text{,}7)</annotation></semantics></math>, c’est-à-dire <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>2</mn><mtext mathvariant="normal">,</mtext><mn>3</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>&gt;</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mtext mathvariant="normal">,</mtext><mn>7</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(-2\text{,}3)^2 &gt; (-1\text{,}7)^2</annotation></semantics></math></span>.</p>
+</div>
+</div>
+</section>
+</div>
+<!-- ---------- Colonne droite ---------- -->
+<div class="col">
+<!-- 7. Équations x² = a -->
+<section id="équations-x2-a" class="exo-block">
+<h2>7. Équations <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">x^2 = a</annotation></semantics></math></h2>
+<div class="rappel">
+<p><strong>Pour tout réel <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>, l’équation <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">x^2 = a</annotation></semantics></math> :</strong></p>
+<ul>
+<li>si <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a &gt; 0</annotation></semantics></math>, a deux solutions : <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mi>a</mi></msqrt><annotation encoding="application/x-tex">\sqrt{a}</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msqrt><mi>a</mi></msqrt></mrow><annotation encoding="application/x-tex">-\sqrt{a}</annotation></semantics></math> ;</li>
+<li>si <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a = 0</annotation></semantics></math>, a une seule solution : <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math> ;</li>
+<li>si <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a &lt; 0</annotation></semantics></math>, n’a aucune solution.</li>
+</ul>
+</div>
+<div class="lignes">
+<p><span class="q-idx">a)</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">x^2 = 25</annotation></semantics></math> : <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>25</mn><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">25 &gt; 0</annotation></semantics></math> : <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><msqrt><mn>25</mn></msqrt><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">x = \sqrt{25} = 5</annotation></semantics></math> ou <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>−</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">x = -5</annotation></semantics></math> ; <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒮</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>−</mi><mn>5</mn><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mn>5</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\mathcal{S} = \{-5 \,;\, 5\}</annotation></semantics></math></span></span></span></p>
+<p><span class="q-idx">b)</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">x^2 = 7</annotation></semantics></math> : <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">7 &gt; 0</annotation></semantics></math> : <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><msqrt><mn>7</mn></msqrt></mrow><annotation encoding="application/x-tex">x = \sqrt{7}</annotation></semantics></math> ou <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>−</mi><msqrt><mn>7</mn></msqrt></mrow><annotation encoding="application/x-tex">x = -\sqrt{7}</annotation></semantics></math> ; <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒮</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>−</mi><msqrt><mn>7</mn></msqrt><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><msqrt><mn>7</mn></msqrt><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\mathcal{S} = \{-\sqrt{7} \,;\, \sqrt{7}\}</annotation></semantics></math></span></span></span></p>
+<p><span class="q-idx">c)</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mi>−</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">x^2 = -4</annotation></semantics></math> : <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>4</mn><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">-4 &lt; 0</annotation></semantics></math> : aucune solution ; <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒮</mi><mo>=</mo><mi>⌀</mi></mrow><annotation encoding="application/x-tex">\mathcal{S} = \varnothing</annotation></semantics></math></span></span></span></p>
+<p><span class="q-idx">d)</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x^2 = 0</annotation></semantics></math> : <span class="blank-slot grow"><span class="corrige">seule solution <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math> ; <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒮</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\mathcal{S} = \{0\}</annotation></semantics></math></span></span></span></p>
+</div>
+<p><span class="sous-titre">Se ramener à <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">x^2 = a</annotation></semantics></math>, puis résoudre</span></p>
+<div class="two-cols-grid">
+<div class="write-frame" data-lignes="3" style="height:30mm">
+<p><strong>e)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>18</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">2x^2 - 18 = 0</annotation></semantics></math></p>
+<div class="corrige">
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mn>18</mn><mo>⇔</mo><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">2x^2 = 18 \iff x^2 = 9</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">9 &gt; 0</annotation></semantics></math> : <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x = 3</annotation></semantics></math> ou <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>−</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">x = -3</annotation></semantics></math></p>
+<p><span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒮</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>−</mi><mn>3</mn><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mn>3</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\mathcal{S} = \{-3 \,;\, 3\}</annotation></semantics></math></span></p>
+</div>
+</div>
+<div class="write-frame" data-lignes="3" style="height:30mm">
+<p><strong>f)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>5</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">3x^2 + 5 = 2</annotation></semantics></math></p>
+<div class="corrige">
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mi>−</mi><mn>3</mn><mo>⇔</mo><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">3x^2 = -3 \iff x^2 = -1</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">-1 &lt; 0</annotation></semantics></math> : aucune solution.</p>
+<p><span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒮</mi><mo>=</mo><mi>⌀</mi></mrow><annotation encoding="application/x-tex">\mathcal{S} = \varnothing</annotation></semantics></math></span></p>
+</div>
+</div>
+</div>
+<div class="write-frame" data-lignes="3" style="height:28mm">
+<p><strong>g)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">(x-1)^2 = 16</annotation></semantics></math></p>
+<div class="corrige">
+<p>On pose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mi>x</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">X = x - 1</annotation></semantics></math> : <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>X</mi><mn>2</mn></msup><mo>=</mo><mn>16</mn><mo>⇔</mo><mi>X</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">X^2 = 16 \iff X = 4</annotation></semantics></math> ou <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mi>−</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">X = -4</annotation></semantics></math>.</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>−</mo><mn>1</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">x - 1 = 4</annotation></semantics></math> ou <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>−</mo><mn>1</mn><mo>=</mo><mi>−</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">x - 1 = -4</annotation></semantics></math>, soit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">x = 5</annotation></semantics></math> ou <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>−</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">x = -3</annotation></semantics></math>.</p>
+<p><span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒮</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>−</mi><mn>3</mn><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mn>5</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\mathcal{S} = \{-3 \,;\, 5\}</annotation></semantics></math></span></p>
+</div>
+</div>
+</section>
+<!-- 8. Inéquations : lecture graphique -->
+<section id="inéquations-et-courbe-de-x2" class="exo-block">
+<h2>8. Inéquations et courbe de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mn>2</mn></msup><annotation encoding="application/x-tex">x^2</annotation></semantics></math></h2>
+<p>Résoudre graphiquement à l’aide de la courbe <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒞</mi><annotation encoding="application/x-tex">\mathcal{C}</annotation></semantics></math> du 6. (tracer les droites utiles).</p>
+<div class="lignes">
+<p><span class="q-idx">a)</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>&lt;</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">x^2 &lt; 4</annotation></semantics></math> : <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒞</mi><annotation encoding="application/x-tex">\mathcal{C}</annotation></semantics></math> strictement sous la droite <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">y = 4</annotation></semantics></math>, qu’elle coupe en <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x = -2</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x = 2</annotation></semantics></math> : <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒮</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">]</mo><mi>−</mi><mn>2</mn><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mn>2</mn><mo stretchy="true" form="postfix">[</mo></mrow></mrow><annotation encoding="application/x-tex">\mathcal{S} = \left]-2 \,;\, 2\right[</annotation></semantics></math></span></span></span></p>
+<p><span class="q-idx">b)</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>&gt;</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x^2 &gt; 3</annotation></semantics></math> : <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒞</mi><annotation encoding="application/x-tex">\mathcal{C}</annotation></semantics></math> strictement au-dessus de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">y = 3</annotation></semantics></math>, qu’elle coupe en <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>±</mi><msqrt><mn>3</mn></msqrt></mrow><annotation encoding="application/x-tex">x = \pm\sqrt{3}</annotation></semantics></math> : <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒮</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">]</mo><mi>−</mi><mi>∞</mi><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mo>−</mo><msqrt><mn>3</mn></msqrt><mo stretchy="true" form="postfix">[</mo></mrow><mo>∪</mo><mrow><mo stretchy="true" form="prefix">]</mo><msqrt><mn>3</mn></msqrt><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mo>+</mo><mi>∞</mi><mo stretchy="true" form="postfix">[</mo></mrow></mrow><annotation encoding="application/x-tex">\mathcal{S} = \left]-\infty \,;\, -\sqrt{3}\right[ \cup \left]\sqrt{3} \,;\, +\infty\right[</annotation></semantics></math></span></span></span></p>
+<p><span class="q-idx">c)</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>≥</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">x^2 \geqslant -1</annotation></semantics></math> : <span class="blank-slot grow"><span class="corrige">un carré est positif, donc <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>≥</mo><mn>0</mn><mo>&gt;</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">x^2 \geqslant 0 &gt; -1</annotation></semantics></math> pour tout <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> : <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒮</mi><mo>=</mo><mi mathvariant="double-struck">ℝ</mi></mrow><annotation encoding="application/x-tex">\mathcal{S} = \mathbb{R}</annotation></semantics></math></span></span></span></p>
+</div>
+</section>
+<!-- 9. Vers le chapitre V -->
+<section id="vers-le-chapitre-v" class="exo-block remplir repartir">
+<h2>9. Vers le chapitre V</h2>
+<p>Soit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">g(x) = (x-1)(x+3)</annotation></semantics></math>, déjà étudiée au 5. On admet que sa courbe est une parabole, symétrique par rapport à la droite verticale passant par le milieu de ses deux racines.</p>
+<div class="lignes">
+<p><span class="q-idx">a)</span> Forme développée : <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo></mrow><annotation encoding="application/x-tex">g(x) =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>−</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo>=</mo></mrow><annotation encoding="application/x-tex">x^2 + 3x - x - 3 =</annotation></semantics></math> <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x^2 + 2x - 3</annotation></semantics></math></span></span></span></p>
+<p><span class="q-idx">b)</span> Racines de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math> (solutions de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g(x) = 0</annotation></semantics></math>) :</p>
+<p><span class="q-idx"></span> <span class="blank-slot grow"><span class="corrige">produit nul : <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>−</mo><mn>1</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x - 1 = 0</annotation></semantics></math> ou <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mn>3</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x + 3 = 0</annotation></semantics></math> ; <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">-3</annotation></semantics></math></span></span></span></p>
+<p><span class="q-idx">c)</span> Axe de symétrie : droite d’équation</p>
+<p><span class="q-idx"></span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo></mrow><annotation encoding="application/x-tex">x =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige">milieu des racines : <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true"><mfrac><mrow><mi>−</mi><mn>3</mn><mo>+</mo><mn>1</mn></mrow><mn>2</mn></mfrac></mstyle><mo>=</mo></mrow><annotation encoding="application/x-tex">\dfrac{-3 + 1}{2} =</annotation></semantics></math> <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span></span></span></p>
+<p><span class="q-idx">d)</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo></mrow><annotation encoding="application/x-tex">g(-1) =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>+</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>×</mo><mn>2</mn><mo>=</mo></mrow><annotation encoding="application/x-tex">(-1 - 1)(-1 + 3) = (-2) \times 2 =</annotation></semantics></math> <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">-4</annotation></semantics></math></span></span></span></p>
+<p><span class="q-idx"></span> Sommet de la parabole : <span class="blank-slot grow"><span class="corrige"><span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mo>−</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S(-1 \,;\, -4)</annotation></semantics></math></span> (sur l’axe <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">x = -1</annotation></semantics></math>)</span></span></p>
+</div>
+</section>
+</div>
+</div>
+</div>
+
+<script>
+/* =====================================================================
+   En-tête, cadres de rédaction, boutons Corrigé / PDF — version
+   multi-pages (recto-verso) dérivée du modèle ds-a4.js.
+   ===================================================================== */
+(function () {
+  "use strict";
+
+  const pages = Array.prototype.slice.call(document.querySelectorAll(".page"));
+  if (!pages.length) {
+    return;
+  }
+  const n = pages.length;
+
+  /* Noms des PDF (convention du projet : version après le TYPE) */
+  const d = pages[0].dataset;
+  const nomPdf = d.pdf || document.title || "Document";
+  const nomEleve = d.pdfEleve || nomPdf + "_ELEVE";
+  const nomCorrige = d.pdfCorrige || nomPdf + "_CORRIGE";
+
+  /* ---------- 1. Feuilles centrées ---------- */
+  const viewer = document.createElement("div");
+  viewer.className = "viewer-wrapper";
+  document.body.prepend(viewer);
+  pages.forEach(function (p) { viewer.appendChild(p); });
+
+  /* ---------- 1 bis. Racines carrées (MathML) ----------
+     Avec STIX Two Math, Chrome laisse un vide d'environ 0,4 em à droite de
+     chaque racine (√a  et). On mesure le vide réel, police chargée, et on
+     le retire : sans effet avec une police qui n'a pas le défaut (Cambria). */
+  function ajusterRacines() {
+    document.querySelectorAll("msqrt").forEach(function (r) {
+      const dernier = r.lastElementChild;
+      /* Élément masqué (copies pour l'export PDF) : non mesurable, on n'y touche pas */
+      if (!dernier || !r.getClientRects().length) {
+        return;
+      }
+      r.style.marginInlineEnd = "";
+      const fs = parseFloat(getComputedStyle(r).fontSize) || 16;
+      const vide = (r.getBoundingClientRect().right - dernier.getBoundingClientRect().right) / fs;
+      const garde = 0.06;
+      if (vide > garde) {
+        r.style.marginInlineEnd = (-(vide - garde)).toFixed(3) + "em";
+      }
+    });
+  }
+  ajusterRacines();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () {
+      ajusterRacines();
+      /* Export déjà préparé (?pdf=complet) : refaire les copies avec les racines ajustées */
+      if (document.body.classList.contains("printing-combined")) {
+        prepareCombined();
+      }
+    });
+  }
+
+  /* ---------- 2. En-têtes (titre + infos, sans nom ni note) ---------- */
+  document.querySelectorAll(".entete").forEach(function (div) {
+    const header = document.createElement("header");
+    header.className = "exam-header";
+    header.innerHTML =
+      '<div class="title-group"><h1 class="exam-title"></h1>' +
+      '<span class="badge-corrige">CORRIGÉ</span></div>' +
+      '<span class="meta-duration"></span>';
+    header.querySelector(".exam-title").textContent = div.dataset.titre || "";
+    header.querySelector(".meta-duration").textContent = div.dataset.infos || "";
+    div.replaceWith(header);
+  });
+
+  /* ---------- 3. Cadres de rédaction ---------- */
+  document.querySelectorAll(".write-frame").forEach(function (frame) {
+    const enonce = frame.firstElementChild;
+    if (enonce && !enonce.classList.contains("corrige")) {
+      enonce.classList.add("frame-enonce");
+    }
+    const body = document.createElement("div");
+    body.className = "frame-body";
+    const lignes = document.createElement("div");
+    lignes.className = "student-ruled-lines";
+    lignes.setAttribute("aria-hidden", "true");
+    const k = parseInt(frame.dataset.lignes || "3", 10);
+    for (let i = 0; i < k; i += 1) {
+      lignes.appendChild(document.createElement("span"));
+    }
+    body.appendChild(lignes);
+    frame.querySelectorAll(":scope > .corrige").forEach(function (c) {
+      c.classList.add("frame-corrige-text");
+      body.appendChild(c);
+    });
+    frame.appendChild(body);
+  });
+
+  /* ---------- 4. Boutons flottants ---------- */
+  const icones = {
+    oeil: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>',
+    imprimante: '<polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect>',
+    page: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline>',
+    pages: '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>'
+  };
+  function svg(nom, taille) {
+    return '<svg width="' + taille + '" height="' + taille + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + icones[nom] + "</svg>";
+  }
+  const pl = n > 1 ? " pages)" : " page)";
+
+  const combined = document.createElement("div");
+  combined.id = "print-combined-container";
+  combined.setAttribute("aria-hidden", "true");
+  document.body.appendChild(combined);
+
+  const fab = document.createElement("div");
+  fab.id = "fab-container";
+  fab.innerHTML =
+    '<div id="pdf-menu" role="menu" aria-label="Export PDF">' +
+    '  <div class="fab-menu-title">Export PDF</div>' +
+    '  <button type="button" class="fab-action" role="menuitem" data-action="vue">' + svg("page", 16) +
+    '    <span>Vue en cours<small id="pdf-current-label"></small></span></button>' +
+    '  <button type="button" class="fab-action" role="menuitem" data-action="deux">' + svg("pages", 16) +
+    "    <span>Énoncé + corrigé<small>" + 2 * n + " pages</small></span></button>" +
+    "</div>" +
+    '<div class="fab-row">' +
+    '  <button type="button" class="fab-btn" id="btn-toggle-corrige" aria-pressed="false">' + svg("oeil", 18) +
+    '    <span id="btn-corr-label">Afficher le corrigé</span></button>' +
+    '  <button type="button" class="fab-btn" id="btn-pdf" aria-haspopup="menu" aria-expanded="false" aria-controls="pdf-menu">' + svg("imprimante", 18) +
+    "    <span>PDF</span></button>" +
+    "</div>";
+  document.body.appendChild(fab);
+
+  const pdfBtn = document.getElementById("btn-pdf");
+  const pdfMenu = document.getElementById("pdf-menu");
+
+  function closePdfMenu() {
+    pdfMenu.classList.remove("open");
+    pdfBtn.setAttribute("aria-expanded", "false");
+  }
+
+  function titreVue() {
+    return document.body.classList.contains("show-corrige") ? nomCorrige : nomEleve;
+  }
+
+  function cleanupCombinedPrint() {
+    document.body.classList.remove("printing-combined");
+    combined.innerHTML = "";
+    document.title = titreVue();
+  }
+
+  function setCorrige(isShowing) {
+    cleanupCombinedPrint();
+    document.body.classList.toggle("show-corrige", isShowing);
+    document.title = titreVue();
+    document.getElementById("btn-corr-label").textContent = isShowing ? "Masquer le corrigé" : "Afficher le corrigé";
+    document.getElementById("pdf-current-label").textContent = (isShowing ? "Corrigé (" : "Version élève (") + n + pl;
+    const btn = document.getElementById("btn-toggle-corrige");
+    btn.classList.toggle("is-active", isShowing);
+    btn.setAttribute("aria-pressed", String(isShowing));
+  }
+
+  function stripIds(root) {
+    root.removeAttribute("id");
+    root.querySelectorAll("[id]").forEach(function (el) { el.removeAttribute("id"); });
+    return root;
+  }
+
+  function printCurrentPage() {
+    cleanupCombinedPrint();
+    closePdfMenu();
+    window.print();
+  }
+
+  /* Énoncé (toutes les pages) puis corrigé (toutes les pages) */
+  function prepareCombined() {
+    cleanupCombinedPrint();
+    closePdfMenu();
+    pages.forEach(function (p) {
+      const c = stripIds(p.cloneNode(true));
+      c.classList.add("is-eleve");
+      combined.appendChild(c);
+    });
+    pages.forEach(function (p) {
+      const c = stripIds(p.cloneNode(true));
+      c.classList.add("is-corrige");
+      combined.appendChild(c);
+    });
+    document.body.classList.add("printing-combined");
+    document.title = nomPdf;
+  }
+
+  function printCombinedPDF() {
+    prepareCombined();
+    window.addEventListener("afterprint", cleanupCombinedPrint, { once: true });
+    window.print();
+  }
+
+  document.getElementById("btn-toggle-corrige").addEventListener("click", function () {
+    setCorrige(!document.body.classList.contains("show-corrige"));
+  });
+  pdfBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    const isOpen = pdfMenu.classList.toggle("open");
+    pdfBtn.setAttribute("aria-expanded", String(isOpen));
+  });
+  pdfMenu.querySelector('[data-action="vue"]').addEventListener("click", printCurrentPage);
+  pdfMenu.querySelector('[data-action="deux"]').addEventListener("click", printCombinedPDF);
+  document.addEventListener("click", function (e) {
+    if (!fab.contains(e.target)) { closePdfMenu(); }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { closePdfMenu(); }
+  });
+
+  const params = new URLSearchParams(window.location.search);
+  setCorrige(params.has("corrige") || document.body.classList.contains("show-corrige"));
+  if (params.get("pdf") === "complet") {
+    prepareCombined();
+  }
+
+  window.dsA4 = { setCorrige: setCorrige, printCurrentPage: printCurrentPage, printCombinedPDF: printCombinedPDF };
+})();
+</script>
+
+
+
+
+</body></html>
