@@ -33,5 +33,6 @@ Les pages des 1STI proposent « Afficher le corrigé » et « PDF » ; ajouter `
 ## Organisation
 
 - Les dossiers reprennent l'arborescence du dépôt de travail (`1STI/Cours/…`) ; seuls des `.html` autonomes sont publiés ici (pages Quarto, figures 3D interactives).
+- Les PDF reliés par une page (fiches, corrigés, corrections détaillées) sont rangés à côté d’elle, exactement comme dans la collection PDF locale : la même page `index.html` fonctionne ainsi en local, sur la clé USB et en ligne, sans modifier ses liens relatifs.
 - `.nojekyll` : indispensable pour que GitHub Pages serve les dossiers commençant par `_` (`_TEDS/`).
 - `Font/` : polices partagées par toutes les pages (Source Sans 3, TeX Gyre Schola Math, α de Garamond-Math, 𝒮 de STIX Two Math, DejaVu Sans Mono). Chaque page cherche d'abord la police installée, puis `Font/` à côté d'elle et dans les dossiers parents (jusqu'à 3 niveaux), sinon les polices habituelles du navigateur. Un seul dossier `Font/` à la racine suffit donc : ne pas le déplacer.
