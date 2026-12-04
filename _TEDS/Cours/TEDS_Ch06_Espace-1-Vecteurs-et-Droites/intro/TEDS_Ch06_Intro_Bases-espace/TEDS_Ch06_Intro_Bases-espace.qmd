@@ -683,6 +683,12 @@ format:
             .page.is-eleve .fig3d img.fig-eleve { display: block !important; }
           }
           @media screen and (max-width: 840px) { .zone3d { height: 82vw; max-height: 460px; } .barre3d button { font-size: 14px; min-width: 40px; padding: 7px 10px; } }
+          /* Exercice 1 : texte le plus long, figure un peu moins haute */
+          @media screen and (min-width: 841px) { .fig3d[data-ex="1"] .zone3d { height: 63mm; } }
+          .fig3d[data-ex="1"] img { height: 69mm; }
+          /* Énoncé, méthode, aide et « Rédaction » : même taille que le corrigé */
+          .exo-block.enonce > p, .exo-block.enonce .rappel p, .redaction .frame-enonce { font-size: 13pt !important; line-height: 1.38; }
+          @media screen and (max-width: 840px) { .exo-block.enonce > p, .exo-block.enonce .rappel p, .redaction .frame-enonce { font-size: 15px !important; } }
           .redaction .frame-corrige-text, .redaction .frame-corrige-text p { font-size: 13pt !important; line-height: 1.4; }
           .redaction .frame-corrige-text > p + p, .redaction .frame-corrige-text > div + p, .redaction .frame-corrige-text > p + div { margin-top: 1.6mm; }
           @media screen and (max-width: 840px) { .redaction .frame-corrige-text, .redaction .frame-corrige-text p { font-size: 15px !important; } }
