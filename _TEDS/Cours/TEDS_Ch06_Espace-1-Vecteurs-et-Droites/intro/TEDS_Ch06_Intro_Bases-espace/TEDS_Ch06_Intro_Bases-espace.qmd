@@ -1479,7 +1479,7 @@ Le point $I$, distinct de $D$, est donc commun aux deux plans.
 
 ::::: {.exo-block .enonce}
 
-$ABCDEFGH$ est un prisme droit dont la base $ABCD$ est un trapèze, avec $(AB) \parallel (DC)$. Le point $A'$ appartient à l'arête $[AE]$ et le point $D'$ à l'arête $[DH]$, avec $AA' \neq DD'$. Le plan $\mathcal{P}$ contient la droite $(A'D')$ et il est parallèle à la droite $(AB)$.
+$ABCDEFGH$ est un prisme droit dont la base $ABCD$ est un trapèze, avec $(AB) \parallel (DC)$. Le point $A\text{′}$ appartient à l'arête $[AE]$ et le point $D\text{′}$ à l'arête $[DH]$, avec $AA\text{′} \neq DD\text{′}$. Le plan $\mathcal{P}$ contient la droite $(A\text{′}D\text{′})$ et il est parallèle à la droite $(AB)$.
 
 **Déterminer l'intersection du plan $\mathcal{P}$ et du plan $(ABCD)$.**
 
@@ -1498,16 +1498,16 @@ $ABCDEFGH$ est un prisme droit dont la base $ABCD$ est un trapèze, avec $(AB) \
 **Propriété.** Si une droite $\delta$ est parallèle à un plan $\mathcal{P}$, alors tout plan qui contient $\delta$ et qui coupe $\mathcal{P}$ le coupe selon une droite parallèle à $\delta$.
 :::
 
-**1.** La droite $(AB)$ est parallèle à $\mathcal{P}$ et contenue dans $(ABCD)$. Ces deux plans ne sont pas parallèles, puisque la droite $(A'D')$ de $\mathcal{P}$ coupe $(ABCD)$ (point 2). Leur intersection est donc une droite $d$ parallèle à $(AB)$.
+**1.** La droite $(AB)$ est parallèle à $\mathcal{P}$ et contenue dans $(ABCD)$. Ces deux plans ne sont pas parallèles, puisque la droite $(A\text{′}D\text{′})$ de $\mathcal{P}$ coupe $(ABCD)$ (point 2). Leur intersection est donc une droite $d$ parallèle à $(AB)$.
 
-**2.** Les droites $(AD)$ et $(A'D')$ sont dans le plan de la face $ADHE$. Comme $AA' \neq DD'$, elles ne sont pas parallèles : elles se coupent en un point $I$.
+**2.** Les droites $(AD)$ et $(A\text{′}D\text{′})$ sont dans le plan de la face $ADHE$. Comme $AA\text{′} \neq DD\text{′}$, elles ne sont pas parallèles : elles se coupent en un point $I$.
 
 - $I \in (AD)$ et $(AD) \subset (ABCD)$, donc $I \in (ABCD)$ ;
-- $I \in (A'D')$ et $(A'D') \subset \mathcal{P}$, donc $I \in \mathcal{P}$.
+- $I \in (A\text{′}D\text{′})$ et $(A\text{′}D\text{′}) \subset \mathcal{P}$, donc $I \in \mathcal{P}$.
 
-Le point $I$ est commun aux deux plans, donc $I \in d$. Ici $AA' < DD'$ : $I$ se trouve sur la droite $(AD)$, au-delà de $A$.
+Le point $I$ est commun aux deux plans, donc $I \in d$. Ici $AA\text{′} < DD\text{′}$ : $I$ se trouve sur la droite $(AD)$, au-delà de $A$.
 
-$\mathcal{P} \cap (ABCD)$ est [la droite $d$ parallèle à $(AB)$ passant par $I$]{.resultat}, point d'intersection de $(AD)$ et de $(A'D')$.
+$\mathcal{P} \cap (ABCD)$ est [la droite $d$ parallèle à $(AB)$ passant par $I$]{.resultat}, point d'intersection de $(AD)$ et de $(A\text{′}D\text{′})$.
 ::::
 :::::
 
