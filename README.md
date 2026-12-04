@@ -11,6 +11,8 @@ Site publié : **https://riquetmaths.github.io/travail/**
 
 ### TEDS
 
+- Chapitre 6 — Espace : introduction, exercices avec corrigé et figures 3D
+  https://riquetmaths.github.io/travail/_TEDS/Cours/TEDS_Ch06_Espace-1-Vecteurs-et-Droites/intro/TEDS_Ch06_Intro_Bases-espace/TEDS_Ch06_Intro_Bases-espace.html
 - Chapitre 6 — Espace : introduction, page d’accès à toutes les figures 3D
   https://riquetmaths.github.io/travail/_TEDS/Cours/TEDS_Ch06_Espace-1-Vecteurs-et-Droites/intro/TEDS_Ch06_Intro_Bases-espace/TEDS_Ch06_Intro_Figures-3D/index.html
 - Chapitre 6 — Espace : introduction, exercice 1 (figure 3D interactive)
