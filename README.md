@@ -8,6 +8,7 @@ Site publié : **https://riquetmaths.github.io/travail/**
 
 - Chapitre V — Degré 2 : activité préparatoire
   https://riquetmaths.github.io/travail/1STI/Cours/1STI_Ch05_Deg2/1STI_Ch05_Activite-preparatoire_Deg2.html
+  Son code source (`1STI_Ch05_Activite-preparatoire_Deg2.qmd`, rangé à côté) s’affiche avec le bouton « QMD ».
 
 ### TEDS
 
