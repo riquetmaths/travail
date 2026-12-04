@@ -1,0 +1,1633 @@
+---
+# =====================================================================
+# TEDS — Chapitre 6 — Intro : bases de l'espace, exercices avec figures 3D
+# Fichier AUTONOME (style et scripts repris de la version multi-pages de
+# modeles-qmd/modele_DS_a-completer.qmd). Une page A4 par exercice.
+# Énoncés et corrigés repris de TEDS_Ch06_Intro_Bases-espace.typ et des
+# corrections détaillées. AUTONOME : les figures 3D sont dessinées par le bloc
+# FIGURES 3D de l'en-tête (code repris des pages TEDS_Ch06_Intro_Figures-3D/) ;
+# aucune image ni page annexe. Polices non intégrées (comme le modèle).
+#
+# Compilation, depuis la racine du projet :
+#   quarto render "_TEDS/Cours/TEDS_Ch06_Espace-1-Vecteurs-et-Droites/intro/TEDS_Ch06_Intro_Bases-espace/TEDS_Ch06_Intro_Bases-espace.qmd"
+# ?corrige dans l'adresse : ouvre le corrigé.
+# =====================================================================
+pagetitle: "TEDS_Ch06_Intro_Bases-espace"
+lang: fr
+format:
+  html:
+    minimal: true
+    embed-resources: true
+    html-math-method: mathml
+    section-divs: false
+    anchor-sections: false
+    # ====================== STYLE ======================
+    include-in-header:
+      - text: |
+          <style>
+          :root {
+            --bg-app: #e5e7eb;
+            --bg-page: #ffffff;
+            --texte: #111827;
+            --texte-secondaire: #4b5563;
+            --bordure: #cbd5e1;
+            --bordure-forte: #1e293b;
+            --accent: #1e3a8a;
+            --accent-clair: #f1f5f9;
+            --corrige-couleur: #14532d;
+            --fab-bg: #1e293b;
+            --fab-texte: #ffffff;
+          }
+
+          * { box-sizing: border-box; }
+
+          html, body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-app);
+            color: var(--texte);
+            -webkit-font-smoothing: antialiased;
+          }
+
+          .viewer-wrapper {
+            width: 100%;
+            min-height: 100vh;
+            padding: 14px 10px 88px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+          }
+
+          /* ================= FEUILLE A4 STRICTE ================= */
+          .page {
+            width: 210mm;
+            min-width: 210mm;
+            height: 297mm;
+            min-height: 297mm;
+            max-height: 297mm;
+            padding: 9mm 11mm;
+            background-color: var(--bg-page);
+            color: var(--texte);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+            border-radius: 3px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            flex-shrink: 0;
+          }
+
+          /* ================= EN-TÊTE (sans nom ni note) ================= */
+          .exam-header {
+            border: 1.5px solid var(--bordure-forte);
+            border-radius: 7px;
+            padding: 6px 11px;
+            background-color: var(--accent-clair);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+          }
+
+          .title-group {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            flex-wrap: wrap;
+          }
+
+          .exam-title {
+            margin: 0;
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: -0.01em;
+          }
+
+          .badge-corrige {
+            display: inline-block;
+            padding: 1.5px 8px;
+            border-radius: 4px;
+            font-size: 9.5px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #14532d;
+            background-color: #dcfce7;
+            border: 1.5px solid #14532d;
+            opacity: 0;
+            visibility: hidden;
+          }
+
+          .meta-duration {
+            margin-left: auto;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--texte-secondaire);
+            white-space: nowrap;
+          }
+
+          .intro {
+            margin-top: 2.5mm !important;
+            font-size: 11.8px;
+            line-height: 1.35;
+            color: var(--texte-secondaire);
+          }
+
+          /* ================= DEUX COLONNES ================= */
+          .cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4mm;
+            margin-top: 3mm;
+            flex: 1;
+            min-height: 0;
+          }
+
+          .col {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5mm;
+            min-width: 0;
+          }
+
+          .col > .exo-block.remplir {
+            flex: 1;
+          }
+
+          /* Dans un bloc qui remplit la colonne, les lignes se répartissent l'espace */
+          .exo-block.repartir > .lignes {
+            flex: 1;
+            justify-content: space-around;
+          }
+
+          /* ================= BLOCS ================= */
+          .exo-block {
+            border: 1px solid var(--bordure);
+            border-radius: 7px;
+            padding: 6px 8.5px;
+            background-color: var(--bg-page);
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+          }
+
+          .exo-block > h2 {
+            margin: 0 0 2px 0;
+            padding: 0;
+            border: none;
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1.3;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+          }
+
+          .exo-block > h2::before {
+            content: "";
+            display: inline-block;
+            width: 3.5px;
+            height: 10px;
+            background-color: var(--accent);
+            border-radius: 2px;
+          }
+
+          .exo-block > p,
+          .exo-block p {
+            margin: 0;
+            font-size: 11.8px;
+            line-height: 1.34;
+          }
+
+          .sous-titre {
+            font-weight: 700;
+            font-size: 11.6px !important;
+            color: var(--texte-secondaire);
+            margin-top: 2px !important;
+          }
+
+          /* Rappel de cours : toujours complet, visible élève et corrigé */
+          .rappel {
+            border-left: 3px solid var(--accent);
+            background-color: var(--accent-clair);
+            border-radius: 0 5px 5px 0;
+            padding: 3px 7px;
+          }
+
+          .rappel p {
+            font-size: 11.4px !important;
+          }
+
+          .rappel ul {
+            margin: 1px 0 0 0;
+            padding-left: 15px;
+            font-size: 11.4px;
+            line-height: 1.34;
+          }
+
+          .rappel p + p {
+            margin-top: 1.5px;
+          }
+
+          /* ================= LIGNES À COMPLÉTER ================= */
+          .lignes {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+          }
+
+          .lignes > p {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11.8px;
+          }
+
+          .q-idx {
+            font-weight: 700;
+            width: 13px;
+            flex-shrink: 0;
+          }
+
+          .blank-slot {
+            display: inline-flex;
+            align-items: flex-end;
+            justify-content: center;
+            min-height: 8.5mm;
+            vertical-align: middle;
+            border-bottom: 1.5px dotted #6b7280;
+            padding: 0 3px 1px;
+            overflow: visible;
+          }
+
+          .blank-slot.grow {
+            flex: 1;
+            min-width: 14mm;
+          }
+
+          .blank-slot.w-sm { width: 12mm; flex-shrink: 0; }
+          .blank-slot.w-md { width: 22mm; flex-shrink: 0; }
+          .blank-slot.w-lg { width: 34mm; flex-shrink: 0; }
+
+          .blank-slot .corrige {
+            font-size: 11.8px;
+            line-height: 1.15;
+            white-space: nowrap;
+          }
+
+          .nowrap { white-space: nowrap; }
+
+          /* Corrigé détaillé : réponse sur plusieurs lignes si besoin, alignée à gauche */
+          .blank-slot.grow { justify-content: flex-start; }
+          .blank-slot.grow .corrige {
+            white-space: normal;
+            font-size: 11.4px;
+            line-height: 1.35;
+            padding: 1px 0;
+          }
+
+          /* Résultat final : même style que le badge « CORRIGÉ » (fond vert, contour vert foncé, gras) */
+          .resultat {
+            background-color: #dcfce7;
+            border: 1.3px solid #14532d;
+            border-radius: 3px;
+            display: inline-block;
+            padding: 1px 3px;
+            line-height: 1.2;
+            font-weight: 800;
+            white-space: nowrap;
+            -webkit-box-decoration-break: clone;
+            box-decoration-break: clone;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+          }
+
+          .resultat math {
+            font-weight: 700;
+          }
+
+          /* ================= CADRES DE RÉDACTION ================= */
+          .two-cols-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5mm;
+          }
+
+          .write-frame {
+            border: 1px solid var(--bordure);
+            border-radius: 6px;
+            padding: 4px 7px;
+            background-color: var(--bg-page);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+          }
+
+          .frame-enonce {
+            font-size: 11.8px;
+            padding-bottom: 2px;
+            border-bottom: 1px dashed var(--bordure);
+            flex-shrink: 0;
+          }
+
+          .frame-body {
+            position: relative;
+            flex: 1;
+            padding-top: 2px;
+            overflow: hidden;
+          }
+
+          .student-ruled-lines {
+            position: absolute;
+            inset: 2px 0 0 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            pointer-events: none;
+          }
+
+          .student-ruled-lines span {
+            display: block;
+            width: 100%;
+            border-bottom: 1px dotted #cbd5e1;
+            height: 1px;
+          }
+
+          .frame-corrige-text {
+            position: relative;
+            z-index: 1;
+            font-size: 9.2pt;
+            line-height: 1.3;
+          }
+
+          .frame-corrige-text p {
+            font-size: 9.2pt !important;
+          }
+
+          .frame-corrige-text > p + p,
+          .frame-corrige-text > div + p,
+          .frame-corrige-text > p + div {
+            margin-top: 2px;
+          }
+
+          /* ================= FIGURES SVG ================= */
+          .fig-wrap {
+            display: flex;
+            justify-content: center;
+          }
+
+          .fig-parabole { width: 86mm; height: auto; display: block; }
+          .fig-tableau { width: 86mm; height: auto; display: block; }
+
+          .fig-parabole .grille line { stroke: #dbe3ee; stroke-width: 0.5; }
+          .fig-parabole .grille line.fin { stroke: #eef2f7; stroke-width: 0.4; }
+          .fig-parabole .axes line { stroke: #374151; stroke-width: 0.9; }
+          .fig-parabole .axes polygon { fill: #374151; }
+          .fig-parabole .courbe { fill: none; stroke: var(--accent); stroke-width: 1.4; }
+          .fig-parabole .nom-courbe { fill: var(--accent); }
+          .fig-parabole .labels text, .fig-tableau .labels text { fill: var(--texte); }
+          .fig-tableau .cadre rect, .fig-tableau .cadre line { fill: none; stroke: #374151; stroke-width: 0.8; }
+
+          .corrige-svg { opacity: 0; visibility: hidden; }
+          .corrige-svg text, .corrige-svg circle, .corrige-svg polygon { fill: var(--corrige-couleur); stroke: none; }
+          .corrige-svg line { stroke: var(--corrige-couleur); stroke-width: 0.8; }
+          .corrige-svg line.tir { stroke-dasharray: 2.5 1.8; }
+          .corrige-svg line.fin { stroke-width: 0.6; }
+          .corrige-svg line.epais { stroke-width: 2.2; }
+          .corrige-svg line.fleche { stroke-width: 1.1; }
+          .corrige-svg circle.ouvert { fill: #ffffff; stroke: var(--corrige-couleur); stroke-width: 1; }
+          .corrige-svg circle.fond-blanc { fill: #ffffff; }
+          .corrige-svg text { font-weight: 400; }
+          .corrige-svg text.txt { font-weight: 700; font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+          /* ================= CORRIGÉ ================= */
+          .corrige,
+          .corrige math {
+            color: var(--corrige-couleur) !important;
+          }
+
+          .corrige {
+            font-weight: 600;
+            opacity: 0;
+            visibility: hidden;
+          }
+
+          body.show-corrige .corrige,
+          body.show-corrige .corrige-svg,
+          body.show-corrige .badge-corrige,
+          .page.is-corrige .corrige,
+          .page.is-corrige .corrige-svg,
+          .page.is-corrige .badge-corrige {
+            opacity: 1;
+            visibility: visible;
+          }
+
+          body.show-corrige .student-ruled-lines,
+          .page.is-corrige .student-ruled-lines {
+            opacity: 0;
+            visibility: hidden;
+          }
+
+          .page.is-eleve .corrige,
+          .page.is-eleve .corrige-svg,
+          .page.is-eleve .badge-corrige {
+            opacity: 0 !important;
+            visibility: hidden !important;
+          }
+
+          .page.is-eleve .student-ruled-lines {
+            opacity: 1 !important;
+            visibility: visible !important;
+          }
+
+          /* Propriété rappelée au corrigé : cadre rouge, marge 1 mm, texte en couleur habituelle */
+          .propriete-corrige {
+            border: 0.6pt solid #c00000;
+            padding: 1mm;
+            margin: 1mm 0;
+          }
+
+          .propriete-corrige,
+          .propriete-corrige p,
+          .propriete-corrige math {
+            color: var(--texte) !important;
+            font-weight: 400;
+          }
+
+          .page p { margin: 0; }
+
+          /* ================= BOUTONS FLOTTANTS ================= */
+          #fab-container {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 9px;
+          }
+
+          .fab-row { display: flex; gap: 9px; }
+
+          .fab-btn {
+            height: 44px;
+            padding: 0 16px;
+            border-radius: 9999px;
+            border: none;
+            background-color: var(--fab-bg);
+            color: var(--fab-texte);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+          }
+
+          .fab-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.34); }
+          .fab-btn:active { transform: scale(0.96); }
+          .fab-btn.is-active { background-color: #14532d; }
+
+          #pdf-menu {
+            width: 250px;
+            background-color: var(--fab-bg);
+            color: var(--fab-texte);
+            border-radius: 13px;
+            padding: 9px;
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            transform-origin: bottom right;
+            opacity: 0;
+            transform: translateY(8px) scale(0.96);
+            pointer-events: none;
+            transition: opacity 0.16s ease, transform 0.16s ease;
+          }
+
+          #pdf-menu.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+
+          .fab-menu-title {
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            opacity: 0.72;
+            padding: 2px 6px 4px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            margin-bottom: 2px;
+          }
+
+          .fab-action {
+            width: 100%;
+            border: none;
+            border-radius: 8px;
+            padding: 8.5px 10px;
+            background: rgba(255, 255, 255, 0.09);
+            color: var(--fab-texte);
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.14s ease;
+          }
+
+          .fab-action:hover { background: rgba(255, 255, 255, 0.18); }
+          .fab-action small { display: block; font-weight: 400; opacity: 0.7; font-size: 11px; }
+
+          #print-combined-container { display: none; }
+
+          /* ================= TÉLÉPHONE ================= */
+          @media screen and (max-width: 840px) {
+            .viewer-wrapper { padding: 8px 6px 96px; overflow-x: visible; }
+
+            .page {
+              width: 100%;
+              min-width: 0;
+              height: auto;
+              min-height: 0;
+              max-height: none;
+              padding: 12px 10px;
+              overflow: visible;
+              border-radius: 6px;
+            }
+
+            .exam-header { flex-wrap: wrap; }
+            .exam-title { font-size: 17px; }
+            .meta-duration { font-size: 13px; margin-left: 0; }
+
+            .cols { grid-template-columns: 1fr; gap: 3mm; }
+            .two-cols-grid { grid-template-columns: 1fr; }
+
+            .exo-block { padding: 10px 12px; }
+            .exo-block > h2 { font-size: 13.5px; }
+
+            .intro,
+            .exo-block > p,
+            .exo-block p,
+            .lignes > p,
+            .frame-enonce,
+            .rappel p,
+            .sous-titre {
+              font-size: 15px !important;
+            }
+
+            .blank-slot { min-height: 10mm; }
+            .blank-slot .corrige { font-size: 15px; }
+            .write-frame { height: auto !important; min-height: 26mm; }
+            .frame-corrige-text, .frame-corrige-text p { font-size: 14px !important; line-height: 1.45; }
+
+            .fig-parabole { width: 100%; max-width: 520px; }
+            .fig-tableau { width: 100%; max-width: 480px; }
+
+            .fab-btn { height: 42px; padding: 0 14px; }
+          }
+
+          /* ================= IMPRESSION A4 ================= */
+          @page { size: A4 portrait; margin: 0; }
+
+          @media print {
+            :root {
+              --bg-app: #ffffff !important;
+              --bg-page: #ffffff !important;
+            }
+
+            html, body {
+              width: 210mm;
+              height: auto;
+              background: #ffffff !important;
+              margin: 0 !important;
+              padding: 0 !important;
+              -webkit-print-color-adjust: exact !important;
+              print-color-adjust: exact !important;
+            }
+
+            #fab-container, #pdf-menu { display: none !important; }
+
+            .viewer-wrapper {
+              padding: 0 !important;
+              margin: 0 !important;
+              min-height: 0 !important;
+              display: block !important;
+              overflow: visible !important;
+            }
+
+            body.printing-combined .viewer-wrapper { display: none !important; }
+            body.printing-combined #print-combined-container { display: block !important; }
+
+            .page {
+              width: 210mm !important;
+              min-width: 210mm !important;
+              height: 297mm !important;
+              min-height: 297mm !important;
+              max-height: 297mm !important;
+              box-shadow: none !important;
+              border-radius: 0 !important;
+              margin: 0 !important;
+              padding: 9mm 11mm !important;
+              overflow: hidden !important;
+            }
+
+            .page + .page {
+              break-before: page;
+              page-break-before: always;
+            }
+          }
+
+          /* ================= POLICES : comme les .typ (bloc POLICES), replis système ================= */
+          html, body, .page, button {
+            font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+          }
+
+          code, pre, kbd, samp {
+            font-family: "DejaVu Sans Mono", ui-monospace, Menlo, Consolas, monospace;
+            font-size: 1em;
+          }
+
+          pre code, pre {
+            font-size: 0.9em;
+          }
+
+          math {
+            font-family: "Maths Schola", math;
+            font-size: 1.08em;
+          }
+
+          .corrige math { color: var(--corrige-couleur); }
+          /* ================= FIGURES 3D INTERACTIVES (images fixes à l'impression) ================= */
+          .exo-block.enonce { margin-top: 3mm; gap: 5px; }
+          .zone3d { position: relative; height: 70mm; }
+          .zone3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+          .barre3d { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+          .barre3d button { font-size: 11px; min-width: 28px; padding: 3px 7px; border: 1px solid #9fb2c4; border-radius: 5px; background: #eef3f8; color: #1d2b38; cursor: pointer; }
+          .barre3d button.actif { background: #008343; color: #fff; }
+          .fig3d img { display: none; margin: 0 auto; max-width: 100%; height: 76mm; object-fit: contain; }
+          @media print {
+            .zone3d, .barre3d { display: none; }
+            .fig3d img.fig-eleve, body.show-corrige .fig3d img.fig-corrige, .page.is-corrige .fig3d img.fig-corrige { display: block; }
+            body.show-corrige .fig3d img.fig-eleve, .page.is-corrige .fig3d img.fig-eleve, .page.is-eleve .fig3d img.fig-corrige { display: none !important; }
+            .page.is-eleve .fig3d img.fig-eleve { display: block !important; }
+          }
+          @media screen and (max-width: 840px) { .zone3d { height: 82vw; max-height: 460px; } .barre3d button { font-size: 14px; min-width: 40px; padding: 7px 10px; } }
+          .redaction .frame-corrige-text, .redaction .frame-corrige-text p { font-size: 13pt !important; line-height: 1.4; }
+          .redaction .frame-corrige-text > p + p, .redaction .frame-corrige-text > div + p, .redaction .frame-corrige-text > p + div { margin-top: 1.6mm; }
+          @media screen and (max-width: 840px) { .redaction .frame-corrige-text, .redaction .frame-corrige-text p { font-size: 15px !important; } }
+          .redaction { flex: 1; margin-top: 3mm; min-height: 0; }
+          .redaction ul { margin: 1px 0; padding-left: 15px; }
+          @media screen and (max-width: 840px) { .redaction { flex: none; } .redaction ul { font-size: 14px; } }
+          </style>
+      # ---------- POLICES (comme les .typ : la 1re police déclarée, puis l'affichage habituel) ----------
+      - text: |
+          <script>
+          /* =====================================================================
+             polices — mêmes polices que les modèles Typst :
+               texte  Source Sans 3     code  DejaVu Sans Mono
+               maths  TeX Gyre Schola Math (α de Garamond-Math)
+             Pour chaque police, le navigateur cherche dans l'ordre :
+               1. la police installée sur l'appareil ;
+               2. le fichier d'un dossier Font/ placé à côté du .html ou dans un dossier
+                  parent, jusqu'à 5 niveaux (publication web : un seul Font/ à la racine
+                  du site suffit ; fichiers .woff2, .otf ou .ttf copiés depuis Font/) ;
+               3. sinon, police habituelle du navigateur (texte système ; pour les
+                  maths, police mathématique par défaut : STIX Two Math sur Mac,
+                  Cambria Math sous Windows…).
+             Déclaration par script : Quarto (embed-resources) n'essaie donc pas
+             d'intégrer les polices au .html, et l'absence du dossier ne gêne rien.
+             ===================================================================== */
+          (function () {
+            "use strict";
+            const dossiers = ["Font/", "../Font/", "../../Font/", "../../../Font/", "../../../../Font/", "../../../../../Font/"];
+            const faces = [
+              /* famille, nom complet, nom PostScript, fichier, graisse, style */
+              ["Source Sans 3", "Source Sans 3", "SourceSans3-Regular", "SourceSans3-Regular", 400, "normal"],
+              ["Source Sans 3", "Source Sans 3 Italic", "SourceSans3-It", "SourceSans3-RegularIt", 400, "italic"],
+              ["Source Sans 3", "Source Sans 3 Semibold", "SourceSans3-Semibold", "SourceSans3-Semibold", 600, "normal"],
+              ["Source Sans 3", "Source Sans 3 Semibold Italic", "SourceSans3-SemiboldIt", "SourceSans3-SemiboldIt", 600, "italic"],
+              ["Source Sans 3", "Source Sans 3 Bold", "SourceSans3-Bold", "SourceSans3-Bold", 700, "normal"],
+              ["Source Sans 3", "Source Sans 3 Bold Italic", "SourceSans3-BoldIt", "SourceSans3-BoldIt", 700, "italic"],
+              /* Maths : TeX Gyre Schola Math, sauf α pris dans Garamond-Math (agrandi 115 %),
+                 plus distinct du a, et 𝒮 (ensemble des solutions) pris dans STIX Two Math,
+                 comme dans les .typ. Ces règles forment une seule famille « Maths Schola ». */
+              ["Maths Schola", "TeX Gyre Schola Math", "TeXGyreScholaMath-Regular", "texgyreschola-math", 400, "normal"],
+              ["Maths Schola", "Garamond-Math", "Garamond-Math", "Garamond-Math", 400, "normal", "unicode-range: U+03B1, U+1D6FC; size-adjust: 115%;"],
+              ["Maths Schola", "STIX Two Math", "STIXTwoMath-Regular", "STIXTwoMath-Regular", 400, "normal", "unicode-range: U+1D4AE;"],
+              ["DejaVu Sans Mono", "DejaVu Sans Mono", "DejaVuSansMono", "DejaVuSansMono", 400, "normal"]
+            ];
+            const css = faces.map(function (f) {
+              const urls = dossiers.map(function (d) {
+                const u = d + f[3];
+                return 'url("' + u + '.woff2") format("woff2"), url("' + u + '.otf") format("opentype"), url("' + u + '.ttf") format("truetype")';
+              }).join(", ");
+              return '@font-face { font-family: "' + f[0] + '"; ' +
+                'src: local("' + f[1] + '"), local("' + f[2] + '"), ' + urls + "; " +
+                "font-weight: " + f[4] + "; font-style: " + f[5] + "; font-display: swap;" + (f[6] ? " " + f[6] : "") + " }";
+            }).join("\n");
+            const style = document.createElement("style");
+            style.id = "polices-projet";
+            style.textContent = css;
+            document.head.appendChild(style);
+          })();
+          </script>
+    # ====================== FIGURES 3D (avant le bloc BOUTONS) ======================
+    include-after-body:
+      - text: |
+          <script>
+          "use strict";
+          (function(){
+          // ---------- Géométrie ----------
+          const add=(a,b)=>a.map((x,i)=>x+b[i]), sub=(a,b)=>a.map((x,i)=>x-b[i]), mul=(a,k)=>a.map(x=>x*k);
+          const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+          const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+          const lerp=(a,b,t)=>add(a,mul(sub(b,a),t));
+          const prolonger=(a,b)=>[lerp(a,b,-0.2), lerp(a,b,1.2)];
+          // Intersection de deux droites coplanaires (p1p2) et (q1q2).
+          function inter(p1,p2,q1,q2){
+            const u=sub(p2,p1), v=sub(q2,q1), w=sub(p1,q1);
+            const a=dot(u,u), b=dot(u,v), c=dot(v,v), d=dot(u,w), e=dot(v,w);
+            const t=(b*e-c*d)/(a*c-b*b);
+            return add(p1,mul(u,t));
+          }
+          const FIGURES={};
+          // ---------- Exercice 1 ----------
+          FIGURES[1]=()=>{
+          const V = {A:[0.2,0.0,2.6], B:[-1.7,0.5,0], C:[-0.4,-1.5,0], D:[1.9,0.6,0]};
+          const ARETES = ["AB","AC","AD","BC","CD","BD"], FACES = ["ABC","ABD","ACD","BCD"];
+          function construire(V){ 
+            const I = lerp(V.A,V.B,0.42), M = lerp(V.C,V.D,0.66), J = lerp(V.A,M,0.72);
+            const N = inter(I,J,V.B,M);
+            return {points:{I,J}, corr:{M,N}, resultat:"N",
+              plans:[{nom:"(BIJ)", pts:[V.B,I,J,M,N], marge:0.12}, {nom:"(BCD)", pts:[V.B,V.C,V.D,N], marge:0.12}],
+              traits:[prolonger(V.A,M), prolonger(V.B,N), prolonger(I,N)], droites:[], contour:[]};
+          }
+          const FIG = construire(V);
+          const VUE0 = {yaw:0.25, pitch:0.3, zoom:1};
+          return {V,ARETES,FACES,FIG,VUE0};
+          };
+          // ---------- Exercice 2 ----------
+          FIGURES[2]=()=>{
+          const V = {A:[0.2,0.0,2.6], B:[-1.7,0.5,0], C:[-0.4,-1.5,0], D:[1.9,0.6,0]};
+          const ARETES = ["AB","AC","AD","BC","CD","BD"], FACES = ["ABC","ABD","ACD","BCD"];
+          function construire(V){ 
+            const P = lerp(V.A,V.D,0.5), R = lerp(V.C,V.D,0.5);
+            const Q = lerp(lerp(V.A,V.B,0.53), lerp(V.A,V.C,0.53), 0.68);
+            const u = sub(V.C,V.A);
+            const da = add(Q,mul(u,-0.75)), db = add(Q,mul(u,0.75));
+            return {points:{P,Q,R}, corr:{}, traits:[[P,R]],
+              plans:[{nom:"(PQR)", pts:[P,Q,R,da,db], marge:0.1}, {nom:"(ABC)", pts:[V.A,V.B,V.C,da,db], marge:0.06}],
+              droites:[{nom:"(d)", a:da, b:db}], contour:[]};
+          }
+          const FIG = construire(V);
+          const VUE0 = {yaw:0.25, pitch:0.3, zoom:1};
+          return {V,ARETES,FACES,FIG,VUE0};
+          };
+          // ---------- Exercice 3 ----------
+          FIGURES[3]=()=>{
+          const V = {A:[0,0,2], B:[2,0,2], C:[2,2,2], D:[0,2,2], E:[0,0,0], F:[2,0,0], G:[2,2,0], H:[0,2,0]};
+          const ARETES = ["AB","BC","CD","DA","EF","FG","GH","HE","AE","BF","CG","DH"], FACES = ["ABCD","EFGH","ABFE","BCGF","CDHG","DAEH"];
+          function construire(V){ 
+            const I = lerp(V.A,V.F,0.5);
+            return {points:{}, corr:{I}, traits:[[V.A,V.F],[V.E,V.B]],
+              plans:[{nom:"(ADG)", pts:[V.A,V.D,V.G,V.F], marge:0.15}, {nom:"(BED)", pts:[V.B,V.E,V.D], marge:0.15}],
+              droites:[{nom:"(d)", a:lerp(V.D,I,-0.6), b:lerp(V.D,I,1.8)}], contour:[]};
+          }
+          const FIG = construire(V);
+          const VUE0 = {yaw:0.62, pitch:0.42, zoom:1};
+          return {V,ARETES,FACES,FIG,VUE0};
+          };
+          // ---------- Exercice 4 ----------
+          FIGURES[4]=()=>{
+          const V = {A:[-0.6,2.4,0], B:[3.6,2.4,0], C:[3,0,0], D:[0,0,0], E:[-0.6,2.4,3.4], F:[3.6,2.4,3.4], G:[3,0,3.4], H:[0,0,3.4]};
+          const ARETES = ["AB","BC","CD","DA","EF","FG","GH","HE","AE","BF","CG","DH"], FACES = ["ABCD","EFGH","ABFE","BCGF","CDHG","DAEH"];
+          function construire(V){ 
+            const A1 = lerp(V.A,V.E,0.22), D1 = lerp(V.D,V.H,0.62), I = lerp(V.A,V.D,-0.55);
+            const u = sub(V.B,V.A);
+            const da = add(I,mul(u,-0.3)), db = add(I,mul(u,1.6));
+            return {points:{"A′":A1,"D′":D1}, corr:{I}, traits:[[I,D1],[lerp(V.A,V.D,-0.8),V.A]],
+              plans:[{nom:"𝒫", pts:[A1,D1,I,da,db,add(D1,mul(u,1.2))], marge:0.08}, {nom:"(ABCD)", pts:[V.A,V.B,V.C,V.D,da,db], marge:0.05}],
+              droites:[{nom:"(d)", a:add(I,mul(u,-0.3)), b:add(I,mul(u,1.6))}], contour:[]};
+          }
+          const FIG = construire(V);
+          const VUE0 = {yaw:-0.5, pitch:0.35, zoom:1};
+          return {V,ARETES,FACES,FIG,VUE0};
+          };
+          // ---------- Exercice 5 ----------
+          FIGURES[5]=()=>{
+          const V = {A:[0,0,0], B:[2,0,0], C:[2,2,0], D:[0,2,0], E:[0,0,2], F:[2,0,2], G:[2,2,2], H:[0,2,2]};
+          const ARETES = ["AB","BC","CD","DA","EF","FG","GH","HE","AE","BF","CG","DH"], FACES = ["ABCD","EFGH","ABFE","BCGF","CDHG","DAEH"];
+          function construire(V){ 
+            const J = lerp(V.F,V.G,0.62), S = lerp(V.B,V.F,0.38);
+            return {points:{J}, corr:{S}, traits:[], droites:[], contour:[V.A,V.H,J,S],
+              plans:[{nom:"(AHJ)", pts:[V.A,V.H,J,S], marge:0.15}]};
+          }
+          const FIG = construire(V);
+          const VUE0 = {yaw:0.5, pitch:0.35, zoom:1};
+          return {V,ARETES,FACES,FIG,VUE0};
+          };
+          // ---------- Exercice 6 ----------
+          FIGURES[6]=()=>{
+          const V = {A:[0.2,0.0,2.6], B:[-1.7,0.5,0], C:[-0.4,-1.5,0], D:[1.9,0.6,0]};
+          const ARETES = ["AB","AC","AD","BC","CD","BD"], FACES = ["ABC","ABD","ACD","BCD"];
+          function construire(V){ 
+            const K = lerp(V.A,V.B,0.25), L = lerp(V.A,V.D,0.55), N = lerp(V.C,V.D,0.84), M = lerp(L,N,0.7);
+            const T = inter(L,N,V.A,V.C), O = inter(K,T,V.B,V.C);
+            return {points:{K,L,M}, corr:{N,O,T}, traits:[[L,T],[T,O],[T,V.A]], droites:[], contour:[K,L,N,O],
+              plans:[{nom:"(KLM)", pts:[K,L,N,O,T], marge:0.1}]};
+          }
+          const FIG = construire(V);
+          const VUE0 = {yaw:0.25, pitch:0.3, zoom:1};
+          return {V,ARETES,FACES,FIG,VUE0};
+          };
+          // ---------- Exercice 7 ----------
+          FIGURES[7]=()=>{
+          const V = {A:[0,0,0], B:[2,0,0], C:[2,2,0], D:[0,2,0], E:[0,0,2], F:[2,0,2], G:[2,2,2], H:[0,2,2]};
+          const ARETES = ["AB","BC","CD","DA","EF","FG","GH","HE","AE","BF","CG","DH"], FACES = ["ABCD","EFGH","ABFE","BCGF","CDHG","DAEH"];
+          function construire(V){ 
+            const K = lerp(V.A,V.E,0.55), L = lerp(V.C,V.G,0.6), M = lerp(V.H,V.G,0.55);
+            const T = inter(M,L,V.D,V.H), U = inter(K,T,V.E,V.H), X = inter(U,M,V.E,V.F);
+            const Vp = inter(K,X,V.A,V.B), W = inter(Vp,add(Vp,sub(M,U)),V.B,V.C);
+            return {points:{K,L,M}, corr:{T,U,X,V:Vp,W},
+              traits:[[T,V.H],[T,M],[T,U],[X,V.E],[X,U],[X,K]], droites:[], contour:[U,M,L,W,Vp,K],
+              plans:[{nom:"(KLM)", pts:[U,M,L,W,Vp,K,T,X], marge:0.06}]};
+          }
+          const FIG = construire(V);
+          const VUE0 = {yaw:0.5, pitch:0.35, zoom:1};
+          return {V,ARETES,FACES,FIG,VUE0};
+          };
+          function monter(racine,{V,ARETES,FACES,FIG,VUE0}){
+          racine.innerHTML='<div class="zone3d"><canvas></canvas></div><div class="barre3d"></div><img class="fig-eleve" alt="Figure"><img class="fig-corrige" alt="Figure corrigée">';
+          // ---------- Plans des faces (normales sortantes) ----------
+          const noms = Object.keys(V);
+          const G = mul(noms.reduce((s,n)=>add(s,V[n]),[0,0,0]), 1/noms.length);
+          const PLANS = FACES.map(f=>{
+            const [a,b,c]=[...f].slice(0,3).map(n=>V[n]);
+            let n=cross(sub(b,a),sub(c,a)); const l=Math.hypot(...n); n=mul(n,1/l);
+            let d=dot(n,a); if(dot(n,G)>d){ n=mul(n,-1); d=-d; }
+            return {n,d,sommets:[...f]};
+          });
+          // ---------- Vue ----------
+          let vue = {...VUE0}, auto=false, correction=false;
+          FIG.plans = FIG.plans || [];
+          // Rectangle du plan englobant ses points, avec une marge relative.
+          const TEINTES = [["rgba(240,150,20,0.20)","rgba(200,110,0,0.9)","#b8650a"],
+                           ["rgba(120,90,220,0.16)","rgba(95,65,190,0.85)","#5b3fb8"]];
+          FIG.plans.forEach((pl,k)=>{
+            const p0=pl.pts[0]; let n=null;
+            for(let i=1;i<pl.pts.length && !n;i++) for(let j=i+1;j<pl.pts.length && !n;j++){
+              const c=cross(sub(pl.pts[i],p0),sub(pl.pts[j],p0)); if(Math.hypot(...c)>1e-6) n=c; }
+            const e1=mul(sub(pl.pts[1],p0),1/Math.hypot(...sub(pl.pts[1],p0)));
+            let e2=cross(n,e1); e2=mul(e2,1/Math.hypot(...e2));
+            const cs=pl.pts.map(P=>[dot(sub(P,p0),e1),dot(sub(P,p0),e2)]);
+            let [a0,a1]=[Math.min(...cs.map(c=>c[0])),Math.max(...cs.map(c=>c[0]))];
+            let [b0,b1]=[Math.min(...cs.map(c=>c[1])),Math.max(...cs.map(c=>c[1]))];
+            const m=pl.marge*Math.max(a1-a0,b1-b0); a0-=m; a1+=m; b0-=m; b1+=m;
+            const pt=(a,b)=>add(p0,add(mul(e1,a),mul(e2,b)));
+            pl.coins=[pt(a0,b0),pt(a1,b0),pt(a1,b1),pt(a0,b1)];
+            pl.teinte=TEINTES[k%TEINTES.length]; pl.visible=false;
+          });
+          function repere(){
+            const cy=Math.cos(vue.yaw), sy=Math.sin(vue.yaw), cp=Math.cos(vue.pitch), sp=Math.sin(vue.pitch);
+            const w=[sy*cp, -cy*cp, sp];          // vers l'observateur
+            const r=[cy, sy, 0];                    // droite de l'écran
+            const u=cross(w,r);                     // haut de l'écran
+            return {w,r,u};
+          }
+          // Point caché : le rayon vers l'observateur entre dans le solide.
+          function cache(P,w){
+            let lo=1e-3, hi=1e9;
+            for(const {n,d} of PLANS){
+              const a=dot(n,w), b=d-dot(n,P);
+              if(Math.abs(a)<1e-9){ if(b<1e-7) return false; }
+              else if(a>0) hi=Math.min(hi,b/a); else lo=Math.max(lo,b/a);
+            }
+            return hi-lo>1e-4;
+          }
+          function morceaux(a,b,w){
+            const n=60, et=[]; for(let i=0;i<n;i++) et.push(cache(lerp(a,b,(i+0.5)/n),w));
+            const res=[]; let deb=0;
+            for(let i=0;i<n-1;i++) if(et[i]!==et[i+1]){
+              let g=(i+0.5)/n, d=(i+1.5)/n;
+              for(let k=0;k<22;k++){ const m=(g+d)/2; if(cache(lerp(a,b,m),w)===et[i]) g=m; else d=m; }
+              res.push([lerp(a,b,deb), lerp(a,b,(g+d)/2), et[i]]); deb=(g+d)/2;
+            }
+            res.push([lerp(a,b,deb), b, et[n-1]]);
+            return res;
+          }
+          // ---------- Dessin ----------
+          const toile=racine.querySelector("canvas"), ctx=toile.getContext("2d"), zone=toile.parentElement;
+          let fige=null;   // taille imposée pour les images destinées à l’impression
+          const COUL={arete:"#526578", sommet:"#173e62", donne:"#b21f32", trace:"#008343", fluo:"rgba(99,242,0,0.85)"};
+          function dessiner(){
+            const dpr=fige?2:(window.devicePixelRatio||1);
+            const L=fige?fige[0]:zone.clientWidth, H=fige?fige[1]:zone.clientHeight;
+            if(!L||!H) return;
+            toile.width=L*dpr; toile.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+            ctx.clearRect(0,0,L,H);
+            const {w,r,u}=repere();
+            // Cadrage fixe : tous les points et tracés, correction comprise, restent visibles.
+            const tous=Object.values(V).concat(Object.values(FIG.points), Object.values(FIG.corr),
+              FIG.traits.flat(), FIG.droites.flatMap(d=>[d.a,d.b]), FIG.plans.filter(p=>p.visible).flatMap(p=>p.coins));   // plans comptés seulement s’ils sont affichés
+          // Échelle calée sur la vue initiale : elle reste constante pendant la rotation.
+          const actuelle=vue; vue=VUE0; const ref=repere(); vue=actuelle;
+          const mx=Math.max(...tous.map(P=>Math.abs(dot(sub(P,G),ref.r)))), my=Math.max(...tous.map(P=>Math.abs(dot(sub(P,G),ref.u))));
+          const ech=Math.min((L/2-26)/mx,(H/2-26)/my)*vue.zoom;
+            const pr=P=>{const q=sub(P,G); return [L/2+dot(q,r)*ech, H/2-dot(q,u)*ech];};
+            // Faces vues, légèrement teintées.
+            for(const {n,sommets} of PLANS){
+              if(dot(n,w)<=0) continue;
+              ctx.beginPath(); sommets.forEach((s,i)=>{const [x,y]=pr(V[s]); i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+              ctx.closePath(); ctx.fillStyle="rgba(205,225,245,0.28)"; ctx.fill();
+            }
+            const trait=(a,b,coul,ep,epCache,fluo)=>{
+              for(const [p,q,h] of morceaux(a,b,w)){
+                const [x1,y1]=pr(p), [x2,y2]=pr(q);
+                if(fluo){ ctx.setLineDash(h?[9,7]:[]); ctx.strokeStyle=COUL.fluo; ctx.lineWidth=7;
+                  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); }
+                ctx.setLineDash(h?(coul===COUL.arete?[5,5]:[9,7]):[]);
+                ctx.strokeStyle=coul; ctx.lineWidth=h?epCache:ep;
+                ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+              }
+              ctx.setLineDash([]);
+            };
+            // Plans affichés à la demande : rectangles translucides, nommés près du coin le plus bas.
+            const posees=[];
+            for(const pl of FIG.plans){ if(!pl.visible) continue;
+              const q=pl.coins.map(pr);
+              ctx.beginPath(); q.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+              ctx.closePath(); ctx.fillStyle=pl.teinte[0]; ctx.fill();
+              ctx.strokeStyle=pl.teinte[1]; ctx.lineWidth=1.3; ctx.stroke();
+              // Coin le plus bas, sauf s'il est trop proche du nom d'un autre plan déjà placé.
+              const tri=[...q].sort((u,v)=>v[1]-u[1]);
+              const [x,y]=tri.find(([u,v])=>posees.every(([pu,pv])=>Math.hypot(u-pu,v-pv)>70))||tri[0];
+              posees.push([x,y]);
+              ctx.font='bold 16px "Source Sans 3","Segoe UI",sans-serif'; ctx.fillStyle=pl.teinte[2];
+              ctx.textAlign="center"; ctx.textBaseline="top"; ctx.fillText(pl.nom, x, y+6);
+            }
+            // Section : remplissage translucide.
+            if(correction && FIG.contour.length){
+              ctx.beginPath(); FIG.contour.forEach((P,i)=>{const [x,y]=pr(P); i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+              ctx.closePath(); ctx.fillStyle="rgba(99,242,0,0.18)"; ctx.fill();
+            }
+            for(const a of ARETES) trait(V[a[0]],V[a[1]],COUL.arete,1.6,1.2,false);
+            if(correction){
+              for(const [a,b] of FIG.traits) trait(a,b,COUL.trace,2,2,false);
+              for(const dr of FIG.droites) trait(dr.a,dr.b,COUL.trace,2,2,true);
+              const c=FIG.contour; for(let i=0;i<c.length;i++) trait(c[i],c[(i+1)%c.length],COUL.trace,2,2,true);
+            }
+            // Points et noms.
+            const [gx,gy]=pr(G);
+            const etiquette=(nom,P,coul,point,gros)=>{
+              const [x,y]=pr(P);
+              if(point){ ctx.beginPath(); ctx.arc(x,y,gros?5:4,0,2*Math.PI); ctx.fillStyle=coul; ctx.fill(); }
+              let dx=x-gx, dy=y-gy; const l=Math.hypot(dx,dy)||1; dx/=l; dy/=l;
+              ctx.font=(gros?"bold 17px":"600 15px")+' "Source Sans 3","Segoe UI",sans-serif';
+              ctx.fillStyle=coul; ctx.textAlign="center"; ctx.textBaseline="middle";
+              ctx.fillText(nom, x+dx*16, y+dy*16);
+            };
+            for(const n of noms) etiquette(n,V[n],COUL.sommet,false,false);
+            for(const [n,P] of Object.entries(FIG.points)) etiquette(n,P,COUL.donne,true,false);
+            if(correction){
+              for(const [n,P] of Object.entries(FIG.corr)) etiquette(n,P,COUL.trace,true,n===FIG.resultat);
+              // Nom de la droite près de son extrémité b, décalé perpendiculairement.
+              for(const dr of FIG.droites){ const [x1,y1]=pr(dr.a), [x2,y2]=pr(dr.b);
+                let nx=-(y2-y1), ny=x2-x1; const l=Math.hypot(nx,ny)||1; nx/=l; ny/=l; if(ny>0){nx=-nx; ny=-ny;}
+                const x=x1+(x2-x1)*0.93+nx*18, y=y1+(y2-y1)*0.93+ny*18;
+                ctx.font='bold 16px "Source Sans 3","Segoe UI",sans-serif'; ctx.fillStyle=COUL.trace;
+                ctx.fillText(dr.nom, x, y); }
+            }
+          }
+          // ---------- Interactions ----------
+          let glisse=null;
+          toile.addEventListener("pointerdown",e=>{glisse=[e.clientX,e.clientY]; toile.setPointerCapture(e.pointerId);});
+          toile.addEventListener("pointermove",e=>{ if(!glisse) return;
+            vue.yaw-=(e.clientX-glisse[0])*0.01; vue.pitch+=(e.clientY-glisse[1])*0.01;
+            vue.pitch=Math.max(-1.5,Math.min(1.5,vue.pitch)); glisse=[e.clientX,e.clientY]; dessiner(); });
+          ["pointerup","pointercancel"].forEach(t=>toile.addEventListener(t,()=>glisse=null));
+          // Molette seule : défilement de la page ; Ctrl ou Cmd + molette : zoom.
+          toile.addEventListener("wheel",e=>{ if(!e.ctrlKey&&!e.metaKey) return; e.preventDefault(); vue.zoom*=e.deltaY<0?1.08:1/1.08; dessiner();},{passive:false});
+          const PAS=Math.PI/12;
+          const barre=racine.querySelector(".barre3d");
+          const bouton=(texte,titre,action)=>{const b=document.createElement("button"); b.type="button"; b.textContent=texte; b.title=titre;
+            b.onclick=()=>action(b); barre.appendChild(b); return b;};
+          bouton("◀","Tourner vers la gauche",()=>{vue.yaw+=PAS; dessiner();});
+          bouton("▶","Tourner vers la droite",()=>{vue.yaw-=PAS; dessiner();});
+          bouton("▲","Basculer vers le haut",()=>{vue.pitch=Math.min(1.5,vue.pitch+PAS); dessiner();});
+          bouton("▼","Basculer vers le bas",()=>{vue.pitch=Math.max(-1.5,vue.pitch-PAS); dessiner();});
+          bouton("−","Réduire",()=>{vue.zoom/=1.15; dessiner();});
+          bouton("+","Agrandir",()=>{vue.zoom*=1.15; dessiner();});
+          bouton("Rotation","Rotation automatique",b=>{auto=!auto; b.classList.toggle("actif",auto); if(auto) tourner();});
+          function tourner(){ if(!auto) return; vue.yaw-=0.008; dessiner(); requestAnimationFrame(tourner); }
+          bouton("Vue initiale","Revenir à la vue initiale",()=>{vue={...VUE0}; dessiner();});
+          for(const pl of FIG.plans){
+            const b=bouton("Plan "+pl.nom,"Afficher ou masquer le plan "+pl.nom,x=>{pl.visible=!pl.visible; x.classList.toggle("actif",pl.visible); dessiner();});
+            b.style.borderBottom="3px solid "+pl.teinte[1];
+          }
+          // La correction suit le bouton « Afficher le corrigé » de la page.
+          const suivre=()=>{const c=document.body.classList.contains("show-corrige"); if(c!==correction){correction=c; dessiner();}};
+          new MutationObserver(suivre).observe(document.body,{attributes:true,attributeFilter:["class"]});
+          new ResizeObserver(()=>dessiner()).observe(zone);
+          // Images fixes (vue initiale) pour l'impression et l'export PDF.
+          function figer(){
+            const avant={vue,correction,vis:FIG.plans.map(p=>p.visible)};
+            fige=[640,540]; vue={...VUE0}; FIG.plans.forEach(p=>p.visible=false);
+            for(const [classe,c] of [["fig-eleve",false],["fig-corrige",true]]){
+              correction=c; dessiner(); racine.querySelector("img."+classe).src=toile.toDataURL("image/png");
+            }
+            fige=null; vue=avant.vue; correction=avant.correction; FIG.plans.forEach((p,i)=>p.visible=avant.vis[i]); dessiner();
+          }
+          figer();
+          if(document.fonts&&document.fonts.ready) document.fonts.ready.then(figer);
+          suivre();
+          }
+          document.querySelectorAll(".fig3d").forEach(r=>monter(r,FIGURES[r.dataset.ex]()));
+          })();
+          </script>
+    # ====================== BOUTONS ======================
+      - text: |
+          <script>
+          /* =====================================================================
+             En-tête, cadres de rédaction, boutons Corrigé / PDF — version
+             multi-pages (recto-verso) dérivée du modèle ds-a4.js.
+             ===================================================================== */
+          (function () {
+            "use strict";
+
+            const pages = Array.prototype.slice.call(document.querySelectorAll(".page"));
+            if (!pages.length) {
+              return;
+            }
+            const n = pages.length;
+
+            /* Noms des PDF (convention du projet : version après le TYPE) */
+            const d = pages[0].dataset;
+            const nomPdf = d.pdf || document.title || "Document";
+            const nomEleve = d.pdfEleve || nomPdf + "_ELEVE";
+            const nomCorrige = d.pdfCorrige || nomPdf + "_CORRIGE";
+
+            /* ---------- 1. Feuilles centrées ---------- */
+            const viewer = document.createElement("div");
+            viewer.className = "viewer-wrapper";
+            document.body.prepend(viewer);
+            pages.forEach(function (p) { viewer.appendChild(p); });
+
+            /* ---------- 1 bis. Racines carrées (MathML) ----------
+               Avec STIX Two Math, Chrome laisse un vide d'environ 0,4 em à droite de
+               chaque racine (√a  et). On mesure le vide réel, police chargée, et on
+               le retire : sans effet avec une police qui n'a pas le défaut (Cambria). */
+            function ajusterRacines() {
+              document.querySelectorAll("msqrt").forEach(function (r) {
+                const dernier = r.lastElementChild;
+                /* Élément masqué (copies pour l'export PDF) : non mesurable, on n'y touche pas */
+                if (!dernier || !r.getClientRects().length) {
+                  return;
+                }
+                r.style.marginInlineEnd = "";
+                const fs = parseFloat(getComputedStyle(r).fontSize) || 16;
+                const vide = (r.getBoundingClientRect().right - dernier.getBoundingClientRect().right) / fs;
+                const garde = 0.06;
+                if (vide > garde) {
+                  r.style.marginInlineEnd = (-(vide - garde)).toFixed(3) + "em";
+                }
+              });
+            }
+            ajusterRacines();
+            if (document.fonts && document.fonts.ready) {
+              document.fonts.ready.then(function () {
+                ajusterRacines();
+                /* Export déjà préparé (?pdf=complet) : refaire les copies avec les racines ajustées */
+                if (document.body.classList.contains("printing-combined")) {
+                  prepareCombined();
+                }
+              });
+            }
+
+            /* ---------- 2. En-têtes (titre + infos, sans nom ni note) ---------- */
+            document.querySelectorAll(".entete").forEach(function (div) {
+              const header = document.createElement("header");
+              header.className = "exam-header";
+              header.innerHTML =
+                '<div class="title-group"><h1 class="exam-title"></h1>' +
+                '<span class="badge-corrige">CORRIGÉ</span></div>' +
+                '<span class="meta-duration"></span>';
+              header.querySelector(".exam-title").textContent = div.dataset.titre || "";
+              header.querySelector(".meta-duration").textContent = div.dataset.infos || "";
+              div.replaceWith(header);
+            });
+
+            /* ---------- 3. Cadres de rédaction ---------- */
+            document.querySelectorAll(".write-frame").forEach(function (frame) {
+              const enonce = frame.firstElementChild;
+              if (enonce && !enonce.classList.contains("corrige")) {
+                enonce.classList.add("frame-enonce");
+              }
+              const body = document.createElement("div");
+              body.className = "frame-body";
+              const lignes = document.createElement("div");
+              lignes.className = "student-ruled-lines";
+              lignes.setAttribute("aria-hidden", "true");
+              const k = parseInt(frame.dataset.lignes || "3", 10);
+              for (let i = 0; i < k; i += 1) {
+                lignes.appendChild(document.createElement("span"));
+              }
+              body.appendChild(lignes);
+              frame.querySelectorAll(":scope > .corrige").forEach(function (c) {
+                c.classList.add("frame-corrige-text");
+                body.appendChild(c);
+              });
+              frame.appendChild(body);
+            });
+
+            /* ---------- 4. Boutons flottants ---------- */
+            const icones = {
+              oeil: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>',
+              imprimante: '<polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect>',
+              page: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline>',
+              pages: '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>'
+            };
+            function svg(nom, taille) {
+              return '<svg width="' + taille + '" height="' + taille + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + icones[nom] + "</svg>";
+            }
+            const pl = n > 1 ? " pages)" : " page)";
+
+            const combined = document.createElement("div");
+            combined.id = "print-combined-container";
+            combined.setAttribute("aria-hidden", "true");
+            document.body.appendChild(combined);
+
+            const fab = document.createElement("div");
+            fab.id = "fab-container";
+            fab.innerHTML =
+              '<div id="pdf-menu" role="menu" aria-label="Export PDF">' +
+              '  <div class="fab-menu-title">Export PDF</div>' +
+              '  <button type="button" class="fab-action" role="menuitem" data-action="vue">' + svg("page", 16) +
+              '    <span>Vue en cours<small id="pdf-current-label"></small></span></button>' +
+              '  <button type="button" class="fab-action" role="menuitem" data-action="deux">' + svg("pages", 16) +
+              "    <span>Énoncé + corrigé<small>" + 2 * n + " pages</small></span></button>" +
+              "</div>" +
+              '<div class="fab-row">' +
+              '  <button type="button" class="fab-btn" id="btn-toggle-corrige" aria-pressed="false">' + svg("oeil", 18) +
+              '    <span id="btn-corr-label">Afficher le corrigé</span></button>' +
+              '  <button type="button" class="fab-btn" id="btn-pdf" aria-haspopup="menu" aria-expanded="false" aria-controls="pdf-menu">' + svg("imprimante", 18) +
+              "    <span>PDF</span></button>" +
+              "</div>";
+            document.body.appendChild(fab);
+
+            const pdfBtn = document.getElementById("btn-pdf");
+            const pdfMenu = document.getElementById("pdf-menu");
+
+            function closePdfMenu() {
+              pdfMenu.classList.remove("open");
+              pdfBtn.setAttribute("aria-expanded", "false");
+            }
+
+            function titreVue() {
+              return document.body.classList.contains("show-corrige") ? nomCorrige : nomEleve;
+            }
+
+            function cleanupCombinedPrint() {
+              document.body.classList.remove("printing-combined");
+              combined.innerHTML = "";
+              document.title = titreVue();
+            }
+
+            function setCorrige(isShowing) {
+              cleanupCombinedPrint();
+              document.body.classList.toggle("show-corrige", isShowing);
+              document.title = titreVue();
+              document.getElementById("btn-corr-label").textContent = isShowing ? "Masquer le corrigé" : "Afficher le corrigé";
+              document.getElementById("pdf-current-label").textContent = (isShowing ? "Corrigé (" : "Version élève (") + n + pl;
+              const btn = document.getElementById("btn-toggle-corrige");
+              btn.classList.toggle("is-active", isShowing);
+              btn.setAttribute("aria-pressed", String(isShowing));
+            }
+
+            function stripIds(root) {
+              root.removeAttribute("id");
+              root.querySelectorAll("[id]").forEach(function (el) { el.removeAttribute("id"); });
+              return root;
+            }
+
+            function printCurrentPage() {
+              cleanupCombinedPrint();
+              closePdfMenu();
+              window.print();
+            }
+
+            /* Énoncé (toutes les pages) puis corrigé (toutes les pages) */
+            function prepareCombined() {
+              cleanupCombinedPrint();
+              closePdfMenu();
+              pages.forEach(function (p) {
+                const c = stripIds(p.cloneNode(true));
+                c.classList.add("is-eleve");
+                combined.appendChild(c);
+              });
+              pages.forEach(function (p) {
+                const c = stripIds(p.cloneNode(true));
+                c.classList.add("is-corrige");
+                combined.appendChild(c);
+              });
+              document.body.classList.add("printing-combined");
+              document.title = nomPdf;
+            }
+
+            function printCombinedPDF() {
+              prepareCombined();
+              window.addEventListener("afterprint", cleanupCombinedPrint, { once: true });
+              window.print();
+            }
+
+            document.getElementById("btn-toggle-corrige").addEventListener("click", function () {
+              setCorrige(!document.body.classList.contains("show-corrige"));
+            });
+            pdfBtn.addEventListener("click", function (e) {
+              e.stopPropagation();
+              const isOpen = pdfMenu.classList.toggle("open");
+              pdfBtn.setAttribute("aria-expanded", String(isOpen));
+            });
+            pdfMenu.querySelector('[data-action="vue"]').addEventListener("click", printCurrentPage);
+            pdfMenu.querySelector('[data-action="deux"]').addEventListener("click", printCombinedPDF);
+            document.addEventListener("click", function (e) {
+              if (!fab.contains(e.target)) { closePdfMenu(); }
+            });
+            document.addEventListener("keydown", function (e) {
+              if (e.key === "Escape") { closePdfMenu(); }
+            });
+
+            const params = new URLSearchParams(window.location.search);
+            setCorrige(params.has("corrige") || document.body.classList.contains("show-corrige"));
+            if (params.get("pdf") === "complet") {
+              prepareCombined();
+            }
+
+            window.dsA4 = { setCorrige: setCorrige, printCurrentPage: printCurrentPage, printCombinedPDF: printCombinedPDF };
+          })();
+          </script>
+      # ---------- CODE SOURCE : le bouton lit le .qmd placé à côté de la page ----------
+      - text: |
+          <style>
+          #voile-source { position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,.6); display: none; padding: 12px; }
+          #voile-source.ouvert { display: flex; }
+          #boite-source { margin: auto; width: min(1000px, 100%); height: 100%; background: #fff; border-radius: 10px; display: flex; flex-direction: column; overflow: hidden; }
+          #boite-source header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 12px; background: #1e293b; color: #fff; font-weight: 700; }
+          #boite-source header span { margin-right: auto; }
+          #boite-source header button { font: inherit; padding: 6px 12px; border: 0; border-radius: 6px; cursor: pointer; }
+          #boite-source pre { flex: 1; margin: 0; padding: 12px; overflow: auto; font-family: "DejaVu Sans Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.45; }
+          @media screen and (max-width: 840px) { #fab-container { right: 8px; bottom: 10px; } .fab-row { gap: 6px; flex-wrap: wrap; justify-content: flex-end; } .fab-btn { padding: 0 11px; font-size: 12px; } }
+          @media print { #voile-source { display: none !important; } }
+          </style>
+          <script>
+          (function () {
+            "use strict";
+            const nom = "TEDS_Ch06_Intro_Bases-espace.qmd";
+            let source = null;
+            const rangee = document.querySelector("#fab-container .fab-row");
+            if (!rangee) { return; }
+            const voile = document.createElement("div");
+            voile.id = "voile-source";
+            voile.innerHTML = '<div id="boite-source" role="dialog" aria-label="Code source"><header><span></span>' +
+              '<button type="button" data-a="copier">Copier</button><button type="button" data-a="telecharger">Télécharger</button>' +
+              '<button type="button" data-a="fermer">Fermer</button></header><pre></pre></div>';
+            document.body.appendChild(voile);
+            voile.querySelector("span").textContent = nom;
+            const pre = voile.querySelector("pre");
+            const fermer = function () { voile.classList.remove("ouvert"); };
+            const btn = document.createElement("button");
+            btn.type = "button"; btn.className = "fab-btn"; btn.id = "btn-source"; btn.textContent = "</> QMD";
+            btn.title = "Afficher le code source";
+            btn.onclick = function () {
+              voile.classList.add("ouvert");
+              if (source !== null) { return; }
+              pre.textContent = "Chargement…";
+              fetch(nom).then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.text(); })
+                .then(function (t) { source = t; pre.textContent = t; })
+                .catch(function () { pre.textContent = "Source illisible ici : elle s'affiche sur la page en ligne, avec le fichier " + nom + " placé à côté."; });
+            };
+            rangee.prepend(btn);
+            voile.addEventListener("click", function (e) {
+              const a = e.target.dataset.a;
+              if (e.target === voile || a === "fermer") { fermer(); }
+              if (a === "copier" && source !== null) {
+                navigator.clipboard.writeText(source).then(function () { e.target.textContent = "Copié"; },
+                  function () { e.target.textContent = "Copie impossible"; });
+              }
+              if (a === "telecharger" && source !== null) {
+                const l = document.createElement("a");
+                l.href = URL.createObjectURL(new Blob([source], { type: "text/plain;charset=utf-8" }));
+                l.download = nom; l.click(); URL.revokeObjectURL(l.href);
+              }
+            });
+            document.addEventListener("keydown", function (e) { if (e.key === "Escape") { fermer(); } });
+          })();
+          </script>
+---
+
+::::::::: {.page pdf="TEDS_Ch06_Intro_Bases-espace_Exos-3D" pdf-eleve="TEDS_Ch06_Intro_Bases-espace_Exos-3D_ELEVE" pdf-corrige="TEDS_Ch06_Intro_Bases-espace_Exos-3D_CORRIGE"}
+
+::: {.entete titre="Exercice 1 : Intersection d'une droite et d'un plan" infos="TEDS • Chapitre 6 • 1/7"}
+:::
+
+::::: {.exo-block .enonce}
+
+$ABCD$ est un tétraèdre. Le point $I$ appartient à l'arête $[AB]$, distinct de $A$ et de $B$, et le point $J$ appartient à la face $ACD$.
+
+**Déterminer le point d'intersection de la droite $(IJ)$ et du plan $(BCD)$.**
+
+::: {.rappel}
+**Méthode (droite et plan non parallèles).** L'intersection est un point. On cherche un point qui soit à la fois sur la droite et sur le plan, souvent à l'aide d'un plan auxiliaire contenant la droite et une droite du plan.
+:::
+
+::: {.fig3d data-ex="1"}
+:::
+
+**Aide.** On peut utiliser la méthode dite du plan auxiliaire : on cherche un plan contenant $(IJ)$, $(BIJ)$ par exemple, et on commence par chercher l'intersection de ce plan avec $(BCD)$.
+
+:::::
+
+::::: {.write-frame .redaction lignes="12"}
+**Rédaction**
+
+:::: corrige
+::: {.propriete-corrige}
+**Propriété.** Si deux plans distincts ont un point commun, alors ils sont sécants : leur intersection est une droite qui passe par ce point.
+:::
+
+**1.** Le point $B$ appartient à $(BIJ)$ et à $(BCD)$. Le point $I$ appartient à $(BIJ)$ mais pas à $(BCD)$ : la droite $(AB)$ ne coupe le plan $(BCD)$ qu'en $B$, et $I \neq B$. Les deux plans sont donc distincts et sécants selon une droite $\Delta$ qui passe par $B$.
+
+**2.** Les points $A$, $I$ et $B$ sont alignés, donc $A \in (BI) \subset (BIJ)$ ; par suite, $(AJ) \subset (BIJ)$. Les droites $(AJ)$ et $(CD)$ sont dans le plan $(ACD)$ et ne sont pas parallèles : elles se coupent en un point $M$.
+
+Comme $M \in (AJ) \subset (BIJ)$ et $M \in (CD) \subset (BCD)$, on a $M \in \Delta$. Ainsi $\Delta = (BM)$.
+
+**3.** Les droites $(IJ)$ et $(BM)$ sont dans le plan $(BIJ)$ et ne sont pas parallèles : elles se coupent en un point $N$. Alors $N \in (IJ)$ et $N \in (BM) \subset (BCD)$. La droite $(IJ)$ n'est pas contenue dans $(BCD)$, puisque $I \notin (BCD)$ ; elle coupe donc ce plan en un seul point.
+
+[$(IJ) \cap (BCD) = \{N\}$]{.resultat}, où $N$ est le point d'intersection de $(IJ)$ et de $(BM)$, et $M$ celui de $(AJ)$ et de $(CD)$.
+::::
+:::::
+
+:::::::::
+
+::::::::: {.page}
+
+::: {.entete titre="Exercice 2 : Intersection de deux plans" infos="TEDS • Chapitre 6 • 2/7"}
+:::
+
+::::: {.exo-block .enonce}
+
+$ABCD$ est un tétraèdre. $P$ est le milieu de l'arête $[AD]$, $R$ le milieu de l'arête $[CD]$, et $Q$ est un point de la face $ABC$.
+
+**Déterminer l'intersection des plans $(PQR)$ et $(ABC)$.**
+
+::: {.rappel}
+**Méthode (deux plans non parallèles).** L'intersection est une droite. On cherche deux points qui sont à la fois sur une droite du premier plan et sur une droite du deuxième plan.
+:::
+
+::: {.fig3d data-ex="2"}
+:::
+
+**Aide.** « Théorème du toit ».
+
+:::::
+
+::::: {.write-frame .redaction lignes="12"}
+**Rédaction**
+
+:::: corrige
+**1.** Le point $Q$ appartient aux deux plans. Le point $P$ appartient à $(PQR)$ mais pas à $(ABC)$, car il est sur l'arête $[AD]$ et distinct de $A$. Les plans sont donc distincts ; ayant un point commun, ils sont sécants selon une droite $(d)$ qui passe par $Q$.
+
+::: {.propriete-corrige}
+**Théorème des milieux.** Dans un triangle, la droite qui passe par les milieux de deux côtés est parallèle au troisième côté.
+:::
+
+**2.** Dans le triangle $ACD$, $P$ est le milieu de $[AD]$ et $R$ celui de $[CD]$, donc $(PR) \parallel (AC)$.
+
+::: {.propriete-corrige}
+**Théorème du toit.** Si deux droites parallèles $d_1$ et $d_2$ sont contenues respectivement dans deux plans sécants $\mathcal{P}_1$ et $\mathcal{P}_2$, alors la droite d'intersection de $\mathcal{P}_1$ et $\mathcal{P}_2$ est parallèle à $d_1$ et à $d_2$.
+:::
+
+**3.** On a $(PR) \subset (PQR)$, $(AC) \subset (ABC)$ et $(PR) \parallel (AC)$. Les plans $(PQR)$ et $(ABC)$ sont sécants selon $(d)$, donc $(d) \parallel (AC)$.
+
+$(PQR) \cap (ABC)$ est [la droite $(d)$ parallèle à $(AC)$ passant par $Q$]{.resultat}.
+::::
+:::::
+
+:::::::::
+
+::::::::: {.page}
+
+::: {.entete titre="Exercice 3 : Intersection de deux plans dans un cube" infos="TEDS • Chapitre 6 • 3/7"}
+:::
+
+::::: {.exo-block .enonce}
+
+$ABCDEFGH$ est un cube : la face $ABCD$ est au-dessus de la face $EFGH$, et $ABFE$ est la face avant.
+
+**Déterminer l'intersection des plans $(ADG)$ et $(BED)$.**
+
+::: {.fig3d data-ex="3"}
+:::
+
+:::::
+
+::::: {.write-frame .redaction lignes="12"}
+**Rédaction**
+
+:::: corrige
+**1.** Les arêtes $[AD]$ et $[FG]$ sont parallèles et de même longueur, et $\overrightarrow{AD} = \overrightarrow{FG}$ : $ADGF$ est un parallélogramme (c'est même un rectangle). Ses quatre sommets sont coplanaires, donc $(ADG) = (ADGF)$.
+
+**2.** Le point $D$ appartient aux deux plans. Le point $B$ appartient à $(BED)$ mais pas à $(ADGF)$ : les plans sont distincts, donc sécants selon une droite $d$ passant par $D$.
+
+**3.** Dans le carré $ABFE$, les diagonales $[AF]$ et $[BE]$ se coupent en leur milieu $I$.
+
+- $I \in (AF)$ et $(AF) \subset (ADGF)$, donc $I \in (ADGF)$ ;
+- $I \in (BE)$ et $(BE) \subset (BED)$, donc $I \in (BED)$.
+
+Le point $I$, distinct de $D$, est donc commun aux deux plans.
+
+::: {.propriete-corrige}
+**Propriété.** Si deux points distincts $D$ et $I$ appartiennent à deux plans sécants, alors la droite d'intersection de ces plans est la droite $(DI)$.
+:::
+
+[$(ADG) \cap (BED) = (DI)$]{.resultat}, où $I$ est le centre de la face $ABFE$.
+::::
+:::::
+
+:::::::::
+
+::::::::: {.page}
+
+::: {.entete titre="Exercice 4 : Intersection avec la base d'un prisme" infos="TEDS • Chapitre 6 • 4/7"}
+:::
+
+::::: {.exo-block .enonce}
+
+$ABCDEFGH$ est un prisme droit dont la base $ABCD$ est un trapèze, avec $(AB) \parallel (DC)$. Le point $A'$ appartient à l'arête $[AE]$ et le point $D'$ à l'arête $[DH]$, avec $AA' \neq DD'$. Le plan $\mathcal{P}$ contient la droite $(A'D')$ et il est parallèle à la droite $(AB)$.
+
+**Déterminer l'intersection du plan $\mathcal{P}$ et du plan $(ABCD)$.**
+
+::: {.fig3d data-ex="4"}
+:::
+
+**Aide.** « Si un plan est parallèle à une droite, il contient des droites parallèles à cette droite ».
+
+:::::
+
+::::: {.write-frame .redaction lignes="12"}
+**Rédaction**
+
+:::: corrige
+::: {.propriete-corrige}
+**Propriété.** Si une droite $\delta$ est parallèle à un plan $\mathcal{P}$, alors tout plan qui contient $\delta$ et qui coupe $\mathcal{P}$ le coupe selon une droite parallèle à $\delta$.
+:::
+
+**1.** La droite $(AB)$ est parallèle à $\mathcal{P}$ et contenue dans $(ABCD)$. Ces deux plans ne sont pas parallèles, puisque la droite $(A'D')$ de $\mathcal{P}$ coupe $(ABCD)$ (point 2). Leur intersection est donc une droite $d$ parallèle à $(AB)$.
+
+**2.** Les droites $(AD)$ et $(A'D')$ sont dans le plan de la face $ADHE$. Comme $AA' \neq DD'$, elles ne sont pas parallèles : elles se coupent en un point $I$.
+
+- $I \in (AD)$ et $(AD) \subset (ABCD)$, donc $I \in (ABCD)$ ;
+- $I \in (A'D')$ et $(A'D') \subset \mathcal{P}$, donc $I \in \mathcal{P}$.
+
+Le point $I$ est commun aux deux plans, donc $I \in d$. Ici $AA' < DD'$ : $I$ se trouve sur la droite $(AD)$, au-delà de $A$.
+
+$\mathcal{P} \cap (ABCD)$ est [la droite $d$ parallèle à $(AB)$ passant par $I$]{.resultat}, point d'intersection de $(AD)$ et de $(A'D')$.
+::::
+:::::
+
+:::::::::
+
+::::::::: {.page}
+
+::: {.entete titre="Exercice 5 : Section d'un cube par un plan" infos="TEDS • Chapitre 6 • 5/7"}
+:::
+
+::::: {.exo-block .enonce}
+
+$ABCDEFGH$ est un cube : $ABFE$ est la face avant et $EFGH$ la face du dessus. Le point $J$ appartient à l'arête $[FG]$.
+
+**Construire la section du cube par le plan $(AHJ)$.**
+
+::: {.rappel}
+**Méthode (section d'un solide par un plan).** On cherche l'intersection de ce plan avec chaque face du solide.
+:::
+
+::: {.fig3d data-ex="5"}
+:::
+
+:::::
+
+::::: {.write-frame .redaction lignes="12"}
+**Rédaction**
+
+:::: corrige
+::: {.propriete-corrige}
+**Propriété.** Si deux points distincts d'un plan appartiennent à une même face du cube, le segment qui les joint est un côté de la section (la section d'une face est l'intersection de deux plans).
+:::
+
+**1.** $A$ et $H$ sont dans la face $ADHE$ : $[AH]$ est un côté de la section. $H$ et $J$ sont dans la face $EFGH$ : $[HJ]$ est un côté de la section.
+
+::: {.propriete-corrige}
+**Propriété.** Si deux plans sont parallèles, tout plan qui coupe l'un coupe l'autre, et les deux droites d'intersection sont parallèles.
+:::
+
+**2.** Les faces $ADHE$ et $BCGF$ sont parallèles. Le plan $(AHJ)$ coupe $ADHE$ selon $(AH)$ ; il coupe donc $BCGF$ selon la parallèle à $(AH)$ passant par $J$. Cette droite coupe $[BF]$ en $S$, et $[JS]$ est un côté de la section.
+
+**3.** $S$ et $A$ sont dans la face $ABFE$ : $[SA]$ ferme la section.
+
+La section est [le quadrilatère $AHJS$]{.resultat}. Comme $(JS) \parallel (AH)$, c'est un trapèze.
+::::
+:::::
+
+:::::::::
+
+::::::::: {.page}
+
+::: {.entete titre="Exercice 6 : Section d'un tétraèdre par un plan" infos="TEDS • Chapitre 6 • 6/7"}
+:::
+
+::::: {.exo-block .enonce}
+
+$ABCD$ est un tétraèdre. Le point $K$ appartient à l'arête $[AB]$, le point $L$ à l'arête $[AD]$, et le point $M$ est à l'intérieur de la face $ACD$.
+
+**Construire la section du tétraèdre par le plan $(KLM)$.**
+
+::: {.fig3d data-ex="6"}
+:::
+
+:::::
+
+::::: {.write-frame .redaction lignes="12"}
+**Rédaction**
+
+:::: corrige
+**1.** $K$ et $L$ sont dans la face $ABD$ : $[KL]$ est un côté de la section.
+
+**2.** $L$ et $M$ sont dans le plan $(ACD)$ : $(LM)$ est l'intersection de $(KLM)$ et de $(ACD)$. Elle coupe l'arête $[CD]$ en $N$, et $[LN]$ est un côté de la section.
+
+**3.** Les droites $(LM)$ et $(AC)$ sont dans le plan $(ACD)$ et ne sont pas parallèles : elles se coupent en $T$.
+
+- $T \in (LM)$ et $(LM) \subset (KLM)$, donc $T \in (KLM)$ ;
+- $T \in (AC)$ et $(AC) \subset (ABC)$, donc $T \in (ABC)$.
+
+$K$ et $T$ sont donc communs aux plans $(KLM)$ et $(ABC)$ : leur intersection est la droite $(KT)$.
+
+**4.** $(KT)$ coupe l'arête $[BC]$ en $O$ : $[KO]$ est un côté de la section.
+
+**5.** $N$ et $O$ sont dans la face $BCD$ : $[NO]$ ferme la section.
+
+La section est [le quadrilatère $KLNO$]{.resultat}.
+::::
+:::::
+
+:::::::::
+
+::::::::: {.page}
+
+::: {.entete titre="Exercice 7 : Section d'un cube par un plan" infos="TEDS • Chapitre 6 • 7/7"}
+:::
+
+::::: {.exo-block .enonce}
+
+$ABCDEFGH$ est un cube : $ABFE$ est la face avant et $EFGH$ la face du dessus. Les points $M$, $L$ et $K$ appartiennent respectivement aux arêtes $[HG]$, $[GC]$ et $[AE]$.
+
+**Construire la section du cube par le plan $(KLM)$.**
+
+::: {.fig3d data-ex="7"}
+:::
+
+:::::
+
+::::: {.write-frame .redaction lignes="12"}
+**Rédaction**
+
+:::: corrige
+**1.** $M$ et $L$ sont dans la face $CDHG$ : $[ML]$ est un côté de la section. Dans le plan $(CDH)$, $(ML)$ coupe $(DH)$ en $T$ ; ainsi $T \in (KLM)$ et $T \in (ADH)$.
+
+**2.** $K$ et $T$ sont communs aux plans $(KLM)$ et $(ADH)$, dont l'intersection est donc $(KT)$. Elle coupe l'arête $[EH]$ en $U$ : $[KU]$ est un côté de la section.
+
+**3.** $U$ et $M$ sont dans la face $EFGH$ : $[UM]$ est un côté de la section. Dans le plan $(EFG)$, $(UM)$ coupe $(EF)$ en $X$ ; ainsi $X \in (KLM)$ et $X \in (ABF)$.
+
+**4.** $K$ et $X$ sont communs aux plans $(KLM)$ et $(ABF)$ : leur intersection est $(KX)$, qui coupe l'arête $[AB]$ en $V$. $[KV]$ est un côté de la section.
+
+::: {.propriete-corrige}
+**Propriété.** Si deux plans sont parallèles, tout plan qui coupe l'un coupe l'autre, et les deux droites d'intersection sont parallèles.
+:::
+
+**5.** Les faces $EFGH$ et $ABCD$ sont parallèles. Le plan $(KLM)$ coupe $(EFG)$ selon $(UM)$ ; il coupe donc $(ABC)$ selon la parallèle à $(UM)$ passant par $V$, qui coupe l'arête $[BC]$ en $W$. $[VW]$ est un côté de la section. Enfin, $W$ et $L$ sont dans la face $BCGF$ : $[WL]$ ferme la section.
+
+La section est [l'hexagone $UKVWLM$]{.resultat}. Ses côtés opposés sont parallèles : $(KU) \parallel (WL)$, $(UM) \parallel (VW)$ et $(KV) \parallel (ML)$.
+::::
+:::::
+
+:::::::::
