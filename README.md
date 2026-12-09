@@ -11,6 +11,8 @@ Site publié : **https://riquetmaths.github.io/travail/**
   Son code source (`1STI_Ch05_Activite-preparatoire_Deg2.qmd`, rangé à côté) s’affiche avec le bouton « QMD ».
 - Chapitre V — Degré 2 : cours (version élève, exemples à compléter, sans réponses)
   https://riquetmaths.github.io/travail/1STI/Cours/1STI_Ch05_Deg2/1STI_Ch05_ELEVE_Deg2.html
+- Chapitre V — Degré 2 : exercices sur les fonctions ax² et ax² + c (énoncé seul, sans corrigé)
+  https://riquetmaths.github.io/travail/1STI/Cours/1STI_Ch05_Deg2/1STI_Ch05_Exos-II_ELEVE_Deg2.html
 
 ### TEDS
 
