@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<!--
+  Tangente ? Coefficient directeur ?
+  Autrice : Mireille Coilhac
+  Code réalisé avec l'assistance de Claude (Anthropic)
+  Licence : CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/deed.fr
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tangente ? Coefficient directeur ?</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --ink:#1c2430; --muted:#5b6675; --line:#e3e6ea;
+    --blue:#1d4ed8; --red:#dc2626; --ok:#15803d; --ok-bg:#e8f6ec; --ko:#b91c1c; --ko-bg:#fdecec;
+    --accent:#1d4ed8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.45}
+  header{max-width:1040px;margin:0 auto;padding:18px 16px 6px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+  h1{font-size:1.35rem;margin:0}
+  .stat{color:var(--muted);font-size:.95rem}
+  .stat b{color:var(--ink)}
+  .bar{height:6px;background:var(--line);border-radius:3px;max-width:1040px;margin:6px auto 0;overflow:hidden}
+  .bar>div{height:100%;background:var(--accent);width:0;transition:width .3s}
+  .barwrap{padding:0 16px}
+  main{max-width:1040px;margin:0 auto;padding:14px 16px 32px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+  @media (max-width:760px){main{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+  svg{width:100%;height:auto;display:block;touch-action:manipulation}
+  .q{font-size:1.05rem;margin:0 0 12px}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+  button{font:inherit;cursor:pointer;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:9px 14px}
+  button:hover:not(:disabled){border-color:#9aa4b2}
+  button:disabled{cursor:default;opacity:.55}
+  button.dl{font-weight:700;color:#fff;border:none;min-width:64px}
+  button.primary{background:var(--accent);color:#fff;border:none;font-weight:600}
+  button.wide{width:100%}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+  input[type=text]{font:inherit;padding:9px 10px;border:1.5px solid #c9cfd6;border-radius:8px;width:120px}
+  input.sm{width:56px;text-align:center} input.sm2{width:110px}
+  .fx{gap:6px} .fxt{font-size:1.15rem;font-family:"Cambria Math","Times New Roman",serif;font-style:italic}
+  .fb{border-radius:10px;padding:10px 12px;margin:12px 0}
+  .fb.ok{background:var(--ok-bg);border:1px solid #b9e2c5}
+  .fb.ko{background:var(--ko-bg);border:1px solid #f2c4c4}
+  .fb b.t{display:block;margin-bottom:2px}
+  .fb.ok b.t{color:var(--ok)} .fb.ko b.t{color:var(--ko)}
+  .hint{color:var(--muted);font-size:.9rem;margin:4px 0 0}
+  .end{text-align:center;padding:30px 14px}
+  .end .big{font-size:2.6rem;font-weight:700;margin:6px 0}
+  .hit{cursor:pointer}
+  footer{max-width:1040px;margin:0 auto;padding:0 16px 24px;text-align:center;color:var(--muted);font-size:.82rem;line-height:1.6}
+  footer a{color:inherit}
+</style>
+</head>
+<body>
+<header>
+  <h1>Tangente&nbsp;? Coefficient directeur&nbsp;?</h1>
+  <div class="stat" id="stat"></div>
+</header>
+<div class="barwrap"><div class="bar"><div id="prog"></div></div></div>
+<main id="main">
+  <div class="card"><svg id="fig" viewBox="0 0 480 480" role="img" aria-label="Courbe et droites"></svg></div>
+  <div class="card" id="panel"></div>
+</main>
+<footer>
+  Autrice : Mireille Coilhac — Licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="license noopener">CC BY-SA 4.0</a><br>
+  Code réalisé avec l'assistance de Claude (Anthropic)
+</footer>
+
+<script>
+/* ================= Génération des exercices ================= */
+const NQ = 10;                         // questions par série
+const XMIN=-6, XMAX=6, YMIN=-6, YMAX=6;
+const SLOPES=[-3,-2,-2,-1,-1,-0.5,0,0.5,1,1,2,2,3];
+const DSLOPES=[-3,-2,-1,-0.5,0,0.5,1,2,3];
+const COLORS=['#d97706','#059669','#7c3aed'];
+
+const rand=a=>a[Math.floor(Math.random()*a.length)];
+const randint=(p,q)=>p+Math.floor(Math.random()*(q-p+1));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const ang=l=>l.v?90:Math.atan(l.m)*180/Math.PI;
+const adiff=(l1,l2)=>{const d=Math.abs(ang(l1)-ang(l2))%180;return Math.min(d,180-d)};
+
+const FAM={
+  poly2:(a,b,m)=>{const k=rand([-1,-.5,-.25,.25,.5,1]);return x=>b+m*(x-a)+k*(x-a)**2},
+  poly3:(a,b,m)=>{const k=rand([-.5,-.25,.25,.5]),c=rand([-.2,-.12,.12,.2]);return x=>{const t=x-a;return b+m*t+k*t*t+c*t*t*t}},
+  exp:(a,b,m)=>{if(!m)return null;const s=rand([-1,-.6,.6,1]);return x=>b+m/s*(Math.exp(s*(x-a))-1)},
+  inv:(a,b,m)=>{if(!m)return null;let d=rand([-2,-1,1,2]),K=-m*d*d;if(Math.abs(K)>6){d=Math.sign(d);K=-m}
+                const h=a-d,c=b-K/d;return x=>Math.abs(x-h)<1e-6?NaN:c+K/(x-h)},
+  sqrt:(a,b,m)=>{if(!m)return null;const d=rand([1,1,4]),dir=rand([1,-1]),K=dir*2*m*Math.sqrt(d),h=a-dir*d,c=b-K*Math.sqrt(d);
+                return x=>{const u=dir*(x-h);return u<0?NaN:c+K*Math.sqrt(u)}},
+  ln:(a,b,m)=>{if(!m)return null;const d=rand([1,2]),dir=rand([1,-1]),K=dir*m*d,h=a-dir*d,c=b-K*Math.log(d);
+                return x=>{const u=dir*(x-h);return u<=0?NaN:c+K*Math.log(u)}},
+  sin:(a,b,m)=>{if(Math.abs(m)>1)return null;
+                if(m===0){const p=rand([Math.PI/2,-Math.PI/2]),R=rand([1,1.5,2]);return x=>b+R*(Math.sin(x-a+p)-Math.sin(p))}
+                const p=rand([Math.PI/4,-Math.PI/4,Math.PI/3,-Math.PI/3]),R=m/Math.cos(p);return x=>b+R*(Math.sin(x-a+p)-Math.sin(p))}
+};
+const FAMS=Object.keys(FAM);
+
+function visible(f,a){
+  let n=0,tot=0;
+  for(let x=XMIN;x<=XMAX;x+=0.05){tot++;const y=f(x);if(isFinite(y)&&y>=YMIN&&y<=YMAX)n++}
+  if(n/tot<0.4)return false;
+  for(let x=a-1.2;x<=a+1.2;x+=0.05){const y=f(x);if(!isFinite(y)||y<YMIN-0.5||y>YMAX+0.5)return false}
+  return true;
+}
+
+// choisit n droites distractrices, éloignées des droites « avoid » d'au moins gap degrés
+function distract(n,avoid,allowV){
+  const c=shuffle(DSLOPES.map(m=>({m})));
+  if(allowV&&Math.random()<0.35)c.unshift({v:true});
+  const out=[];
+  for(const l of c){
+    if(avoid.every(x=>adiff(l,x)>=30)&&out.every(x=>adiff(l,x)>=25)){out.push({...l,role:'dis'});if(out.length===n)break}
+  }
+  return out.length===n?out:null;
+}
+
+function makeQuestion(kind,fam){
+  for(let tries=0;tries<500;tries++){
+    const a=rand([-3,-2,-1,1,2,3]),b=rand([-3,-2,-1,1,2,3]);
+    let f,lines,info={};
+    if(kind==='normal'){
+      const m=rand(SLOPES);f=FAM[fam](a,b,m);if(!f)continue;
+      const tan={m,role:'tan'};const d=distract(2,[tan],true);if(!d)continue;
+      lines=[tan,...d];info.m=m;
+    }else if(kind==='vertical'){
+      const K=rand([-2,-1.5,-1,1,1.5,2]),lam=rand([0,0,.5,-.5]);
+      f=x=>b+K*Math.cbrt(x-a)+lam*(x-a);
+      const tan={v:true,role:'tan'};const d=distract(2,[tan],false);if(!d)continue;
+      lines=[tan,...d];
+    }else{ // anguleux
+      const m1=rand(SLOPES),m2=rand(SLOPES);
+      if(adiff({m:m1},{m:m2})<35)continue;
+      const k1=rand([-.5,-.25,0,.25,.5]),k2=rand([-.5,-.25,0,.25,.5]);
+      f=x=>{const t=x-a;return t<=0?b+m1*t+k1*t*t:b+m2*t+k2*t*t};
+      const L={m:m1,role:'halfL'},R={m:m2,role:'halfR'};
+      if(Math.random()<0.6){const d=distract(1,[L,R],true);if(!d)continue;lines=[L,R,...d]}
+      else{const h=rand([L,R]);const d=distract(2,[L,R],true);if(!d)continue;lines=[h,...d]}
+      info.m1=m1;info.m2=m2;
+    }
+    if(!visible(f,a))continue;
+    shuffle(lines);
+    lines.forEach((l,i)=>{l.name='d'+(i+1);l.color=COLORS[i]});
+    return {kind,fam,a,b,f,lines,...info};
+  }
+  throw new Error('génération impossible');
+}
+
+function makeSeries(){
+  const fams=shuffle(FAMS.slice()).slice(0,6);
+  const kinds=shuffle([...fams.map(f=>['normal',f]),['angle'],['angle'],['vertical'],['vertical']]);
+  return kinds.map(([k,f])=>makeQuestion(k,f));
+}
+/* ================= fin génération ================= */
+
+/* ================= Affichage ================= */
+const U=36,MG=24;
+const px=x=>MG+(x-XMIN)*U, py=y=>MG+(YMAX-y)*U;
+const NS='http://www.w3.org/2000/svg';
+const neg=n=>(n<0?'−':'')+Math.abs(n);
+function fmt(m){if(Number.isInteger(m))return neg(m);return (m<0?'−':'')+Math.abs(2*m)+'/2'}
+const pt=q=>`A(${neg(q.a)} ; ${neg(q.b)})`;
+
+let series,idx,score,done,maxp,q,st; // st: {step, chosen, ok1, ok2}
+
+function lineEnds(l,a,b){
+  if(l.v)return [a,YMIN-1,a,YMAX+1];
+  return [XMIN-1,b+l.m*(XMIN-1-a),XMAX+1,b+l.m*(XMAX+1-a)];
+}
+
+function placeLabels(q){
+  const placed=[];
+  for(const l of q.lines){
+    const u=l.v?[0,1]:[1/Math.hypot(1,l.m),l.m/Math.hypot(1,l.m)];
+    let best=null;
+    for(const strict of [true,false]){
+      for(const t of [4,-4,3.5,-3.5,4.5,-4.5,3,-3,5,-5,2.5,-2.5,2,-2]){
+        const x=q.a+t*u[0],y=q.b+t*u[1];
+        if(x<XMIN+.5||x>XMAX-.5||y<YMIN+.5||y>YMAX-.5)continue;
+        if(placed.some(p=>Math.hypot(p[0]-x,p[1]-y)<1.4))continue;
+        if(strict){const fy=q.f(x);if(isFinite(fy)&&Math.abs(fy-y)<0.7)continue;
+          if(Math.abs(x)<0.7||Math.abs(y)<0.6)continue;
+          if(q.lines.some(o=>o!==l&&(o.v?Math.abs(x-q.a):Math.abs(y-q.b-o.m*(x-q.a))/Math.hypot(1,o.m))<0.6))continue}
+        best=[x,y];break;
+      }
+      if(best)break;
+    }
+    if(!best)best=[q.a+1.5*u[0],q.b+1.5*u[1]];
+    placed.push(best);l.lab=best;
+  }
+}
+
+function el(tag,attrs,parent,text){
+  const e=document.createElementNS(NS,tag);
+  for(const k in attrs)e.setAttribute(k,attrs[k]);
+  if(text!=null)e.textContent=text;
+  if(parent)parent.appendChild(e);return e;
+}
+
+function draw(){
+  const s=document.getElementById('fig');s.innerHTML='';
+  const defs=el('defs',{},s);
+  const cp=el('clipPath',{id:'clip'},defs);el('rect',{x:px(XMIN),y:py(YMAX),width:(XMAX-XMIN)*U,height:(YMAX-YMIN)*U},cp);
+  const mk=el('marker',{id:'arr',markerWidth:10,markerHeight:10,refX:8,refY:5,orient:'auto'},defs);
+  el('path',{d:'M0,1 L9,5 L0,9 z',fill:'#1c2430'},mk);
+  el('rect',{x:0,y:0,width:480,height:480,fill:'#fff'},s);
+  // quadrillage
+  const g=el('g',{stroke:'#dde1e6','stroke-width':1},s);
+  for(let i=XMIN;i<=XMAX;i++)el('line',{x1:px(i),y1:py(YMIN),x2:px(i),y2:py(YMAX)},g);
+  for(let j=YMIN;j<=YMAX;j++)el('line',{x1:px(XMIN),y1:py(j),x2:px(XMAX),y2:py(j)},g);
+  // axes
+  el('line',{x1:px(XMIN),y1:py(0),x2:px(XMAX)+14,y2:py(0),stroke:'#1c2430','stroke-width':1.5,'marker-end':'url(#arr)'},s);
+  el('line',{x1:px(0),y1:py(YMIN),x2:px(0),y2:py(YMAX)-14,stroke:'#1c2430','stroke-width':1.5,'marker-end':'url(#arr)'},s);
+  const tg=el('g',{'font-size':11,fill:'#1c2430',stroke:'#fff','stroke-width':3,'paint-order':'stroke'},s);
+  for(let i=XMIN;i<=XMAX;i++){
+    el('line',{x1:px(i),y1:py(0)-3,x2:px(i),y2:py(0)+3,stroke:'#1c2430','stroke-width':1.2},s);
+    if(i&&i<XMAX)el('text',{x:px(i),y:py(0)+14,'text-anchor':'middle'},tg,neg(i));
+  }
+  for(let j=YMIN;j<=YMAX;j++){
+    el('line',{x1:px(0)-3,y1:py(j),x2:px(0)+3,y2:py(j),stroke:'#1c2430','stroke-width':1.2},s);
+    if(j&&j<YMAX)el('text',{x:px(0)-6,y:py(j)+4,'text-anchor':'end'},tg,neg(j));
+  }
+  el('text',{x:px(0)-6,y:py(0)+14,'text-anchor':'end'},tg,'0');
+  el('text',{x:px(XMAX)+4,y:py(0)-8,'font-style':'italic','font-size':14},tg,'x');
+  el('text',{x:px(0)+8,y:py(YMAX)-2,'font-style':'italic','font-size':14},tg,'y');
+
+  const C=el('g',{'clip-path':'url(#clip)'},s);
+  // courbe
+  let d='',pen=false,prev=null;
+  for(let x=XMIN-.1;x<=XMAX+.1;x+=0.01){
+    const y=q.f(x);
+    const okp=isFinite(y)&&y>YMIN-3&&y<YMAX+3;
+    if(okp&&prev!=null&&Math.abs(y-prev)>2)pen=false;
+    if(okp){d+=(pen?'L':'M')+px(x).toFixed(1)+','+py(y).toFixed(1);pen=true}else pen=false;
+    prev=okp?y:null;
+  }
+  el('path',{d,fill:'none',stroke:'#000','stroke-width':3.4,'stroke-linejoin':'round'},C);
+
+  // droites
+  const answered=st.step!==1;
+  q.lines.forEach((l,i)=>{
+    const [x1,y1,x2,y2]=lineEnds(l,q.a,q.b);
+    const isTan=l.role==='tan';
+    let op=1,w=2;
+    if(answered){ if(isTan){w=3.6}else{op=.35} }
+    el('line',{x1:px(x1),y1:py(y1),x2:px(x2),y2:py(y2),stroke:l.color,'stroke-width':w,opacity:op},C);
+    if(!answered){
+      const h=el('line',{x1:px(x1),y1:py(y1),x2:px(x2),y2:py(y2),stroke:'transparent','stroke-width':18,class:'hit'},C);
+      h.addEventListener('click',()=>choose(i));
+    }
+  });
+
+  // corrections sur la figure
+  if(answered&&q.kind==='angle'){
+    const ray=(m,dir)=>{const x2=q.a+dir*8;el('line',{x1:px(q.a),y1:py(q.b),x2:px(x2),y2:py(q.b+m*(x2-q.a)),stroke:'#dc2626','stroke-width':2.2,'stroke-dasharray':'7,5'},C)};
+    ray(q.m1,-1);ray(q.m2,1);
+  }
+  if((st.step===3||st.step==='done')&&q.kind==='normal'&&q.m!==0){
+    const r=Number.isInteger(q.m)?1:2, rise=q.m*r;
+    const A=[px(q.a),py(q.b)],B=[px(q.a+r),py(q.b)],Cc=[px(q.a+r),py(q.b+rise)];
+    const tri=el('g',{stroke:'#dc2626','stroke-width':2.4,fill:'none'},s);
+    el('line',{x1:A[0],y1:A[1],x2:B[0],y2:B[1]},tri);
+    el('line',{x1:B[0],y1:B[1],x2:Cc[0],y2:Cc[1]},tri);
+    const lt=el('g',{fill:'#dc2626','font-size':14,'font-weight':700,stroke:'#fff','stroke-width':3.5,'paint-order':'stroke'},s);
+    el('text',{x:(A[0]+B[0])/2,y:A[1]+(rise>0?17:-7),'text-anchor':'middle'},lt,'+'+r);
+    el('text',{x:B[0]+6,y:(B[1]+Cc[1])/2+5,'text-anchor':'start'},lt,(rise>0?'+':'')+neg(rise));
+  }
+
+  // étiquettes des droites
+  q.lines.forEach((l,i)=>{
+    const [x,y]=l.lab;
+    const gg=el('g',{opacity:answered&&l.role!=='tan'?.45:1,class:answered?'':'hit'},s);
+    el('rect',{x:px(x)-15,y:py(y)-11,width:30,height:22,rx:6,fill:l.color},gg);
+    el('text',{x:px(x),y:py(y)+5,'text-anchor':'middle',fill:'#fff','font-size':14,'font-weight':700},gg,l.name);
+    if(!answered)gg.addEventListener('click',()=>choose(i));
+  });
+
+  // point A
+  el('circle',{cx:px(q.a),cy:py(q.b),r:9,fill:'none',stroke:'#dc2626','stroke-width':2},s);
+  el('circle',{cx:px(q.a),cy:py(q.b),r:4.5,fill:'#dc2626'},s);
+  el('text',{x:px(q.a)-12,y:py(q.b)-10,'text-anchor':'end',fill:'#dc2626','font-size':16,'font-weight':700,stroke:'#fff','stroke-width':3.5,'paint-order':'stroke'},s,'A');
+}
+
+/* ================= Logique ================= */
+const panel=document.getElementById('panel');
+function updateStat(){
+  document.getElementById('stat').innerHTML=`Question <b>${Math.min(idx+1,NQ)}</b> / ${NQ} · Score <b>${score}</b> / ${maxp}`;
+  document.getElementById('prog').style.width=(100*(done)/NQ)+'%';
+}
+function fb(ok,title,html){return `<div class="fb ${ok?'ok':'ko'}"><b class="t">${title}</b>${html}</div>`}
+const tanLine=()=>q.lines.find(l=>l.role==='tan');
+
+function start(){
+  series=makeSeries();idx=0;score=0;done=0;maxp=0;
+  document.getElementById('main').style.display='';
+  loadQ();
+}
+function loadQ(){
+  q=series[idx];st={step:1,html:''};
+  placeLabels(q);draw();renderPanel();updateStat();
+}
+
+function renderPanel(){
+  let h='';
+  h+=`<p class="q">Le point <b style="color:#dc2626">${pt(q)}</b> est sur la courbe.<br>Laquelle de ces droites est <b>tangente</b> à la courbe en&nbsp;A&nbsp;?</p>`;
+  h+='<div class="btns">';
+  q.lines.forEach((l,i)=>{h+=`<button class="dl" style="background:${l.color}" ${st.step!==1?'disabled':''} onclick="choose(${i})">${l.name}</button>`});
+  h+=`<button ${st.step!==1?'disabled':''} onclick="choose(-1)">Aucune : pas de tangente en A</button></div>`;
+  if(st.step===1)h+='<p class="hint">Tu peux aussi cliquer directement sur une droite.</p>';
+  h+=st.html;
+  if(st.step===2){
+    const t=tanLine();
+    h+=`<p class="q" style="margin-top:14px">Lis le <b>coefficient directeur</b> de la tangente <b style="color:${t.color}">${t.name}</b>, si c'est possible.</p>
+      <div class="row"><input type="text" id="ans" inputmode="text" placeholder="nombre" autocomplete="off" aria-label="coefficient directeur">
+      <button class="primary" onclick="answer(false)">Valider</button></div>
+      <p class="hint" style="margin:0 0 4px">Les fractions sont acceptées : 1/2, −1/2…</p>
+      <div class="row"><button onclick="answer(true)">Impossible : la tangente n'a pas de coefficient directeur</button></div>`;
+  }
+  if(st.step===3){
+    h+=`<p class="q" style="margin-top:14px">Complète avec le <b>nombre dérivé</b> :</p>
+      <div class="row fx"><span class="fxt">f′(</span><input type="text" id="ax" class="sm" inputmode="text" autocomplete="off" aria-label="abscisse"><span class="fxt">)&nbsp;=</span>
+      <input type="text" id="fv" class="sm2" inputmode="text" placeholder="nombre" autocomplete="off" aria-label="nombre dérivé">
+      <button class="primary" onclick="answer3()">Valider</button></div>`;
+  }
+  if(st.step==='done'){
+    h+=`<div class="row" style="margin-top:14px"><button class="primary wide" onclick="next()">${idx+1<NQ?'Question suivante →':'Voir mon résultat'}</button></div>`;
+  }
+  panel.innerHTML=h;
+  const first=document.getElementById('ans')||document.getElementById('ax');
+  if(first)first.focus();
+  const ent=(id,fn)=>{const e=document.getElementById(id);if(e)e.addEventListener('keydown',ev=>{if(ev.key==='Enter')fn()})};
+  ent('ans',()=>answer(false));ent('ax',answer3);ent('fv',answer3);
+}
+
+function choose(i){
+  if(st.step!==1)return;
+  const t=tanLine(), l=i>=0?q.lines[i]:null;
+  const nm=x=>`<b style="color:${x.color}">${x.name}</b>`;
+  if(q.kind==='angle'){
+    const ok=i===-1;
+    const expl=`A est un <b>point anguleux</b> : à gauche de A, la courbe arrive avec une pente de <b>${fmt(q.m1)}</b> ; à droite, elle repart avec une pente de <b>${fmt(q.m2)}</b> (pointillés rouges). Ces deux directions sont différentes : <b>il n'y a pas de tangente en A</b> (la fonction n'est pas dérivable en ${neg(q.a)}).`;
+    maxp+=2;
+    if(ok){score+=2;st.html=fb(true,'Bravo !',expl)}
+    else if(l.role==='halfL'||l.role==='halfR'){
+      st.html=fb(false,'Non, piège !',`${nm(l)} suit la courbe d'<b>un seul côté</b> de A : c'est seulement une demi-tangente. De l'autre côté, la courbe part dans une autre direction.<br>${expl}`)}
+    else st.html=fb(false,'Non.',`${nm(l)} traverse la courbe. Regarde la forme de la courbe en A : elle fait une pointe.<br>${expl}`);
+    st.step='done';done++;
+  }else if(q.kind==='vertical'){
+    const ok=l&&l.role==='tan';maxp+=1;
+    if(ok){score+=1;st.html=fb(true,'Oui !',`En A, la courbe se redresse jusqu'à devenir verticale : la tangente est la droite verticale ${nm(t)}, d'équation <b style="white-space:nowrap">x = ${neg(q.a)}</b>.`)}
+    else if(i===-1)st.html=fb(false,'Non.',`La courbe a bien une tangente, mais elle est <b>verticale</b>.`);
+    else st.html=fb(false,'Non.',`${nm(l)} coupe la courbe en la traversant franchement. En A, la courbe est verticale : la tangente est ${nm(t)}, d'équation <span style="white-space:nowrap">x = ${neg(q.a)}</span>.`);
+    st.step=2;
+  }else{
+    const ok=l&&l.role==='tan';maxp+=1;
+    if(ok){score+=1;st.html=fb(true,'Oui !',`Près de A, ${nm(t)} « colle » à la courbe, qui reste d'un seul côté de la droite. Les autres droites traversent la courbe en A.`)}
+    else if(i===-1)st.html=fb(false,'Non.',`La courbe est lisse en A (pas de pointe), donc elle a une tangente : c'est ${nm(t)}.`);
+    else st.html=fb(false,'Non.',`${nm(l)} traverse la courbe en A : d'un côté de A la courbe est au-dessus, de l'autre en dessous. La tangente est ${nm(t)}.`);
+    st.step=2;
+  }
+  draw();renderPanel();updateStat();
+}
+
+function parseNum(s){
+  s=s.trim().replace(/[−–]/g,'-').replace(',','.').replace(/\s+/g,'');
+  let m;
+  if((m=s.match(/^([+-]?\d+(?:\.\d+)?)$/)))return parseFloat(m[1]);
+  if((m=s.match(/^([+-]?\d+)\/([+-]?\d+)$/))&&+m[2]!==0)return +m[1]/+m[2];
+  return NaN;
+}
+
+function lecture(){
+  const m=q.m, r=Number.isInteger(m)?1:2, rise=m*r;
+  return m===0?`La tangente est <b>horizontale</b> : son coefficient directeur est <b>0</b>.`
+    :`Depuis A, on avance de <b>${r}</b> carreau${r>1?'x':''} vers la droite : la tangente ${rise>0?'monte':'descend'} de <b>${Math.abs(rise)}</b> (triangle rouge). Coefficient directeur : ${neg(rise)} / ${r} = <b>${fmt(m)}</b>.`;
+}
+
+function answer(none){
+  if(st.step!==2)return;
+  const a=q.a, vm=document.getElementById('ans').value.trim();
+  if(!none){
+    if(vm===''){alert('Écris le coefficient directeur, ou clique sur « Impossible ».');return}
+    if(isNaN(parseNum(vm))){alert('Écris un nombre, par exemple 2, −1 ou 1/2.');return}
+  }
+  maxp+=1;
+  let ok,title,txt;
+  if(q.kind==='vertical'){
+    ok=none; title=ok?'Exact !':'Non.';
+    txt=`La tangente est verticale : une droite verticale n'a <b>pas de coefficient directeur</b> (on ne peut pas « avancer de 1 » le long d'elle). La tangente existe, mais <b>f′(${neg(a)}) n'existe pas</b> : la fonction n'est pas dérivable en ${neg(a)}.`;
+    st.step='done';done++;
+  }else{
+    ok=!none&&Math.abs(parseNum(vm)-q.m)<1e-9;
+    title=ok?'Exact !':(none?'Non : cette tangente n\'est pas verticale.':'Non.');
+    txt=lecture();
+    st.step=3;
+  }
+  if(ok)score+=1;
+  st.html+=fb(ok,title,txt);
+  draw();renderPanel();updateStat();
+}
+
+function answer3(){
+  if(st.step!==3)return;
+  const a=q.a,m=q.m;
+  const vx=document.getElementById('ax').value.trim(), vf=document.getElementById('fv').value.trim();
+  if(vx===''||vf===''){alert('Complète les deux cases : f′(…) = …');return}
+  if(isNaN(parseNum(vx))||isNaN(parseNum(vf))){alert('Écris des nombres, par exemple 2, −1 ou 1/2.');return}
+  maxp+=1;
+  const okA=Math.abs(parseNum(vx)-a)<1e-9, okM=Math.abs(parseNum(vf)-m)<1e-9, ok=okA&&okM;
+  let err='';
+  if(!okA)err+=`Entre les parenthèses, on écrit l'<b>abscisse</b> de A, c'est-à-dire ${neg(a)}. `;
+  if(!okM)err+=`Le nombre dérivé est le coefficient directeur de la tangente, lu à l'étape précédente. `;
+  const concl=`Le nombre dérivé en ${neg(a)} est le coefficient directeur de la tangente en A : <b style="white-space:nowrap">f′(${neg(a)}) = ${fmt(m)}</b>.`;
+  if(ok)score+=1;
+  st.html+=fb(ok,ok?'Exact !':'Non.',(err?err+'<br>':'')+concl);
+  st.step='done';done++;
+  draw();renderPanel();updateStat();
+}
+
+function next(){
+  idx++;
+  if(idx<NQ){loadQ();return}
+  updateStat();
+  const pct=score/maxp;
+  const msg=pct>=.9?'Excellent, tu maîtrises !':pct>=.7?'Très bien !':pct>=.5?'Pas mal, continue à t\'entraîner.':'Refais une série pour progresser.';
+  document.getElementById('fig').innerHTML='';
+  document.getElementById('main').style.display='block';
+  document.getElementById('main').innerHTML=`<div class="card end"><div>Ton score</div><div class="big">${score} / ${maxp}</div><p>${msg}</p><button class="primary" onclick="location.reload()">Nouvelle série</button></div>`;
+}
+
+start();
+</script>
+</body>
+</html>

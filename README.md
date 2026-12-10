@@ -4,6 +4,11 @@ Site publié : **https://riquetmaths.github.io/travail/**
 
 ## Documents en ligne
 
+### 1EDS
+
+- Chapitre 5 — Nombres dérivés : exercices interactifs sur les tangentes
+  https://riquetmaths.github.io/travail/1EDS/Cours/1EDSeb_Ch05_Nombres-et-Fonctions-derivees/1EDSeb_Ch05_Exo-Interractifs_Tangentes.html
+
 ### 1STI
 
 - Chapitre V — Degré 2 : activité préparatoire
