@@ -40,7 +40,8 @@
   .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
   input[type=text]{font:inherit;padding:9px 10px;border:1.5px solid #c9cfd6;border-radius:8px;width:120px}
   input.sm{width:56px;text-align:center} input.sm2{width:110px}
-  .fx{gap:6px} .fxt{font-size:1.15rem;font-family:"Cambria Math","Times New Roman",serif;font-style:italic}
+  .fx{gap:6px} .fxt{font-size:1rem}
+  .pr{font-style:normal;font-family:Arial,Helvetica,sans-serif;margin:0 .06em 0 .28em}
   .fb{border-radius:10px;padding:10px 12px;margin:12px 0}
   .fb.ok{background:var(--ok-bg);border:1px solid #b9e2c5}
   .fb.ko{background:var(--ko-bg);border:1px solid #f2c4c4}
@@ -53,6 +54,10 @@
   footer{max-width:1040px;margin:0 auto;padding:0 16px 24px;text-align:center;color:var(--muted);font-size:.82rem;line-height:1.6}
   footer a{color:inherit}
 </style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']]},chtml:{scale:1.05},startup:{typeset:false}};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 </head>
 <body>
 <header>
@@ -98,6 +103,12 @@ const FAM={
                 const p=rand([Math.PI/4,-Math.PI/4,Math.PI/3,-Math.PI/3]),R=m/Math.cos(p);return x=>b+R*(Math.sin(x-a+p)-Math.sin(p))}
 };
 const FAMS=Object.keys(FAM);
+// familles où A est un point d'inflexion (la tangente traverse la courbe)
+const INFL={
+  infl3:(a,b,m)=>{const c=rand([-.4,-.25,-.15,.15,.25,.4]);return x=>{const t=x-a;return b+m*t+c*t*t*t}},
+  inflsin:(a,b,m)=>{if(!m||Math.abs(m)>2)return null;const w=rand([1,.8]),R=m/w;return x=>b+R*Math.sin(w*(x-a))}
+};
+Object.assign(FAM,INFL);
 
 function visible(f,a){
   let n=0,tot=0;
@@ -144,13 +155,13 @@ function makeQuestion(kind,fam){
     if(!visible(f,a))continue;
     shuffle(lines);
     lines.forEach((l,i)=>{l.name='d'+(i+1);l.color=COLORS[i]});
-    return {kind,fam,a,b,f,lines,...info};
+    return {kind,fam,a,b,f,lines,inflex:!!INFL[fam],...info};
   }
   throw new Error('génération impossible');
 }
 
 function makeSeries(){
-  const fams=shuffle(FAMS.slice()).slice(0,6);
+  const fams=[...shuffle(FAMS.slice()).slice(0,4),'infl3',rand(['infl3','inflsin'])];
   const kinds=shuffle([...fams.map(f=>['normal',f]),['angle'],['angle'],['vertical'],['vertical']]);
   return kinds.map(([k,f])=>makeQuestion(k,f));
 }
@@ -162,6 +173,9 @@ const px=x=>MG+(x-XMIN)*U, py=y=>MG+(YMAX-y)*U;
 const NS='http://www.w3.org/2000/svg';
 const neg=n=>(n<0?'−':'')+Math.abs(n);
 function fmt(m){if(Number.isInteger(m))return neg(m);return (m<0?'−':'')+Math.abs(2*m)+'/2'}
+const tn=n=>(n<0?'-':'')+Math.abs(n);
+const tfmt=m=>Number.isInteger(m)?tn(m):(m<0?'-':'')+'\\frac{'+Math.abs(2*m)+'}{2}';
+const M=t=>'\\('+t+'\\)';
 const pt=q=>`A(${neg(q.a)} ; ${neg(q.b)})`;
 
 let series,idx,score,done,maxp,q,st; // st: {step, chosen, ok1, ok2}
@@ -305,7 +319,7 @@ function loadQ(){
 
 function renderPanel(){
   let h='';
-  h+=`<p class="q">Le point <b style="color:#dc2626">${pt(q)}</b> est sur la courbe.<br>Laquelle de ces droites est <b>tangente</b> à la courbe en&nbsp;A&nbsp;?</p>`;
+  h+=`<p class="q">La courbe tracée en noir est celle d'une fonction ${M('f')}.<br>Le point <b style="color:#dc2626;white-space:nowrap">${pt(q)}</b> est sur cette courbe.<br>Laquelle de ces droites est <b>tangente</b> à la courbe en&nbsp;A&nbsp;?</p>`;
   h+='<div class="btns">';
   q.lines.forEach((l,i)=>{h+=`<button class="dl" style="background:${l.color}" ${st.step!==1?'disabled':''} onclick="choose(${i})">${l.name}</button>`});
   h+=`<button ${st.step!==1?'disabled':''} onclick="choose(-1)">Aucune : pas de tangente en A</button></div>`;
@@ -321,7 +335,7 @@ function renderPanel(){
   }
   if(st.step===3){
     h+=`<p class="q" style="margin-top:14px">Complète avec le <b>nombre dérivé</b> :</p>
-      <div class="row fx"><span class="fxt">f′(</span><input type="text" id="ax" class="sm" inputmode="text" autocomplete="off" aria-label="abscisse"><span class="fxt">)&nbsp;=</span>
+      <div class="row fx"><span class="fxt">${M("f'\\Big(")}</span><input type="text" id="ax" class="sm" inputmode="text" autocomplete="off" aria-label="abscisse"><span class="fxt">${M('\\Big) =')}</span>
       <input type="text" id="fv" class="sm2" inputmode="text" placeholder="nombre" autocomplete="off" aria-label="nombre dérivé">
       <button class="primary" onclick="answer3()">Valider</button></div>`;
   }
@@ -329,10 +343,16 @@ function renderPanel(){
     h+=`<div class="row" style="margin-top:14px"><button class="primary wide" onclick="next()">${idx+1<NQ?'Question suivante →':'Voir mon résultat'}</button></div>`;
   }
   panel.innerHTML=h;
+  typeset();
   const first=document.getElementById('ans')||document.getElementById('ax');
   if(first)first.focus();
   const ent=(id,fn)=>{const e=document.getElementById(id);if(e)e.addEventListener('keydown',ev=>{if(ev.key==='Enter')fn()})};
   ent('ans',()=>answer(false));ent('ax',answer3);ent('fv',answer3);
+}
+
+function typeset(){
+  if(window.MathJax&&MathJax.typesetPromise){MathJax.typesetClear&&MathJax.typesetClear([panel]);MathJax.typesetPromise([panel]).catch(()=>{})}
+  else setTimeout(typeset,200);
 }
 
 function choose(i){
@@ -346,19 +366,21 @@ function choose(i){
     if(ok){score+=2;st.html=fb(true,'Bravo !',expl)}
     else if(l.role==='halfL'||l.role==='halfR'){
       st.html=fb(false,'Non, piège !',`${nm(l)} suit la courbe d'<b>un seul côté</b> de A : c'est seulement une demi-tangente. De l'autre côté, la courbe part dans une autre direction.<br>${expl}`)}
-    else st.html=fb(false,'Non.',`${nm(l)} traverse la courbe. Regarde la forme de la courbe en A : elle fait une pointe.<br>${expl}`);
+    else st.html=fb(false,'Non.',`${nm(l)} ne suit pas la direction de la courbe au voisinage de A. Regarde la forme de la courbe en A : elle fait une pointe.<br>${expl}`);
     st.step='done';done++;
   }else if(q.kind==='vertical'){
     const ok=l&&l.role==='tan';maxp+=1;
-    if(ok){score+=1;st.html=fb(true,'Oui !',`En A, la courbe se redresse jusqu'à devenir verticale : la tangente est la droite verticale ${nm(t)}, d'équation <b style="white-space:nowrap">x = ${neg(q.a)}</b>.`)}
+    if(ok){score+=1;st.html=fb(true,'Oui !',`En A, la courbe se redresse jusqu'à devenir verticale : la tangente est la droite verticale ${nm(t)}, d'équation ${M(`\\boldsymbol{x = ${tn(q.a)}}`)}.`)}
     else if(i===-1)st.html=fb(false,'Non.',`La courbe a bien une tangente, mais elle est <b>verticale</b>.`);
-    else st.html=fb(false,'Non.',`${nm(l)} coupe la courbe en la traversant franchement. En A, la courbe est verticale : la tangente est ${nm(t)}, d'équation <span style="white-space:nowrap">x = ${neg(q.a)}</span>.`);
+    else st.html=fb(false,'Non.',`${nm(l)} ne suit pas la direction de la courbe au voisinage de A. En A, la courbe est verticale : la tangente est ${nm(t)}, d'équation ${M(`x = ${tn(q.a)}`)}.`);
     st.step=2;
   }else{
     const ok=l&&l.role==='tan';maxp+=1;
-    if(ok){score+=1;st.html=fb(true,'Oui !',`Près de A, ${nm(t)} « colle » à la courbe, qui reste d'un seul côté de la droite. Les autres droites traversent la courbe en A.`)}
-    else if(i===-1)st.html=fb(false,'Non.',`La courbe est lisse en A (pas de pointe), donc elle a une tangente : c'est ${nm(t)}.`);
-    else st.html=fb(false,'Non.',`${nm(l)} traverse la courbe en A : d'un côté de A la courbe est au-dessus, de l'autre en dessous. La tangente est ${nm(t)}.`);
+    const zoom=`${nm(t)} suit la direction de la courbe au voisinage de A. Si on zoome autour de A, la courbe et ${nm(t)} semblent se confondre.`;
+    const infl=q.inflex?`<br>Ici, la tangente <b>traverse</b> la courbe en A : c'est possible, A est un <b>point d'inflexion</b>.`:'';
+    if(ok){score+=1;st.html=fb(true,'Oui !',zoom+infl)}
+    else if(i===-1)st.html=fb(false,'Non.',`La courbe est lisse en A (pas de pointe), donc elle a une tangente : c'est ${nm(t)}.<br>${zoom}${infl}`);
+    else st.html=fb(false,'Non.',`${nm(l)} ne suit pas la direction de la courbe au voisinage de A. La tangente est ${nm(t)}.<br>${zoom}${infl}`);
     st.step=2;
   }
   draw();renderPanel();updateStat();
@@ -374,8 +396,9 @@ function parseNum(s){
 
 function lecture(){
   const m=q.m, r=Number.isInteger(m)?1:2, rise=m*r;
-  return m===0?`La tangente est <b>horizontale</b> : son coefficient directeur est <b>0</b>.`
-    :`Depuis A, on avance de <b>${r}</b> carreau${r>1?'x':''} vers la droite : la tangente ${rise>0?'monte':'descend'} de <b>${Math.abs(rise)}</b> (triangle rouge). Coefficient directeur : ${neg(rise)} / ${r} = <b>${fmt(m)}</b>.`;
+  const ar=Math.abs(rise);
+  return m===0?`Depuis A, quand on avance vers la droite, on reste sur la tangente : pas besoin de monter ni de descendre. Le coefficient directeur est <b>0</b>.`
+    :`Depuis A, on avance de <b>${r}</b> unité${r>1?'s':''} vers la droite. Pour revenir sur la tangente, il faut <b>${rise>0?'monter':'descendre'} de ${ar}</b> unité${ar>1?'s':''} : on compte <b>${rise>0?'+':'−'}${ar}</b> (triangle rouge).<br>Coefficient directeur : ${rise>0?'+':'−'}${ar} / ${r} = <b>${fmt(m)}</b>.`;
 }
 
 function answer(none){
@@ -389,11 +412,11 @@ function answer(none){
   let ok,title,txt;
   if(q.kind==='vertical'){
     ok=none; title=ok?'Exact !':'Non.';
-    txt=`La tangente est verticale : une droite verticale n'a <b>pas de coefficient directeur</b> (on ne peut pas « avancer de 1 » le long d'elle). La tangente existe, mais <b>f′(${neg(a)}) n'existe pas</b> : la fonction n'est pas dérivable en ${neg(a)}.`;
+    txt=`La tangente est verticale : une droite verticale n'a <b>pas de coefficient directeur</b> (on ne peut pas « avancer de 1 » le long d'elle). La tangente existe, mais ${M(`\\boldsymbol{f'(${tn(a)})}`)} <b>n'existe pas</b> : la fonction n'est pas dérivable en ${neg(a)}.`;
     st.step='done';done++;
   }else{
     ok=!none&&Math.abs(parseNum(vm)-q.m)<1e-9;
-    title=ok?'Exact !':(none?'Non : cette tangente n\'est pas verticale.':'Non.');
+    title=ok?'Exact !':(none?'Non : cette tangente n\'est pas verticale, elle a un coefficient directeur.':'Non.');
     txt=lecture();
     st.step=3;
   }
@@ -406,14 +429,14 @@ function answer3(){
   if(st.step!==3)return;
   const a=q.a,m=q.m;
   const vx=document.getElementById('ax').value.trim(), vf=document.getElementById('fv').value.trim();
-  if(vx===''||vf===''){alert('Complète les deux cases : f′(…) = …');return}
+  if(vx===''||vf===''){alert('Complète les deux cases : f \'(…) = …');return}
   if(isNaN(parseNum(vx))||isNaN(parseNum(vf))){alert('Écris des nombres, par exemple 2, −1 ou 1/2.');return}
   maxp+=1;
   const okA=Math.abs(parseNum(vx)-a)<1e-9, okM=Math.abs(parseNum(vf)-m)<1e-9, ok=okA&&okM;
   let err='';
   if(!okA)err+=`Entre les parenthèses, on écrit l'<b>abscisse</b> de A, c'est-à-dire ${neg(a)}. `;
   if(!okM)err+=`Le nombre dérivé est le coefficient directeur de la tangente, lu à l'étape précédente. `;
-  const concl=`Le nombre dérivé en ${neg(a)} est le coefficient directeur de la tangente en A : <b style="white-space:nowrap">f′(${neg(a)}) = ${fmt(m)}</b>.`;
+  const concl=`Le nombre dérivé en ${neg(a)} est le coefficient directeur de la tangente en A : ${M(`\\boldsymbol{f'(${tn(a)}) = ${tfmt(m)}}`)}.`;
   if(ok)score+=1;
   st.html+=fb(ok,ok?'Exact !':'Non.',(err?err+'<br>':'')+concl);
   st.step='done';done++;
