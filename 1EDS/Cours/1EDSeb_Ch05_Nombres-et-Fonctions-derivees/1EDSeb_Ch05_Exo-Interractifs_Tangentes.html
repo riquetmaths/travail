@@ -449,6 +449,7 @@ function next(){
   updateStat();
   const pct=score/maxp;
   const msg=pct>=.9?'Excellent, tu maîtrises !':pct>=.7?'Très bien !':pct>=.5?'Pas mal, continue à t\'entraîner.':'Refais une série pour progresser.';
+  try{if(window.parent!==window)window.parent.postMessage({source:'tangentes',score:score,scoreMax:maxp},'*')}catch(e){}
   document.getElementById('fig').innerHTML='';
   document.getElementById('main').style.display='block';
   document.getElementById('main').innerHTML=`<div class="card end"><div>Ton score</div><div class="big">${score} / ${maxp}</div><p>${msg}</p><button class="primary" onclick="location.reload()">Nouvelle série</button></div>`;
