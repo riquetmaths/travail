@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>1STI_Ch05_Deg2</title>
+<style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+width: 0.8em;
+margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
+}
+</style>
+
+
+<style>
+:root {
+--bg-app: #e5e7eb;
+--bg-page: #ffffff;
+--texte: #111827;
+--texte-secondaire: #4b5563;
+--corrige-couleur: #14532d;
+--fab-bg: #1e293b;
+--fab-texte: #ffffff;
+
+--accent-bord: #507080;
+--accent-fond: #f0f4fa;
+--def: #5b7fa5; --def-fond: #f0f4fa;
+--prop: #b35050; --prop-fond: #f7eded;
+--ex: #5a8a5a; --ex-fond: #f5faf5;
+--meth: #4d004d; --meth-fond: #f9f2f9;
+--imp: #b07030; --imp-fond: #f5ede3;
+--gris-cadre: #646464;
+--courbe: #2563a6;
+--courbe2: #b35050;
+--courbe3: #2d8a4e;
+}
+* { box-sizing: border-box; }
+html, body {
+margin: 0;
+padding: 0;
+background-color: var(--bg-app);
+color: var(--texte);
+-webkit-font-smoothing: antialiased;
+}
+.viewer-wrapper {
+width: 100%;
+min-height: 100vh;
+padding: 14px 10px 88px;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 14px;
+overflow-x: auto;
+-webkit-overflow-scrolling: touch;
+}
+
+.page {
+width: 210mm;
+min-width: 210mm;
+height: 297mm;
+min-height: 297mm;
+max-height: 297mm;
+padding: 4mm 10mm 5mm;
+background-color: var(--bg-page);
+color: var(--texte);
+box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+border-radius: 3px;
+display: flex;
+flex-direction: column;
+overflow: hidden;
+flex-shrink: 0;
+font-size: 11.8px;
+line-height: 1.36;
+}
+.page p { margin: 0; }
+
+.petit-entete {
+display: flex;
+justify-content: space-between;
+align-items: baseline;
+font-size: 8pt;
+font-weight: 400;
+color: var(--texte-secondaire);
+border-bottom: 0.5pt solid var(--gris-cadre);
+padding-bottom: 1mm;
+margin-bottom: 2mm; 
+}
+.petit-entete .badge-eleve {
+font-weight: 700;
+color: var(--accent-bord);
+display: none;
+}
+body:not(.show-corrige) .petit-entete .badge-eleve,
+.page.is-eleve .petit-entete .badge-eleve { display: inline; }
+.page.is-complet .petit-entete .badge-eleve { display: none; }
+
+.titre-cours {
+align-self: center;
+width: 85%;
+background-color: var(--accent-fond);
+border: 1.5pt solid var(--accent-bord);
+border-radius: 6px;
+padding: 1.2mm 4mm 1.6mm;
+text-align: center;
+margin-bottom: 1mm;
+}
+.titre-cours .niveau {
+display: flex;
+justify-content: space-between;
+font-size: 12.5px;
+color: var(--texte-secondaire);
+}
+.titre-cours .titre {
+font-size: 22px;
+font-weight: 700;
+line-height: 1.15;
+margin-top: 0.5mm;
+}
+
+.rangee {
+display: grid;
+grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+column-gap: 5mm;
+align-items: start;
+}
+.rangee.interne { column-gap: 4mm; }
+.petit-entete + h2.partie { margin-top: 0; }
+.rangee.trois { grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; }
+.rangee.courbe-droite { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.rangee.courbe-droite .fig-wrap { margin-top: 1.5mm; }
+.rangee > *, .pile > * { min-width: 0; }
+.pile { display: flex; flex-direction: column; }
+.pile > h3.sous-partie:first-child { margin-top: 0; }
+
+.page h2.partie {
+font-size: 17px;
+font-weight: 700;
+line-height: 1.2;
+margin: 4mm 0 2mm;
+padding-bottom: 0.6mm;
+border-bottom: 1.2pt solid var(--accent-bord);
+}
+.page h3.sous-partie {
+font-size: 14px;
+font-weight: 700;
+line-height: 1.2;
+margin: 2.6mm 0 1.6mm;
+}
+
+.bloc {
+--c: var(--def);
+--f: var(--def-fond);
+border: 1pt solid var(--c);
+border-radius: 4px;
+background-color: var(--f);
+margin: 0 0 2.4mm;
+padding: 0 0 1.6mm;
+break-inside: avoid;
+-webkit-print-color-adjust: exact;
+print-color-adjust: exact;
+}
+.bloc::before {
+display: block;
+background-color: var(--c);
+color: #ffffff;
+font-weight: 700;
+padding: 1.2mm 2.1mm;
+margin-bottom: 1.2mm;
+border-radius: 2.5px 2.5px 0 0;
+}
+.bloc > * { margin-left: 2.1mm !important; margin-right: 2.1mm !important; }
+.bloc > * + * { margin-top: 1mm !important; }
+.bloc ul, .bloc ol { padding-left: 4.5mm; margin-top: 0; margin-bottom: 0; }
+.sous-titre-ex { font-weight: 700; display: inline-block; margin-top: 1mm; }
+.bloc li + li { margin-top: 0.6mm; }
+.definition { --c: var(--def); --f: var(--def-fond); }
+.definition::before { content: "Définition " attr(data-suffixe); }
+.propriete { --c: var(--prop); --f: var(--prop-fond); }
+.propriete::before { content: "Propriété " attr(data-suffixe); }
+.methode { --c: var(--meth); --f: var(--meth-fond); }
+.methode::before { content: "Méthode " attr(data-suffixe); }
+
+.exemple { --c: var(--ex); --f: var(--ex-fond); }
+.exemple::before { content: "Exemple " attr(data-suffixe); }
+
+.retenir {
+--c: var(--imp);
+--f: var(--imp-fond);
+padding: 1.2mm 0;
+color: var(--imp);
+font-weight: 700;
+}
+.retenir::before { display: none; }
+.retenir math { color: var(--imp); }
+
+.remarque { font-style: italic; font-size: 10.8px; color: #374151; }
+.remarque::before { content: "Remarque : "; font-weight: 600; }
+
+.aeree { padding: 2mm 0 !important; }
+.centre { text-align: center; }
+
+.lignes { display: flex; flex-direction: column; gap: 0.6mm; }
+.lignes > p { display: flex; align-items: baseline; gap: 5px; flex-wrap: nowrap; }
+.q-idx { font-weight: 700; flex-shrink: 0; }
+.blank-slot {
+display: inline-flex;
+align-items: flex-end;
+justify-content: flex-start;
+min-height: 6.6mm;
+border-bottom: 1.2px dotted #6b7280;
+padding: 0 3px 1px;
+}
+.blank-slot.grow { flex: 1; min-width: 14mm; }
+.blank-slot .corrige { white-space: normal; line-height: 1.3; }
+
+.resultat {
+background-color: #dcfce7;
+border: 1.3px solid #14532d;
+border-radius: 3px;
+display: inline-block;
+padding: 0 3px;
+line-height: 1.25;
+font-weight: 800;
+white-space: nowrap;
+-webkit-print-color-adjust: exact;
+print-color-adjust: exact;
+}
+.resultat math { font-weight: 700; }
+.corrige, .corrige math { color: var(--corrige-couleur) !important; }
+.corrige { font-weight: 600; opacity: 0; visibility: hidden; }
+body.show-corrige .corrige,
+body.show-corrige .corrige-svg,
+.page.is-complet .corrige,
+.page.is-complet .corrige-svg { opacity: 1; visibility: visible; }
+.page.is-eleve .corrige,
+.page.is-eleve .corrige-svg { opacity: 0 !important; visibility: hidden !important; }
+
+.fig-wrap { display: flex; justify-content: center; align-items: center; gap: 3mm; }
+.fig-wrap svg { display: block; height: auto; }
+.fig-allure { width: 62mm; }
+.fig-ax2, .fig-ax2c { width: 36mm; flex-shrink: 0; }
+.fig-tableaux-v { width: 40mm; }
+.legende { font-size: 10.8px; color: #374151; text-align: center; }
+.legende .c1, .legende .c1 math { color: var(--courbe); font-weight: 700; }
+.legende .c2, .legende .c2 math { color: var(--courbe2); font-weight: 700; }
+.legende .c3, .legende .c3 math { color: var(--courbe3); font-weight: 700; }
+.legende .ref, .legende .ref math { color: #6b7280; font-weight: 700; }
+.fig-tableau2 { width: 82mm; }
+.fig-racines { width: 76mm; }
+.fig-tableau-ex { width: 46mm; }
+.fig-ex { width: 29mm; flex-shrink: 0; }
+svg .grille line { stroke: #dbe3ee; stroke-width: 0.45; }
+svg .axes line { stroke: #374151; stroke-width: 0.8; }
+svg .axes polygon { fill: #374151; }
+svg .labels text, svg text { fill: var(--texte); }
+svg .courbe { fill: none; stroke: var(--courbe); stroke-width: 1.4; }
+svg .courbe.c2 { stroke: var(--courbe2); }
+svg .courbe.c3 { stroke: var(--courbe3); }
+svg .courbe.ref { stroke: #9ca3af; stroke-dasharray: 2.5 1.8; stroke-width: 1.1; }
+svg text.lab-c1 { fill: var(--courbe); }
+svg text.lab-c2 { fill: var(--courbe2); }
+svg text.lab-c3 { fill: var(--courbe3); }
+svg text.lab-ref { fill: #6b7280; }
+svg .axe-sym { stroke: var(--prop); stroke-width: 0.8; stroke-dasharray: 3 2; }
+svg .pt-sommet { fill: var(--prop); }
+svg text.txt-sommet { fill: var(--prop); font-weight: 700; }
+svg text.mot { fill: var(--prop); font-style: italic; }
+svg text.mot-axe { fill: var(--prop); }
+svg text.mot-gras, svg text.titre-tab { font-weight: 700; }
+svg .trans { stroke: var(--courbe3); fill: var(--courbe3); stroke-width: 0.9; }
+svg .fl { stroke: var(--texte); stroke-width: 0.8; }
+svg .fleches polygon { fill: var(--texte); }
+svg .cadre rect, svg .cadre line { fill: none; stroke: #374151; stroke-width: 0.7; }
+svg .vignette { fill: none; stroke: #cbd5e1; stroke-width: 0.5; }
+svg .axe-x { stroke: #374151; stroke-width: 0.7; }
+svg .pt-racine { fill: var(--prop); }
+svg text.txt-racine { fill: var(--prop); }
+svg .tir { stroke: #374151; stroke-width: 0.6; stroke-dasharray: 2 1.6; }
+svg .fond-blanc { fill: #ffffff; }
+.corrige-svg { opacity: 0; visibility: hidden; }
+svg .corrige-svg text, svg text.corrige-svg, svg .corrige-svg circle, svg .corrige-svg polygon { fill: var(--corrige-couleur); }
+svg .corrige-svg circle.fond-blanc { fill: #ffffff; }
+svg .corrige-svg line { stroke: var(--corrige-couleur); }
+
+#fab-container {
+position: fixed;
+bottom: 18px;
+right: 18px;
+z-index: 1000;
+display: flex;
+flex-direction: column;
+align-items: flex-end;
+gap: 9px;
+}
+.fab-row { display: flex; gap: 9px; }
+.fab-btn {
+height: 44px;
+padding: 0 16px;
+border-radius: 9999px;
+border: none;
+background-color: var(--fab-bg);
+color: var(--fab-texte);
+font-family: inherit;
+font-size: 13px;
+font-weight: 600;
+box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+cursor: pointer;
+display: flex;
+align-items: center;
+gap: 8px;
+transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+.fab-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.34); }
+.fab-btn:active { transform: scale(0.96); }
+.fab-btn.is-active { background-color: #14532d; }
+#pdf-menu {
+width: 250px;
+background-color: var(--fab-bg);
+color: var(--fab-texte);
+border-radius: 13px;
+padding: 9px;
+box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34);
+border: 1px solid rgba(255, 255, 255, 0.14);
+display: flex;
+flex-direction: column;
+gap: 5px;
+transform-origin: bottom right;
+opacity: 0;
+transform: translateY(8px) scale(0.96);
+pointer-events: none;
+transition: opacity 0.16s ease, transform 0.16s ease;
+}
+#pdf-menu.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+.fab-menu-title {
+font-size: 10.5px;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+opacity: 0.72;
+padding: 2px 6px 4px;
+border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+margin-bottom: 2px;
+}
+.fab-action {
+width: 100%;
+border: none;
+border-radius: 8px;
+padding: 8.5px 10px;
+background: rgba(255, 255, 255, 0.09);
+color: var(--fab-texte);
+font-family: inherit;
+font-size: 12.5px;
+font-weight: 600;
+text-align: left;
+cursor: pointer;
+display: flex;
+align-items: center;
+gap: 8px;
+transition: background-color 0.14s ease;
+}
+.fab-action:hover { background: rgba(255, 255, 255, 0.18); }
+.fab-action small { display: block; font-weight: 400; opacity: 0.7; font-size: 11px; }
+#print-combined-container { display: none; }
+
+@media screen and (max-width: 840px) {
+.viewer-wrapper { padding: 8px 6px 96px; overflow-x: visible; }
+.page {
+width: 100%;
+min-width: 0;
+height: auto;
+min-height: 0;
+max-height: none;
+padding: 12px 11px;
+overflow: visible;
+border-radius: 6px;
+font-size: 15px;
+line-height: 1.45;
+}
+.petit-entete { font-size: 11px; margin-bottom: 4mm; }
+.titre-cours { width: 100%; }
+.titre-cours .titre { font-size: 22px; }
+.rangee, .rangee.trois, .rangee.courbe-droite { grid-template-columns: minmax(0, 1fr); }
+.lignes > p { flex-wrap: wrap; }
+.rangee.trois .fig-wrap { margin-top: 2mm; }
+.page h2.partie { font-size: 19px; }
+.page h3.sous-partie { font-size: 16.5px; }
+.remarque { font-size: 13.5px; }
+.blank-slot { min-height: 9mm; }
+.fig-wrap { flex-wrap: wrap; }
+.fig-allure, .fig-tableau2, .fig-racines { width: 100%; max-width: 480px; }
+.fig-ax2, .fig-ax2c, .fig-ex { width: 46%; max-width: 220px; }
+.fig-tableaux-v { width: 50%; max-width: 240px; }
+.legende { font-size: 13.5px; }
+.fig-tableau-ex { width: 80%; max-width: 360px; }
+.fab-btn { height: 42px; padding: 0 14px; }
+}
+
+@page { size: A4 portrait; margin: 0; }
+@media print {
+:root { --bg-app: #ffffff !important; --bg-page: #ffffff !important; }
+html, body {
+width: 210mm;
+height: auto;
+background: #ffffff !important;
+margin: 0 !important;
+padding: 0 !important;
+-webkit-print-color-adjust: exact !important;
+print-color-adjust: exact !important;
+}
+#fab-container, #pdf-menu { display: none !important; }
+.viewer-wrapper {
+padding: 0 !important;
+margin: 0 !important;
+min-height: 0 !important;
+display: block !important;
+overflow: visible !important;
+}
+body.printing-combined .viewer-wrapper { display: none !important; }
+body.printing-combined #print-combined-container { display: block !important; }
+.page {
+width: 210mm !important;
+min-width: 210mm !important;
+height: 297mm !important;
+min-height: 297mm !important;
+max-height: 297mm !important;
+box-shadow: none !important;
+border-radius: 0 !important;
+margin: 0 !important;
+overflow: hidden !important;
+}
+.page + .page { break-before: page; page-break-before: always; }
+}
+
+html, body, .page, button {
+font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+code, pre, kbd, samp {
+font-family: "DejaVu Sans Mono", ui-monospace, Menlo, Consolas, monospace;
+font-size: 1em;
+}
+math {
+font-family: "Maths Schola", math;
+font-size: 1.08em;
+}
+</style>
+<script>
+/* =====================================================================
+   polices — mêmes polices que les modèles Typst :
+     texte  Source Sans 3     code  DejaVu Sans Mono
+     maths  TeX Gyre Schola Math (α de Garamond-Math)
+   Pour chaque police, le navigateur cherche dans l'ordre :
+     1. la police installée sur l'appareil ;
+     2. le fichier d'un dossier Font/ placé à côté du .html ou dans un dossier
+        parent, jusqu'à 3 niveaux (publication web : un seul Font/ à la racine
+        du site suffit ; fichiers .woff2, .otf ou .ttf copiés depuis Font/) ;
+     3. sinon, police habituelle du navigateur.
+   Déclaration par script : Quarto (embed-resources) n'essaie donc pas
+   d'intégrer les polices au .html, et l'absence du dossier ne gêne rien.
+   ===================================================================== */
+(function () {
+  "use strict";
+  const dossiers = ["Font/", "../Font/", "../../Font/", "../../../Font/"];
+  const faces = [
+    ["Source Sans 3", "Source Sans 3", "SourceSans3-Regular", "SourceSans3-Regular", 400, "normal"],
+    ["Source Sans 3", "Source Sans 3 Italic", "SourceSans3-It", "SourceSans3-RegularIt", 400, "italic"],
+    ["Source Sans 3", "Source Sans 3 Semibold", "SourceSans3-Semibold", "SourceSans3-Semibold", 600, "normal"],
+    ["Source Sans 3", "Source Sans 3 Semibold Italic", "SourceSans3-SemiboldIt", "SourceSans3-SemiboldIt", 600, "italic"],
+    ["Source Sans 3", "Source Sans 3 Bold", "SourceSans3-Bold", "SourceSans3-Bold", 700, "normal"],
+    ["Source Sans 3", "Source Sans 3 Bold Italic", "SourceSans3-BoldIt", "SourceSans3-BoldIt", 700, "italic"],
+    ["Maths Schola", "TeX Gyre Schola Math", "TeXGyreScholaMath-Regular", "texgyreschola-math", 400, "normal"],
+    ["Maths Schola", "Garamond-Math", "Garamond-Math", "Garamond-Math", 400, "normal", "unicode-range: U+03B1, U+1D6FC; size-adjust: 115%;"],
+    ["Maths Schola", "STIX Two Math", "STIXTwoMath-Regular", "STIXTwoMath-Regular", 400, "normal", "unicode-range: U+1D4AE;"],
+    ["DejaVu Sans Mono", "DejaVu Sans Mono", "DejaVuSansMono", "DejaVuSansMono", 400, "normal"]
+  ];
+  const css = faces.map(function (f) {
+    const urls = dossiers.map(function (d) {
+      const u = d + f[3];
+      return 'url("' + u + '.woff2") format("woff2"), url("' + u + '.otf") format("opentype"), url("' + u + '.ttf") format("truetype")';
+    }).join(", ");
+    return '@font-face { font-family: "' + f[0] + '"; ' +
+      'src: local("' + f[1] + '"), local("' + f[2] + '"), ' + urls + "; " +
+      "font-weight: " + f[4] + "; font-style: " + f[5] + "; font-display: swap;" + (f[6] ? " " + f[6] : "") + " }";
+  }).join("\n");
+  const style = document.createElement("style");
+  style.id = "polices-projet";
+  style.textContent = css;
+  document.head.appendChild(style);
+})();
+</script>
+
+
+</head>
+
+<body>
+
+
+
+
+
+<!-- ===================================================================== -->
+<!-- PAGE 1 — COURS : I. DÉFINITION ET ALLURE ; II. DEUX CAS PARTICULIERS  -->
+<!-- Lecture par rangées : chaque .rangee se lit de gauche à droite.       -->
+<!-- ===================================================================== -->
+<div class="page" data-pdf="1STI_Ch05_Deg2" data-pdf-eleve="1STI_Ch05_ELEVE_Deg2">
+<div class="petit-entete">
+<span>Première STI2D — Chapitre V <span class="badge-eleve">· version élève</span></span><span>Fonctions polynômes de degré 2</span>
+</div>
+<div class="titre-cours">
+<div class="niveau">
+<span>Première STI2D</span><span>Chapitre V</span>
+</div>
+<div class="titre">
+Fonctions polynômes de degré 2
+</div>
+</div>
+<!-- ===== COURS — I. Définition et allure de la courbe ===== -->
+<h2 class="partie" id="i-définition-et-allure-de-la-courbe">I Définition et allure de la courbe</h2>
+<div class="rangee">
+<!-- Définition : fonction polynôme de degré 2 -->
+<div class="bloc definition">
+<p>Une <strong>fonction polynôme de degré 2</strong> est une fonction <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> définie sur <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="double-struck">ℝ</mi><annotation encoding="application/x-tex">\mathbb{R}</annotation></semantics></math> par <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">f(x) = ax^2 + bx + c</annotation></semantics></math> où <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math> sont des réels, avec <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a \neq 0</annotation></semantics></math>.</p>
+<p>Sa courbe représentative s’appelle une <strong>parabole</strong>.</p>
+</div>
+<!-- Exemple : reconnaître a, b et c -->
+<div class="bloc exemple">
+<p>Donner <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>.</p>
+<div class="lignes">
+<p><span class="q-idx">•</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">f(x) = 3x^2 - 2x + 1</annotation></semantics></math> : <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">a = 3</annotation></semantics></math> ; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">b = -2</annotation></semantics></math> ; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c = 1</annotation></semantics></math></span></span></p>
+<p><span class="q-idx">•</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>5</mn><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">g(x) = 5 - x^2</annotation></semantics></math> : <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">a = -1</annotation></semantics></math> ; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b = 0</annotation></semantics></math> ; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">c = 5</annotation></semantics></math></span></span></p>
+<p><span class="q-idx">•</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>7</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">h(x) = 2x^2 + 7x</annotation></semantics></math> : <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">a = 2</annotation></semantics></math> ; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">b = 7</annotation></semantics></math> ; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c = 0</annotation></semantics></math></span></span></p>
+<p><span class="q-idx">•</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k(x) = 4x + 1</annotation></semantics></math> : <span class="blank-slot grow"><span class="corrige">pas de degré 2 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a = 0</annotation></semantics></math>)</span></span></p>
+</div>
+</div>
+</div>
+<div class="rangee">
+<!-- Propriété : allure, sommet, axe de symétrie -->
+<div class="bloc propriete" data-suffixe="(admis)">
+<p>Une parabole possède un <strong>axe de symétrie</strong> vertical. Il coupe la parabole en un point <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> appelé <strong>sommet</strong>.</p>
+<ul>
+<li>Si <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a &gt; 0</annotation></semantics></math>, la parabole est « tournée vers le haut » : <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> est le point le plus bas, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> admet un <strong>minimum</strong>.</li>
+<li>Si <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a &lt; 0</annotation></semantics></math>, la parabole est « tournée vers le bas » : <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> est le point le plus haut, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> admet un <strong>maximum</strong>.</li>
+</ul>
+<div class="fig-wrap">
+<!--SVG:allure--><svg class="fig-allure" viewbox="-10.0 0.0 190.0 67.0" role="img" aria-label="Allure de la parabole selon le signe de a"><line x1="45.00" y1="2.00" x2="45.00" y2="60.00" class="axe-sym"></line><polyline class="courbe" points="15.00,6.80 15.50,8.23 16.00,9.63 16.50,11.01 17.00,12.37 17.50,13.70 18.00,15.01 18.50,16.29 19.00,17.55 19.50,18.79 20.00,20.00 20.50,21.19 21.00,22.35 21.50,23.49 22.00,24.61 22.50,25.70 23.00,26.77 23.50,27.81 24.00,28.83 24.50,29.83 25.00,30.80 25.50,31.75 26.00,32.67 26.50,33.57 27.00,34.45 27.50,35.30 28.00,36.13 28.50,36.93 29.00,37.71 29.50,38.47 30.00,39.20 30.50,39.91 31.00,40.59 31.50,41.25 32.00,41.89 32.50,42.50 33.00,43.09 33.50,43.65 34.00,44.19 34.50,44.71 35.00,45.20 35.50,45.67 36.00,46.11 36.50,46.53 37.00,46.93 37.50,47.30 38.00,47.65 38.50,47.97 39.00,48.27 39.50,48.55 40.00,48.80 40.50,49.03 41.00,49.23 41.50,49.41 42.00,49.57 42.50,49.70 43.00,49.81 43.50,49.89 44.00,49.95 44.50,49.99 45.00,50.00 45.50,49.99 46.00,49.95 46.50,49.89 47.00,49.81 47.50,49.70 48.00,49.57 48.50,49.41 49.00,49.23 49.50,49.03 50.00,48.80 50.50,48.55 51.00,48.27 51.50,47.97 52.00,47.65 52.50,47.30 53.00,46.93 53.50,46.53 54.00,46.11 54.50,45.67 55.00,45.20 55.50,44.71 56.00,44.19 56.50,43.65 57.00,43.09 57.50,42.50 58.00,41.89 58.50,41.25 59.00,40.59 59.50,39.91 60.00,39.20 60.50,38.47 61.00,37.71 61.50,36.93 62.00,36.13 62.50,35.30 63.00,34.45 63.50,33.57 64.00,32.67 64.50,31.75 65.00,30.80 65.50,29.83 66.00,28.83 66.50,27.81 67.00,26.77 67.50,25.70 68.00,24.61 68.50,23.49 69.00,22.35 69.50,21.19 70.00,20.00 70.50,18.79 71.00,17.55 71.50,16.29 72.00,15.01 72.50,13.70 73.00,12.37 73.50,11.01 74.00,9.63 74.50,8.23 75.00,6.80"></polyline><circle cx="45.00" cy="50.00" r="1.9" class="pt-sommet"></circle><text x="49.00" y="56.50" font-size="7.5" text-anchor="start" font-family="&#39;Maths Schola&#39;, math, serif" class="txt-sommet">𝑆</text><text x="12.00" y="10.00" font-size="8" text-anchor="end" font-family="&#39;Maths Schola&#39;, math, serif">𝑎 &gt; 0</text><text x="50.00" y="56.50" font-size="6" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif"></text><text x="75.00" y="52.00" font-size="6.8" text-anchor="middle" font-family="&#39;Source Sans 3&#39;, system-ui, sans-serif" class="mot">minimum</text><text x="47.00" y="64.00" font-size="6" text-anchor="start" font-family="&#39;Source Sans 3&#39;, system-ui, sans-serif" class="mot-axe">axe</text><line x1="135.00" y1="2.00" x2="135.00" y2="60.00" class="axe-sym"></line><polyline class="courbe" points="105.00,55.20 105.50,53.77 106.00,52.37 106.50,50.99 107.00,49.63 107.50,48.30 108.00,46.99 108.50,45.71 109.00,44.45 109.50,43.21 110.00,42.00 110.50,40.81 111.00,39.65 111.50,38.51 112.00,37.39 112.50,36.30 113.00,35.23 113.50,34.19 114.00,33.17 114.50,32.17 115.00,31.20 115.50,30.25 116.00,29.33 116.50,28.43 117.00,27.55 117.50,26.70 118.00,25.87 118.50,25.07 119.00,24.29 119.50,23.53 120.00,22.80 120.50,22.09 121.00,21.41 121.50,20.75 122.00,20.11 122.50,19.50 123.00,18.91 123.50,18.35 124.00,17.81 124.50,17.29 125.00,16.80 125.50,16.33 126.00,15.89 126.50,15.47 127.00,15.07 127.50,14.70 128.00,14.35 128.50,14.03 129.00,13.73 129.50,13.45 130.00,13.20 130.50,12.97 131.00,12.77 131.50,12.59 132.00,12.43 132.50,12.30 133.00,12.19 133.50,12.11 134.00,12.05 134.50,12.01 135.00,12.00 135.50,12.01 136.00,12.05 136.50,12.11 137.00,12.19 137.50,12.30 138.00,12.43 138.50,12.59 139.00,12.77 139.50,12.97 140.00,13.20 140.50,13.45 141.00,13.73 141.50,14.03 142.00,14.35 142.50,14.70 143.00,15.07 143.50,15.47 144.00,15.89 144.50,16.33 145.00,16.80 145.50,17.29 146.00,17.81 146.50,18.35 147.00,18.91 147.50,19.50 148.00,20.11 148.50,20.75 149.00,21.41 149.50,22.09 150.00,22.80 150.50,23.53 151.00,24.29 151.50,25.07 152.00,25.87 152.50,26.70 153.00,27.55 153.50,28.43 154.00,29.33 154.50,30.25 155.00,31.20 155.50,32.17 156.00,33.17 156.50,34.19 157.00,35.23 157.50,36.30 158.00,37.39 158.50,38.51 159.00,39.65 159.50,40.81 160.00,42.00 160.50,43.21 161.00,44.45 161.50,45.71 162.00,46.99 162.50,48.30 163.00,49.63 163.50,50.99 164.00,52.37 164.50,53.77 165.00,55.20"></polyline><circle cx="135.00" cy="12.00" r="1.9" class="pt-sommet"></circle><text x="139.00" y="9.50" font-size="7.5" text-anchor="start" font-family="&#39;Maths Schola&#39;, math, serif" class="txt-sommet">𝑆</text><text x="102.00" y="10.00" font-size="8" text-anchor="end" font-family="&#39;Maths Schola&#39;, math, serif">𝑎 &lt; 0</text><text x="140.00" y="9.50" font-size="6" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif"></text><text x="165.00" y="15.00" font-size="6.8" text-anchor="middle" font-family="&#39;Source Sans 3&#39;, system-ui, sans-serif" class="mot">maximum</text><text x="137.00" y="64.00" font-size="6" text-anchor="start" font-family="&#39;Source Sans 3&#39;, system-ui, sans-serif" class="mot-axe">axe</text></svg><!--/SVG-->
+</div>
+</div>
+<!-- Exemple : allure ; forme factorisée développée -->
+<div class="bloc exemple">
+<p>Allure de la parabole :</p>
+<div class="lignes">
+<p><span class="q-idx">•</span> de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">f(x) = 3x^2 - 2x + 1</annotation></semantics></math> : <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>3</mn><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a = 3 &gt; 0</annotation></semantics></math> : vers le haut, <span class="resultat">minimum</span></span></span></p>
+<p><span class="q-idx">•</span> de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>5</mn><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">g(x) = 5 - x^2</annotation></semantics></math> : <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>−</mi><mn>1</mn><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a = -1 &lt; 0</annotation></semantics></math> : vers le bas, <span class="resultat">maximum</span></span></span></p>
+</div>
+<p>Développer <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(x) = 2(x - 1)(x + 3)</annotation></semantics></math>, puis donner <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>.</p>
+<div class="lignes">
+<p><span class="q-idx">•</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo></mrow><annotation encoding="application/x-tex">p(x) =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>−</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo></mrow><annotation encoding="application/x-tex">2(x^2 + 3x - x - 3) =</annotation></semantics></math> <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">2x^2 + 4x - 6</annotation></semantics></math></span></span></span></p>
+<p><span class="q-idx">•</span> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">a = 2</annotation></semantics></math> ; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">b = 4</annotation></semantics></math> ; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mi>−</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">c = -6</annotation></semantics></math> : <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> est bien de degré 2</span></span></p>
+</div>
+</div>
+</div>
+<!-- ===== COURS — II. Deux cas particuliers ===== -->
+<h2 class="partie" id="ii-deux-cas-particuliers">II Deux cas particuliers</h2>
+<div class="rangee">
+<div class="pile">
+<!-- II.1 Fonctions f(x) = ax² -->
+<h3 class="sous-partie" id="les-fonctions-fx-ax2">1. Les fonctions <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">f(x) = ax^2</annotation></semantics></math></h3>
+<div class="bloc propriete">
+<p>La parabole d’équation <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y = ax^2</annotation></semantics></math> a pour <strong>sommet l’origine</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(0\,;\,0)</annotation></semantics></math> et pour <strong>axe de symétrie l’axe des ordonnées</strong> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x = 0</annotation></semantics></math>).</p>
+<div class="fig-wrap">
+<!--SVG:ax2--><svg class="fig-repere fig-ax2" viewbox="-40.0 -53.0 81.0 99.0" role="img" aria-label="Paraboles d&#39;équation y = a x²"><g class="grille"><line x1="-30.00" y1="34.00" x2="-30.00" y2="-44.00"></line><line x1="-20.00" y1="34.00" x2="-20.00" y2="-44.00"></line><line x1="-10.00" y1="34.00" x2="-10.00" y2="-44.00"></line><line x1="0.00" y1="34.00" x2="0.00" y2="-44.00"></line><line x1="10.00" y1="34.00" x2="10.00" y2="-44.00"></line><line x1="20.00" y1="34.00" x2="20.00" y2="-44.00"></line><line x1="30.00" y1="34.00" x2="30.00" y2="-44.00"></line><line x1="-34.00" y1="30.00" x2="34.00" y2="30.00"></line><line x1="-34.00" y1="20.00" x2="34.00" y2="20.00"></line><line x1="-34.00" y1="10.00" x2="34.00" y2="10.00"></line><line x1="-34.00" y1="0.00" x2="34.00" y2="0.00"></line><line x1="-34.00" y1="-10.00" x2="34.00" y2="-10.00"></line><line x1="-34.00" y1="-20.00" x2="34.00" y2="-20.00"></line><line x1="-34.00" y1="-30.00" x2="34.00" y2="-30.00"></line><line x1="-34.00" y1="-40.00" x2="34.00" y2="-40.00"></line></g><g class="axes"><line x1="-34.00" y1="0.00" x2="35.00" y2="0.00"></line><polygon points="35.0,-2.2 40.0,0 35.0,2.2"></polygon><line x1="0.00" y1="34.00" x2="0.00" y2="-45.00"></line><polygon points="-2.2,-45.0 0,-50.0 2.2,-45.0"></polygon></g><g class="labels"><text x="-30.00" y="7.50" font-size="6.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">−3</text><text x="-20.00" y="7.50" font-size="6.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">−2</text><text x="-10.00" y="7.50" font-size="6.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">−1</text><text x="10.00" y="7.50" font-size="6.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">1</text><text x="20.00" y="7.50" font-size="6.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">2</text><text x="30.00" y="7.50" font-size="6.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">3</text><text x="-2.50" y="-7.70" font-size="6.5" text-anchor="end" font-family="&#39;Maths Schola&#39;, math, serif">1</text><text x="-2.50" y="-17.70" font-size="6.5" text-anchor="end" font-family="&#39;Maths Schola&#39;, math, serif">2</text><text x="-2.50" y="-27.70" font-size="6.5" text-anchor="end" font-family="&#39;Maths Schola&#39;, math, serif">3</text><text x="-2.50" y="-37.70" font-size="6.5" text-anchor="end" font-family="&#39;Maths Schola&#39;, math, serif">4</text><text x="37.00" y="-3.50" font-size="7.5" text-anchor="end" font-family="&#39;Maths Schola&#39;, math, serif">𝑥</text><text x="3.50" y="-46.00" font-size="7.5" text-anchor="start" font-family="&#39;Maths Schola&#39;, math, serif">𝑦</text></g><polyline class="courbe" points="-21.00,-44.10 -20.62,-42.54 -20.25,-41.01 -19.88,-39.50 -19.50,-38.02 -19.12,-36.58 -18.75,-35.16 -18.38,-33.76 -18.00,-32.40 -17.62,-31.06 -17.25,-29.76 -16.88,-28.48 -16.50,-27.22 -16.12,-26.00 -15.75,-24.81 -15.38,-23.64 -15.00,-22.50 -14.62,-21.39 -14.25,-20.31 -13.88,-19.25 -13.50,-18.23 -13.12,-17.23 -12.75,-16.26 -12.38,-15.31 -12.00,-14.40 -11.62,-13.51 -11.25,-12.66 -10.88,-11.83 -10.50,-11.03 -10.12,-10.25 -9.75,-9.51 -9.38,-8.79 -9.00,-8.10 -8.62,-7.44 -8.25,-6.81 -7.88,-6.20 -7.50,-5.62 -7.12,-5.08 -6.75,-4.56 -6.38,-4.06 -6.00,-3.60 -5.62,-3.16 -5.25,-2.76 -4.87,-2.38 -4.50,-2.03 -4.13,-1.70 -3.75,-1.41 -3.37,-1.14 -3.00,-0.90 -2.63,-0.69 -2.25,-0.51 -1.88,-0.35 -1.50,-0.22 -1.12,-0.13 -0.75,-0.06 -0.38,-0.01 0.00,-0.00 0.38,-0.01 0.75,-0.06 1.12,-0.13 1.50,-0.22 1.88,-0.35 2.25,-0.51 2.63,-0.69 3.00,-0.90 3.37,-1.14 3.75,-1.41 4.13,-1.70 4.50,-2.03 4.87,-2.38 5.25,-2.76 5.62,-3.16 6.00,-3.60 6.38,-4.06 6.75,-4.56 7.12,-5.08 7.50,-5.62 7.88,-6.20 8.25,-6.81 8.62,-7.44 9.00,-8.10 9.38,-8.79 9.75,-9.51 10.13,-10.25 10.50,-11.02 10.88,-11.83 11.25,-12.66 11.62,-13.51 12.00,-14.40 12.37,-15.31 12.75,-16.26 13.12,-17.23 13.50,-18.22 13.88,-19.25 14.25,-20.31 14.63,-21.39 15.00,-22.50 15.37,-23.64 15.75,-24.81 16.12,-26.00 16.50,-27.23 16.88,-28.48 17.25,-29.76 17.62,-31.06 18.00,-32.40 18.38,-33.76 18.75,-35.16 19.12,-36.58 19.50,-38.03 19.88,-39.50 20.25,-41.01 20.62,-42.54 21.00,-44.10"></polyline><polyline class="courbe c3" points="-30.00,-22.50 -29.62,-21.94 -29.25,-21.39 -28.88,-20.84 -28.50,-20.31 -28.12,-19.78 -27.75,-19.25 -27.38,-18.73 -27.00,-18.23 -26.62,-17.72 -26.25,-17.23 -25.88,-16.74 -25.50,-16.26 -25.12,-15.78 -24.75,-15.31 -24.38,-14.85 -24.00,-14.40 -23.62,-13.95 -23.25,-13.51 -22.88,-13.08 -22.50,-12.66 -22.12,-12.24 -21.75,-11.83 -21.38,-11.42 -21.00,-11.03 -20.62,-10.63 -20.25,-10.25 -19.88,-9.88 -19.50,-9.51 -19.12,-9.14 -18.75,-8.79 -18.38,-8.44 -18.00,-8.10 -17.62,-7.77 -17.25,-7.44 -16.88,-7.12 -16.50,-6.81 -16.12,-6.50 -15.75,-6.20 -15.38,-5.91 -15.00,-5.62 -14.62,-5.35 -14.25,-5.08 -13.88,-4.81 -13.50,-4.56 -13.12,-4.31 -12.75,-4.06 -12.38,-3.83 -12.00,-3.60 -11.62,-3.38 -11.25,-3.16 -10.88,-2.96 -10.50,-2.76 -10.12,-2.56 -9.75,-2.38 -9.38,-2.20 -9.00,-2.02 -8.62,-1.86 -8.25,-1.70 -7.88,-1.55 -7.50,-1.41 -7.12,-1.27 -6.75,-1.14 -6.38,-1.02 -6.00,-0.90 -5.62,-0.79 -5.25,-0.69 -4.87,-0.59 -4.50,-0.51 -4.13,-0.43 -3.75,-0.35 -3.37,-0.28 -3.00,-0.22 -2.63,-0.17 -2.25,-0.13 -1.88,-0.09 -1.50,-0.06 -1.12,-0.03 -0.75,-0.01 -0.38,-0.00 0.00,-0.00 0.38,-0.00 0.75,-0.01 1.12,-0.03 1.50,-0.06 1.88,-0.09 2.25,-0.13 2.63,-0.17 3.00,-0.22 3.37,-0.28 3.75,-0.35 4.13,-0.43 4.50,-0.51 4.87,-0.59 5.25,-0.69 5.62,-0.79 6.00,-0.90 6.38,-1.02 6.75,-1.14 7.12,-1.27 7.50,-1.41 7.88,-1.55 8.25,-1.70 8.62,-1.86 9.00,-2.02 9.38,-2.20 9.75,-2.38 10.13,-2.56 10.50,-2.76 10.88,-2.96 11.25,-3.16 11.62,-3.38 12.00,-3.60 12.37,-3.83 12.75,-4.06 13.12,-4.31 13.50,-4.56 13.88,-4.81 14.25,-5.08 14.63,-5.35 15.00,-5.62 15.37,-5.91 15.75,-6.20 16.12,-6.50 16.50,-6.81 16.88,-7.12 17.25,-7.44 17.62,-7.77 18.00,-8.10 18.38,-8.44 18.75,-8.79 19.12,-9.14 19.50,-9.51 19.88,-9.88 20.25,-10.25 20.62,-10.63 21.00,-11.02 21.38,-11.42 21.75,-11.83 22.13,-12.24 22.50,-12.66 22.87,-13.08 23.25,-13.51 23.62,-13.95 24.00,-14.40 24.38,-14.85 24.75,-15.31 25.12,-15.78 25.50,-16.26 25.88,-16.74 26.25,-17.23 26.62,-17.72 27.00,-18.23 27.38,-18.73 27.75,-19.25 28.12,-19.78 28.50,-20.31 28.88,-20.84 29.25,-21.39 29.63,-21.94 30.00,-22.50"></polyline><polyline class="courbe c2" points="-26.25,34.45 -25.88,33.48 -25.50,32.51 -25.12,31.56 -24.75,30.63 -24.38,29.71 -24.00,28.80 -23.62,27.91 -23.25,27.03 -22.88,26.16 -22.50,25.31 -22.12,24.48 -21.75,23.65 -21.38,22.84 -21.00,22.05 -20.62,21.27 -20.25,20.50 -19.88,19.75 -19.50,19.01 -19.12,18.29 -18.75,17.58 -18.38,16.88 -18.00,16.20 -17.62,15.53 -17.25,14.88 -16.88,14.24 -16.50,13.61 -16.12,13.00 -15.75,12.40 -15.38,11.82 -15.00,11.25 -14.62,10.69 -14.25,10.15 -13.88,9.63 -13.50,9.11 -13.12,8.61 -12.75,8.13 -12.38,7.66 -12.00,7.20 -11.62,6.76 -11.25,6.33 -10.88,5.91 -10.50,5.51 -10.12,5.13 -9.75,4.75 -9.38,4.39 -9.00,4.05 -8.62,3.72 -8.25,3.40 -7.88,3.10 -7.50,2.81 -7.12,2.54 -6.75,2.28 -6.38,2.03 -6.00,1.80 -5.62,1.58 -5.25,1.38 -4.87,1.19 -4.50,1.01 -4.13,0.85 -3.75,0.70 -3.37,0.57 -3.00,0.45 -2.63,0.34 -2.25,0.25 -1.88,0.18 -1.50,0.11 -1.12,0.06 -0.75,0.03 -0.38,0.01 0.00,0.00 0.38,0.01 0.75,0.03 1.12,0.06 1.50,0.11 1.88,0.18 2.25,0.25 2.63,0.34 3.00,0.45 3.37,0.57 3.75,0.70 4.13,0.85 4.50,1.01 4.87,1.19 5.25,1.38 5.62,1.58 6.00,1.80 6.38,2.03 6.75,2.28 7.12,2.54 7.50,2.81 7.88,3.10 8.25,3.40 8.62,3.72 9.00,4.05 9.38,4.39 9.75,4.75 10.13,5.13 10.50,5.51 10.88,5.91 11.25,6.33 11.62,6.76 12.00,7.20 12.37,7.66 12.75,8.13 13.12,8.61 13.50,9.11 13.88,9.63 14.25,10.15 14.63,10.69 15.00,11.25 15.37,11.82 15.75,12.40 16.12,13.00 16.50,13.61 16.88,14.24 17.25,14.88 17.62,15.53 18.00,16.20 18.38,16.88 18.75,17.58 19.12,18.29 19.50,19.01 19.88,19.75 20.25,20.50 20.62,21.27 21.00,22.05 21.38,22.84 21.75,23.65 22.13,24.48 22.50,25.31 22.87,26.16 23.25,27.03 23.62,27.91 24.00,28.80 24.38,29.71 24.75,30.63 25.12,31.56 25.50,32.51 25.88,33.48 26.25,34.45"></polyline><circle cx="0.00" cy="0.00" r="1.8" class="pt-sommet"></circle><text x="-3.00" y="-3.50" font-size="7" text-anchor="end" font-family="&#39;Maths Schola&#39;, math, serif" class="txt-sommet">𝑂</text></svg><!--/SVG-->
+<!--SVG:tv-ax2--><svg class="fig-tableaux-v" viewbox="0.0 0.0 90.0 107.0" role="img" aria-label="Tableaux de variations"><g transform="translate(1.00,11.00)"><text x="44.00" y="-3.00" font-size="7" text-anchor="middle" font-family="&#39;Source Sans 3&#39;, system-ui, sans-serif" class="titre-tab">Si 𝑎 &gt; 0</text><g class="cadre"><rect x="0" y="0" width="88" height="39" /><line x1="0.00" y1="13.00" x2="88.00" y2="13.00"></line><line x1="16.00" y1="0.00" x2="16.00" y2="39.00"></line></g><g class="labels"><text x="8.00" y="9.00" font-size="7.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">𝑥</text><text x="8.00" y="28.60" font-size="7.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">𝑓</text><text x="25.00" y="9.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">−∞</text><text x="52.00" y="9.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">0</text><text x="79.00" y="9.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">+∞</text></g><g class="fleches"><text x="52.00" y="35.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">0</text><line x1="27.00" y1="23.00" x2="41.09" y2="28.48" class="fl"></line><polygon points="45.00,30.00 40.40,30.25 41.77,26.71"></polygon><line x1="59.00" y1="30.00" x2="73.09" y2="24.52" class="fl"></line><polygon points="77.00,23.00 73.77,26.29 72.40,22.75"></polygon></g></g><g transform="translate(1.00,66.00)"><text x="44.00" y="-3.00" font-size="7" text-anchor="middle" font-family="&#39;Source Sans 3&#39;, system-ui, sans-serif" class="titre-tab">Si 𝑎 &lt; 0</text><g class="cadre"><rect x="0" y="0" width="88" height="39" /><line x1="0.00" y1="13.00" x2="88.00" y2="13.00"></line><line x1="16.00" y1="0.00" x2="16.00" y2="39.00"></line></g><g class="labels"><text x="8.00" y="9.00" font-size="7.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">𝑥</text><text x="8.00" y="28.60" font-size="7.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">𝑓</text><text x="25.00" y="9.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">−∞</text><text x="52.00" y="9.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">0</text><text x="79.00" y="9.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">+∞</text></g><g class="fleches"><text x="52.00" y="21.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">0</text><line x1="27.00" y1="30.00" x2="41.09" y2="24.52" class="fl"></line><polygon points="45.00,23.00 41.77,26.29 40.40,22.75"></polygon><line x1="59.00" y1="23.00" x2="73.09" y2="28.48" class="fl"></line><polygon points="77.00,30.00 72.40,30.25 73.77,26.71"></polygon></g></g></svg><!--/SVG-->
+</div>
+<div class="legende">
+<p><span class="c1"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y = x^2</annotation></semantics></math></span> ; <span class="c3"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>25</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y = 0{,}25x^2</annotation></semantics></math></span> ; <span class="c2"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>−</mi><mn>0</mn><mo>,</mo><mn>5</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y = -0{,}5x^2</annotation></semantics></math></span>. Plus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>a</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|a|</annotation></semantics></math> est grand, plus la parabole est « fermée ».</p>
+</div>
+</div>
+</div>
+<div class="pile">
+<!-- II.2 Fonctions f(x) = ax² + c -->
+<h3 class="sous-partie" id="les-fonctions-fx-ax2-c">2. Les fonctions <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">f(x) = ax^2 + c</annotation></semantics></math></h3>
+<div class="bloc propriete">
+<p>La parabole de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">y = ax^2 + c</annotation></semantics></math> est celle de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y = ax^2</annotation></semantics></math> <strong>déplacée verticalement</strong> de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math> unités (translation de vecteur <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mspace width="0.167em"></mspace><mover><mi>ȷ</mi><mo accent="true">→</mo></mover></mrow><annotation encoding="application/x-tex">c\,\vec{\jmath}</annotation></semantics></math>). <strong>Sommet</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S(0\,;\,c)</annotation></semantics></math>, <strong>axe</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x = 0</annotation></semantics></math>.</p>
+<div class="fig-wrap">
+<!--SVG:ax2c--><svg class="fig-repere fig-ax2c" viewbox="-40.0 -53.0 81.0 99.0" role="img" aria-label="Translation de la parabole y = x² en y = x² − 3"><g class="grille"><line x1="-30.00" y1="34.00" x2="-30.00" y2="-44.00"></line><line x1="-20.00" y1="34.00" x2="-20.00" y2="-44.00"></line><line x1="-10.00" y1="34.00" x2="-10.00" y2="-44.00"></line><line x1="0.00" y1="34.00" x2="0.00" y2="-44.00"></line><line x1="10.00" y1="34.00" x2="10.00" y2="-44.00"></line><line x1="20.00" y1="34.00" x2="20.00" y2="-44.00"></line><line x1="30.00" y1="34.00" x2="30.00" y2="-44.00"></line><line x1="-34.00" y1="30.00" x2="34.00" y2="30.00"></line><line x1="-34.00" y1="20.00" x2="34.00" y2="20.00"></line><line x1="-34.00" y1="10.00" x2="34.00" y2="10.00"></line><line x1="-34.00" y1="0.00" x2="34.00" y2="0.00"></line><line x1="-34.00" y1="-10.00" x2="34.00" y2="-10.00"></line><line x1="-34.00" y1="-20.00" x2="34.00" y2="-20.00"></line><line x1="-34.00" y1="-30.00" x2="34.00" y2="-30.00"></line><line x1="-34.00" y1="-40.00" x2="34.00" y2="-40.00"></line></g><g class="axes"><line x1="-34.00" y1="0.00" x2="35.00" y2="0.00"></line><polygon points="35.0,-2.2 40.0,0 35.0,2.2"></polygon><line x1="0.00" y1="34.00" x2="0.00" y2="-45.00"></line><polygon points="-2.2,-45.0 0,-50.0 2.2,-45.0"></polygon></g><g class="labels"><text x="-30.00" y="7.50" font-size="6.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">−3</text><text x="-20.00" y="7.50" font-size="6.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">−2</text><text x="-10.00" y="7.50" font-size="6.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">−1</text><text x="10.00" y="7.50" font-size="6.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">1</text><text x="20.00" y="7.50" font-size="6.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">2</text><text x="30.00" y="7.50" font-size="6.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">3</text><text x="-2.50" y="-7.70" font-size="6.5" text-anchor="end" font-family="&#39;Maths Schola&#39;, math, serif">1</text><text x="-2.50" y="-17.70" font-size="6.5" text-anchor="end" font-family="&#39;Maths Schola&#39;, math, serif">2</text><text x="-2.50" y="-27.70" font-size="6.5" text-anchor="end" font-family="&#39;Maths Schola&#39;, math, serif">3</text><text x="-2.50" y="-37.70" font-size="6.5" text-anchor="end" font-family="&#39;Maths Schola&#39;, math, serif">4</text><text x="37.00" y="-3.50" font-size="7.5" text-anchor="end" font-family="&#39;Maths Schola&#39;, math, serif">𝑥</text><text x="3.50" y="-46.00" font-size="7.5" text-anchor="start" font-family="&#39;Maths Schola&#39;, math, serif">𝑦</text></g><polyline class="courbe ref" points="-20.80,-43.26 -20.48,-41.92 -20.15,-40.60 -19.83,-39.30 -19.50,-38.03 -19.18,-36.77 -18.85,-35.53 -18.52,-34.32 -18.20,-33.12 -17.88,-31.95 -17.55,-30.80 -17.23,-29.67 -16.90,-28.56 -16.57,-27.47 -16.25,-26.41 -15.93,-25.36 -15.60,-24.34 -15.28,-23.33 -14.95,-22.35 -14.63,-21.39 -14.30,-20.45 -13.97,-19.53 -13.65,-18.63 -13.32,-17.76 -13.00,-16.90 -12.68,-16.07 -12.35,-15.25 -12.03,-14.46 -11.70,-13.69 -11.38,-12.94 -11.05,-12.21 -10.72,-11.50 -10.40,-10.82 -10.08,-10.15 -9.75,-9.51 -9.43,-8.88 -9.10,-8.28 -8.77,-7.70 -8.45,-7.14 -8.12,-6.60 -7.80,-6.08 -7.47,-5.59 -7.15,-5.11 -6.83,-4.66 -6.50,-4.23 -6.18,-3.81 -5.85,-3.42 -5.52,-3.05 -5.20,-2.70 -4.88,-2.38 -4.55,-2.07 -4.22,-1.79 -3.90,-1.52 -3.57,-1.28 -3.25,-1.06 -2.92,-0.86 -2.60,-0.68 -2.28,-0.52 -1.95,-0.38 -1.63,-0.26 -1.30,-0.17 -0.97,-0.10 -0.65,-0.04 -0.33,-0.01 0.00,-0.00 0.32,-0.01 0.65,-0.04 0.98,-0.10 1.30,-0.17 1.63,-0.26 1.95,-0.38 2.28,-0.52 2.60,-0.68 2.92,-0.86 3.25,-1.06 3.57,-1.28 3.90,-1.52 4.22,-1.79 4.55,-2.07 4.87,-2.38 5.20,-2.70 5.53,-3.05 5.85,-3.42 6.18,-3.81 6.50,-4.22 6.83,-4.66 7.15,-5.11 7.48,-5.59 7.80,-6.08 8.12,-6.60 8.45,-7.14 8.77,-7.70 9.10,-8.28 9.43,-8.88 9.75,-9.51 10.08,-10.15 10.40,-10.82 10.73,-11.50 11.05,-12.21 11.37,-12.94 11.70,-13.69 12.02,-14.46 12.35,-15.25 12.68,-16.07 13.00,-16.90 13.32,-17.76 13.65,-18.63 13.97,-19.53 14.30,-20.45 14.62,-21.39 14.95,-22.35 15.27,-23.33 15.60,-24.34 15.93,-25.36 16.25,-26.41 16.58,-27.47 16.90,-28.56 17.22,-29.67 17.55,-30.80 17.88,-31.95 18.20,-33.12 18.52,-34.32 18.85,-35.53 19.18,-36.77 19.50,-38.02 19.83,-39.30 20.15,-40.60 20.47,-41.92 20.80,-43.26"></polyline><polyline class="courbe" points="-26.00,-37.60 -25.67,-35.92 -25.35,-34.26 -25.02,-32.63 -24.70,-31.01 -24.38,-29.41 -24.05,-27.84 -23.73,-26.29 -23.40,-24.76 -23.08,-23.25 -22.75,-21.76 -22.43,-20.29 -22.10,-18.84 -21.78,-17.42 -21.45,-16.01 -21.13,-14.63 -20.80,-13.26 -20.48,-11.92 -20.15,-10.60 -19.83,-9.30 -19.50,-8.03 -19.18,-6.77 -18.85,-5.53 -18.52,-4.32 -18.20,-3.12 -17.88,-1.95 -17.55,-0.80 -17.23,0.33 -16.90,1.44 -16.57,2.53 -16.25,3.59 -15.93,4.64 -15.60,5.66 -15.28,6.67 -14.95,7.65 -14.63,8.61 -14.30,9.55 -13.97,10.47 -13.65,11.37 -13.32,12.24 -13.00,13.10 -12.68,13.93 -12.35,14.75 -12.03,15.54 -11.70,16.31 -11.38,17.06 -11.05,17.79 -10.72,18.50 -10.40,19.18 -10.08,19.85 -9.75,20.49 -9.43,21.12 -9.10,21.72 -8.77,22.30 -8.45,22.86 -8.12,23.40 -7.80,23.92 -7.47,24.41 -7.15,24.89 -6.83,25.34 -6.50,25.77 -6.18,26.19 -5.85,26.58 -5.52,26.95 -5.20,27.30 -4.88,27.62 -4.55,27.93 -4.22,28.21 -3.90,28.48 -3.57,28.72 -3.25,28.94 -2.92,29.14 -2.60,29.32 -2.28,29.48 -1.95,29.62 -1.63,29.74 -1.30,29.83 -0.97,29.90 -0.65,29.96 -0.33,29.99 0.00,30.00 0.32,29.99 0.65,29.96 0.98,29.90 1.30,29.83 1.63,29.74 1.95,29.62 2.28,29.48 2.60,29.32 2.92,29.14 3.25,28.94 3.57,28.72 3.90,28.48 4.22,28.21 4.55,27.93 4.87,27.62 5.20,27.30 5.53,26.95 5.85,26.58 6.18,26.19 6.50,25.78 6.83,25.34 7.15,24.89 7.48,24.41 7.80,23.92 8.12,23.40 8.45,22.86 8.77,22.30 9.10,21.72 9.43,21.12 9.75,20.49 10.08,19.85 10.40,19.18 10.73,18.50 11.05,17.79 11.37,17.06 11.70,16.31 12.02,15.54 12.35,14.75 12.68,13.93 13.00,13.10 13.32,12.24 13.65,11.37 13.97,10.47 14.30,9.55 14.62,8.61 14.95,7.65 15.27,6.67 15.60,5.66 15.93,4.64 16.25,3.59 16.58,2.53 16.90,1.44 17.22,0.33 17.55,-0.80 17.88,-1.95 18.20,-3.12 18.52,-4.32 18.85,-5.53 19.18,-6.77 19.50,-8.02 19.83,-9.30 20.15,-10.60 20.47,-11.92 20.80,-13.26 21.13,-14.63 21.45,-16.01 21.77,-17.42 22.10,-18.84 22.43,-20.29 22.75,-21.76 23.08,-23.25 23.40,-24.76 23.73,-26.29 24.05,-27.84 24.37,-29.41 24.70,-31.01 25.02,-32.63 25.35,-34.26 25.68,-35.92 26.00,-37.60"></polyline><line x1="-20.00" y1="-38.50" x2="-20.00" y2="-15.40" class="fl trans"></line><polygon class="trans" points="-20.00,-11.20 -21.90,-15.40 -18.10,-15.40"></polygon><line x1="20.00" y1="-38.50" x2="20.00" y2="-15.40" class="fl trans"></line><polygon class="trans" points="20.00,-11.20 18.10,-15.40 21.90,-15.40"></polygon><circle cx="0.00" cy="30.00" r="1.8" class="pt-sommet"></circle><text x="3.00" y="37.00" font-size="6.5" text-anchor="start" font-family="&#39;Maths Schola&#39;, math, serif" class="txt-sommet">𝑆(0 ; −3)</text></svg><!--/SVG-->
+<!--SVG:tv-ax2c--><svg class="fig-tableaux-v" viewbox="0.0 0.0 90.0 107.0" role="img" aria-label="Tableaux de variations"><g transform="translate(1.00,11.00)"><text x="44.00" y="-3.00" font-size="7" text-anchor="middle" font-family="&#39;Source Sans 3&#39;, system-ui, sans-serif" class="titre-tab">Si 𝑎 &gt; 0</text><g class="cadre"><rect x="0" y="0" width="88" height="39" /><line x1="0.00" y1="13.00" x2="88.00" y2="13.00"></line><line x1="16.00" y1="0.00" x2="16.00" y2="39.00"></line></g><g class="labels"><text x="8.00" y="9.00" font-size="7.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">𝑥</text><text x="8.00" y="28.60" font-size="7.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">𝑓</text><text x="25.00" y="9.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">−∞</text><text x="52.00" y="9.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">0</text><text x="79.00" y="9.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">+∞</text></g><g class="fleches"><text x="52.00" y="35.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">𝑐</text><line x1="27.00" y1="23.00" x2="41.09" y2="28.48" class="fl"></line><polygon points="45.00,30.00 40.40,30.25 41.77,26.71"></polygon><line x1="59.00" y1="30.00" x2="73.09" y2="24.52" class="fl"></line><polygon points="77.00,23.00 73.77,26.29 72.40,22.75"></polygon></g></g><g transform="translate(1.00,66.00)"><text x="44.00" y="-3.00" font-size="7" text-anchor="middle" font-family="&#39;Source Sans 3&#39;, system-ui, sans-serif" class="titre-tab">Si 𝑎 &lt; 0</text><g class="cadre"><rect x="0" y="0" width="88" height="39" /><line x1="0.00" y1="13.00" x2="88.00" y2="13.00"></line><line x1="16.00" y1="0.00" x2="16.00" y2="39.00"></line></g><g class="labels"><text x="8.00" y="9.00" font-size="7.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">𝑥</text><text x="8.00" y="28.60" font-size="7.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">𝑓</text><text x="25.00" y="9.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">−∞</text><text x="52.00" y="9.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">0</text><text x="79.00" y="9.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">+∞</text></g><g class="fleches"><text x="52.00" y="21.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">𝑐</text><line x1="27.00" y1="30.00" x2="41.09" y2="24.52" class="fl"></line><polygon points="45.00,23.00 41.77,26.29 40.40,22.75"></polygon><line x1="59.00" y1="23.00" x2="73.09" y2="28.48" class="fl"></line><polygon points="77.00,30.00 72.40,30.25 73.77,26.71"></polygon></g></g></svg><!--/SVG-->
+</div>
+<div class="legende">
+<p><span class="ref"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y = x^2</annotation></semantics></math></span> descendue de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math> unités : <span class="c1"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">y = x^2 - 3</annotation></semantics></math></span>, de sommet <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mo>−</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S(0\,;\,-3)</annotation></semantics></math>.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Exemple : sommet et extremum de ax² + c (deux fonctions côte à côte) -->
+<div class="bloc exemple">
+<p>Pour chaque fonction, donner le sommet, l’axe et l’extremum.</p>
+<div class="rangee interne">
+<div>
+<p><span class="sous-titre-ex"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">f(x) = x^2 - 4</annotation></semantics></math></span></p>
+<div class="lignes">
+<p><span class="q-idx">•</span> Sommet et axe : <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mo>−</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S(0\,;\,-4)</annotation></semantics></math>, axe <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x = 0</annotation></semantics></math></span></span></p>
+<p><span class="q-idx">•</span> Extremum : <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>1</mn><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a = 1 &gt; 0</annotation></semantics></math> : <span class="resultat">minimum <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">-4</annotation></semantics></math> en <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x = 0</annotation></semantics></math></span></span></span></p>
+</div>
+</div>
+<div>
+<p><span class="sous-titre-ex"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">g(x) = -2x^2 + 3</annotation></semantics></math></span></p>
+<div class="lignes">
+<p><span class="q-idx">•</span> Sommet et axe : <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S(0\,;\,3)</annotation></semantics></math>, axe <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x = 0</annotation></semantics></math></span></span></p>
+<p><span class="q-idx">•</span> Extremum : <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>−</mi><mn>2</mn><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a = -2 &lt; 0</annotation></semantics></math> : <span class="resultat">maximum <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math> en <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x = 0</annotation></semantics></math></span></span></span></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ===================================================================== -->
+<!-- PAGE 2 — COURS : III. FORME FACTORISÉE, RACINES, SIGNE, SOMMET        -->
+<!-- ===================================================================== -->
+<div class="page">
+<div class="petit-entete">
+<span>Première STI2D — Chapitre V <span class="badge-eleve">· version élève</span></span><span>Fonctions polynômes de degré 2</span>
+</div>
+<!-- ===== COURS — III. Forme factorisée ===== -->
+<h2 class="partie" id="iii-forme-factorisée-ax---x_1x---x_2">III Forme factorisée <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">a(x - x_1)(x - x_2)</annotation></semantics></math></h2>
+<!-- III.1 Racines -->
+<h3 class="sous-partie" id="racines">1. Racines</h3>
+<div class="rangee">
+<div class="pile">
+<div class="bloc definition">
+<p>Une <strong>racine</strong> de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> est une solution de l’équation <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(x) = 0</annotation></semantics></math>.</p>
+<p>Graphiquement, c’est l’abscisse d’un point où la parabole coupe l’axe des abscisses.</p>
+</div>
+<!-- Exemple : racines d'une forme factorisée -->
+<div class="bloc exemple">
+<p>Donner les racines (produit nul).</p>
+<div class="lignes">
+<p><span class="q-idx">•</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(x) = -(x + 1)(x - 3)</annotation></semantics></math> : <span class="blank-slot grow"><span class="corrige"><span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math></span></span></span></p>
+<p><span class="q-idx">•</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>3</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">g(x) = 2(x - 3)^2</annotation></semantics></math> : <span class="blank-slot grow"><span class="corrige">une seule racine : <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math></span></span></span></p>
+<p><span class="q-idx">•</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">h(x) = x^2 + 1</annotation></semantics></math> : <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo>≥</mo><mn>1</mn><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x^2 + 1 \geqslant 1 &gt; 0</annotation></semantics></math> : <span class="resultat">aucune racine</span></span></span></p>
+</div>
+</div>
+</div>
+<div class="bloc propriete" data-suffixe="(admis)">
+<p>Une fonction polynôme de degré 2 a <strong>au plus deux racines</strong>.</p>
+<ul>
+<li>Si <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> a deux racines <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>1</mn></msub><annotation encoding="application/x-tex">x_1</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>2</mn></msub><annotation encoding="application/x-tex">x_2</annotation></semantics></math> : <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(x) = a(x - x_1)(x - x_2)</annotation></semantics></math>.</li>
+<li>Si <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> a une seule racine <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>1</mn></msub><annotation encoding="application/x-tex">x_1</annotation></semantics></math> : <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">f(x) = a(x - x_1)^2</annotation></semantics></math>.</li>
+</ul>
+<div class="fig-wrap">
+<!--SVG:racines--><svg class="fig-racines" viewbox="-24.0 0.0 208.0 77.0" role="img" aria-label="Position de la parabole par rapport à l&#39;axe des abscisses"><text x="29.00" y="6.00" font-size="7" text-anchor="middle" font-family="&#39;Source Sans 3&#39;, system-ui, sans-serif" class="mot-gras">2 racines</text><text x="91.00" y="6.00" font-size="7" text-anchor="middle" font-family="&#39;Source Sans 3&#39;, system-ui, sans-serif" class="mot-gras">1 racine</text><text x="153.00" y="6.00" font-size="7" text-anchor="middle" font-family="&#39;Source Sans 3&#39;, system-ui, sans-serif" class="mot-gras">aucune racine</text><text x="-4.00" y="27.00" font-size="7" text-anchor="end" font-family="&#39;Maths Schola&#39;, math, serif">𝑎 &gt; 0</text><rect x="0" y="10" width="58" height="30" class="vignette" /><line x1="3.00" y1="28.00" x2="55.00" y2="28.00" class="axe-x"></line><polyline class="courbe" points="5.00,12.81 5.50,13.81 6.00,14.78 6.50,15.74 7.00,16.67 7.50,17.59 8.00,18.48 8.50,19.35 9.00,20.20 9.50,21.03 10.00,21.84 10.50,22.63 11.00,23.39 11.50,24.14 12.00,24.86 12.50,25.57 13.00,26.25 13.50,26.91 14.00,27.55 14.50,28.17 15.00,28.77 15.50,29.35 16.00,29.90 16.50,30.44 17.00,30.95 17.50,31.45 18.00,31.92 18.50,32.37 19.00,32.80 19.50,33.21 20.00,33.60 20.50,33.97 21.00,34.31 21.50,34.64 22.00,34.94 22.50,35.23 23.00,35.49 23.50,35.73 24.00,35.95 24.50,36.15 25.00,36.33 25.50,36.49 26.00,36.62 26.50,36.74 27.00,36.83 27.50,36.91 28.00,36.96 28.50,36.99 29.00,37.00 29.50,36.99 30.00,36.96 30.50,36.91 31.00,36.83 31.50,36.74 32.00,36.62 32.50,36.49 33.00,36.33 33.50,36.15 34.00,35.95 34.50,35.73 35.00,35.49 35.50,35.23 36.00,34.94 36.50,34.64 37.00,34.31 37.50,33.97 38.00,33.60 38.50,33.21 39.00,32.80 39.50,32.37 40.00,31.92 40.50,31.45 41.00,30.95 41.50,30.44 42.00,29.90 42.50,29.35 43.00,28.77 43.50,28.17 44.00,27.55 44.50,26.91 45.00,26.25 45.50,25.57 46.00,24.86 46.50,24.14 47.00,23.39 47.50,22.63 48.00,21.84 48.50,21.03 49.00,20.20 49.50,19.35 50.00,18.48 50.50,17.59 51.00,16.67 51.50,15.74 52.00,14.78 52.50,13.81 53.00,12.81"></polyline><circle cx="14.36" cy="28.00" r="1.5" class="pt-racine"></circle><text x="14.36" y="34.50" font-size="6" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif" class="txt-racine">𝑥₁</text><circle cx="43.64" cy="28.00" r="1.5" class="pt-racine"></circle><text x="43.64" y="34.50" font-size="6" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif" class="txt-racine">𝑥₂</text><rect x="62" y="10" width="58" height="30" class="vignette" /><line x1="65.00" y1="28.00" x2="117.00" y2="28.00" class="axe-x"></line><polyline class="courbe" points="71.00,11.20 71.50,12.03 72.00,12.84 72.50,13.63 73.00,14.39 73.50,15.14 74.00,15.86 74.50,16.57 75.00,17.25 75.50,17.91 76.00,18.55 76.50,19.17 77.00,19.77 77.50,20.35 78.00,20.90 78.50,21.44 79.00,21.95 79.50,22.45 80.00,22.92 80.50,23.37 81.00,23.80 81.50,24.21 82.00,24.60 82.50,24.97 83.00,25.31 83.50,25.64 84.00,25.94 84.50,26.23 85.00,26.49 85.50,26.73 86.00,26.95 86.50,27.15 87.00,27.33 87.50,27.49 88.00,27.62 88.50,27.74 89.00,27.83 89.50,27.91 90.00,27.96 90.50,27.99 91.00,28.00 91.50,27.99 92.00,27.96 92.50,27.91 93.00,27.83 93.50,27.74 94.00,27.62 94.50,27.49 95.00,27.33 95.50,27.15 96.00,26.95 96.50,26.73 97.00,26.49 97.50,26.23 98.00,25.94 98.50,25.64 99.00,25.31 99.50,24.97 100.00,24.60 100.50,24.21 101.00,23.80 101.50,23.37 102.00,22.92 102.50,22.45 103.00,21.95 103.50,21.44 104.00,20.90 104.50,20.35 105.00,19.77 105.50,19.17 106.00,18.55 106.50,17.91 107.00,17.25 107.50,16.57 108.00,15.86 108.50,15.14 109.00,14.39 109.50,13.63 110.00,12.84 110.50,12.03 111.00,11.20"></polyline><circle cx="91.00" cy="28.00" r="1.5" class="pt-racine"></circle><text x="95.00" y="34.50" font-size="6" text-anchor="start" font-family="&#39;Maths Schola&#39;, math, serif" class="txt-racine">𝑥₁</text><rect x="124" y="10" width="58" height="30" class="vignette" /><line x1="127.00" y1="28.00" x2="179.00" y2="28.00" class="axe-x"></line><polyline class="courbe" points="139.50,11.35 140.00,11.90 140.50,12.44 141.00,12.95 141.50,13.45 142.00,13.92 142.50,14.37 143.00,14.80 143.50,15.21 144.00,15.60 144.50,15.97 145.00,16.31 145.50,16.64 146.00,16.94 146.50,17.23 147.00,17.49 147.50,17.73 148.00,17.95 148.50,18.15 149.00,18.33 149.50,18.49 150.00,18.62 150.50,18.74 151.00,18.83 151.50,18.91 152.00,18.96 152.50,18.99 153.00,19.00 153.50,18.99 154.00,18.96 154.50,18.91 155.00,18.83 155.50,18.74 156.00,18.62 156.50,18.49 157.00,18.33 157.50,18.15 158.00,17.95 158.50,17.73 159.00,17.49 159.50,17.23 160.00,16.94 160.50,16.64 161.00,16.31 161.50,15.97 162.00,15.60 162.50,15.21 163.00,14.80 163.50,14.37 164.00,13.92 164.50,13.45 165.00,12.95 165.50,12.44 166.00,11.90 166.50,11.35"></polyline><text x="-4.00" y="62.00" font-size="7" text-anchor="end" font-family="&#39;Maths Schola&#39;, math, serif">𝑎 &lt; 0</text><rect x="0" y="45" width="58" height="30" class="vignette" /><line x1="3.00" y1="57.00" x2="55.00" y2="57.00" class="axe-x"></line><polyline class="courbe" points="5.00,72.19 5.50,71.19 6.00,70.22 6.50,69.26 7.00,68.33 7.50,67.41 8.00,66.52 8.50,65.65 9.00,64.80 9.50,63.97 10.00,63.16 10.50,62.37 11.00,61.61 11.50,60.86 12.00,60.14 12.50,59.43 13.00,58.75 13.50,58.09 14.00,57.45 14.50,56.83 15.00,56.23 15.50,55.65 16.00,55.10 16.50,54.56 17.00,54.05 17.50,53.55 18.00,53.08 18.50,52.63 19.00,52.20 19.50,51.79 20.00,51.40 20.50,51.03 21.00,50.69 21.50,50.36 22.00,50.06 22.50,49.77 23.00,49.51 23.50,49.27 24.00,49.05 24.50,48.85 25.00,48.67 25.50,48.51 26.00,48.38 26.50,48.26 27.00,48.17 27.50,48.09 28.00,48.04 28.50,48.01 29.00,48.00 29.50,48.01 30.00,48.04 30.50,48.09 31.00,48.17 31.50,48.26 32.00,48.38 32.50,48.51 33.00,48.67 33.50,48.85 34.00,49.05 34.50,49.27 35.00,49.51 35.50,49.77 36.00,50.06 36.50,50.36 37.00,50.69 37.50,51.03 38.00,51.40 38.50,51.79 39.00,52.20 39.50,52.63 40.00,53.08 40.50,53.55 41.00,54.05 41.50,54.56 42.00,55.10 42.50,55.65 43.00,56.23 43.50,56.83 44.00,57.45 44.50,58.09 45.00,58.75 45.50,59.43 46.00,60.14 46.50,60.86 47.00,61.61 47.50,62.37 48.00,63.16 48.50,63.97 49.00,64.80 49.50,65.65 50.00,66.52 50.50,67.41 51.00,68.33 51.50,69.26 52.00,70.22 52.50,71.19 53.00,72.19"></polyline><circle cx="14.36" cy="57.00" r="1.5" class="pt-racine"></circle><text x="14.36" y="54.50" font-size="6" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif" class="txt-racine">𝑥₁</text><circle cx="43.64" cy="57.00" r="1.5" class="pt-racine"></circle><text x="43.64" y="54.50" font-size="6" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif" class="txt-racine">𝑥₂</text><rect x="62" y="45" width="58" height="30" class="vignette" /><line x1="65.00" y1="57.00" x2="117.00" y2="57.00" class="axe-x"></line><polyline class="courbe" points="71.00,73.80 71.50,72.97 72.00,72.16 72.50,71.37 73.00,70.61 73.50,69.86 74.00,69.14 74.50,68.43 75.00,67.75 75.50,67.09 76.00,66.45 76.50,65.83 77.00,65.23 77.50,64.65 78.00,64.10 78.50,63.56 79.00,63.05 79.50,62.55 80.00,62.08 80.50,61.63 81.00,61.20 81.50,60.79 82.00,60.40 82.50,60.03 83.00,59.69 83.50,59.36 84.00,59.06 84.50,58.77 85.00,58.51 85.50,58.27 86.00,58.05 86.50,57.85 87.00,57.67 87.50,57.51 88.00,57.38 88.50,57.26 89.00,57.17 89.50,57.09 90.00,57.04 90.50,57.01 91.00,57.00 91.50,57.01 92.00,57.04 92.50,57.09 93.00,57.17 93.50,57.26 94.00,57.38 94.50,57.51 95.00,57.67 95.50,57.85 96.00,58.05 96.50,58.27 97.00,58.51 97.50,58.77 98.00,59.06 98.50,59.36 99.00,59.69 99.50,60.03 100.00,60.40 100.50,60.79 101.00,61.20 101.50,61.63 102.00,62.08 102.50,62.55 103.00,63.05 103.50,63.56 104.00,64.10 104.50,64.65 105.00,65.23 105.50,65.83 106.00,66.45 106.50,67.09 107.00,67.75 107.50,68.43 108.00,69.14 108.50,69.86 109.00,70.61 109.50,71.37 110.00,72.16 110.50,72.97 111.00,73.80"></polyline><circle cx="91.00" cy="57.00" r="1.5" class="pt-racine"></circle><text x="95.00" y="54.50" font-size="6" text-anchor="start" font-family="&#39;Maths Schola&#39;, math, serif" class="txt-racine">𝑥₁</text><rect x="124" y="45" width="58" height="30" class="vignette" /><line x1="127.00" y1="57.00" x2="179.00" y2="57.00" class="axe-x"></line><polyline class="courbe" points="139.50,73.65 140.00,73.10 140.50,72.56 141.00,72.05 141.50,71.55 142.00,71.08 142.50,70.63 143.00,70.20 143.50,69.79 144.00,69.40 144.50,69.03 145.00,68.69 145.50,68.36 146.00,68.06 146.50,67.77 147.00,67.51 147.50,67.27 148.00,67.05 148.50,66.85 149.00,66.67 149.50,66.51 150.00,66.38 150.50,66.26 151.00,66.17 151.50,66.09 152.00,66.04 152.50,66.01 153.00,66.00 153.50,66.01 154.00,66.04 154.50,66.09 155.00,66.17 155.50,66.26 156.00,66.38 156.50,66.51 157.00,66.67 157.50,66.85 158.00,67.05 158.50,67.27 159.00,67.51 159.50,67.77 160.00,68.06 160.50,68.36 161.00,68.69 161.50,69.03 162.00,69.40 162.50,69.79 163.00,70.20 163.50,70.63 164.00,71.08 164.50,71.55 165.00,72.05 165.50,72.56 166.00,73.10 166.50,73.65"></polyline></svg><!--/SVG-->
+</div>
+</div>
+</div>
+<!-- III.2 Signe -->
+<h3 class="sous-partie" id="signe">2. Signe</h3>
+<div class="rangee">
+<div class="pile">
+<div class="bloc propriete">
+<p>Si <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(x) = a(x - x_1)(x - x_2)</annotation></semantics></math> avec <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>&lt;</mo><msub><mi>x</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">x_1 &lt; x_2</annotation></semantics></math> :</p>
+<div class="fig-wrap">
+<!--SVG:signes--><svg class="fig-tableau2" viewbox="0.0 -11.0 186.0 39.0" role="img" aria-label="Tableaux de signes"><g transform="translate(1.00,0)"><text x="44.00" y="-3.00" font-size="7" text-anchor="middle" font-family="&#39;Source Sans 3&#39;, system-ui, sans-serif" class="titre-tab">Si 𝑎 &gt; 0</text><g class="cadre"><rect x="0" y="0" width="88" height="26" /><line x1="0.00" y1="13.00" x2="88.00" y2="13.00"></line><line x1="16.00" y1="0.00" x2="16.00" y2="26.00"></line></g><g class="labels"><text x="8.00" y="9.00" font-size="7.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">𝑥</text><text x="8.00" y="22.00" font-size="7" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">𝑓(𝑥)</text><text x="25.00" y="9.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">−∞</text><text x="43.00" y="9.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">𝑥₁</text><text x="61.00" y="9.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">𝑥₂</text><text x="79.00" y="9.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">+∞</text></g><g class="signes "><text x="34.00" y="22.00" font-size="7.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">+</text><line x1="43.00" y1="13.00" x2="43.00" y2="26.00" class="tir"></line><circle cx="43.00" cy="19.50" r="3.6" class="fond-blanc"></circle><text x="43.00" y="22.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">0</text><text x="52.00" y="22.00" font-size="7.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">−</text><line x1="61.00" y1="13.00" x2="61.00" y2="26.00" class="tir"></line><circle cx="61.00" cy="19.50" r="3.6" class="fond-blanc"></circle><text x="61.00" y="22.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">0</text><text x="70.00" y="22.00" font-size="7.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">+</text></g></g><g transform="translate(97.00,0)"><text x="44.00" y="-3.00" font-size="7" text-anchor="middle" font-family="&#39;Source Sans 3&#39;, system-ui, sans-serif" class="titre-tab">Si 𝑎 &lt; 0</text><g class="cadre"><rect x="0" y="0" width="88" height="26" /><line x1="0.00" y1="13.00" x2="88.00" y2="13.00"></line><line x1="16.00" y1="0.00" x2="16.00" y2="26.00"></line></g><g class="labels"><text x="8.00" y="9.00" font-size="7.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">𝑥</text><text x="8.00" y="22.00" font-size="7" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">𝑓(𝑥)</text><text x="25.00" y="9.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">−∞</text><text x="43.00" y="9.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">𝑥₁</text><text x="61.00" y="9.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">𝑥₂</text><text x="79.00" y="9.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">+∞</text></g><g class="signes "><text x="34.00" y="22.00" font-size="7.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">−</text><line x1="43.00" y1="13.00" x2="43.00" y2="26.00" class="tir"></line><circle cx="43.00" cy="19.50" r="3.6" class="fond-blanc"></circle><text x="43.00" y="22.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">0</text><text x="52.00" y="22.00" font-size="7.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">+</text><line x1="61.00" y1="13.00" x2="61.00" y2="26.00" class="tir"></line><circle cx="61.00" cy="19.50" r="3.6" class="fond-blanc"></circle><text x="61.00" y="22.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">0</text><text x="70.00" y="22.00" font-size="7.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">−</text></g></g></svg><!--/SVG-->
+</div>
+</div>
+<div class="bloc retenir">
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math> est toujours du signe de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>, sauf entre les racines (quand il y en a).</p>
+</div>
+</div>
+<!-- Exemple : tableau de signes et inéquation -->
+<div class="bloc exemple">
+<p>Signe de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(x) = -(x + 1)(x - 3)</annotation></semantics></math>, puis résoudre <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(x) \geqslant 0</annotation></semantics></math>.</p>
+<div class="fig-wrap">
+<!--SVG:ex-signe--><svg class="fig-tableau-ex" viewbox="-1.0 -1.0 112.0 29.0" role="img" aria-label="Tableau de signes de f(x) = −(x+1)(x−3)"><g class="cadre"><rect x="0" y="0" width="110" height="26" /><line x1="0.00" y1="13.00" x2="110.00" y2="13.00"></line><line x1="20.00" y1="0.00" x2="20.00" y2="26.00"></line></g><g class="labels"><text x="10.00" y="9.00" font-size="7.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">𝑥</text><text x="10.00" y="22.00" font-size="7" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">𝑓(𝑥)</text><text x="29.00" y="9.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">−∞</text><text x="53.00" y="9.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif" class="corrige-svg">−1</text><text x="77.00" y="9.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif" class="corrige-svg">3</text><text x="101.00" y="9.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">+∞</text></g><g class="signes corrige-svg"><text x="41.00" y="22.00" font-size="7.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">−</text><line x1="53.00" y1="13.00" x2="53.00" y2="26.00" class="tir"></line><circle cx="53.00" cy="19.50" r="3.6" class="fond-blanc"></circle><text x="53.00" y="22.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">0</text><text x="65.00" y="22.00" font-size="7.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">+</text><line x1="77.00" y1="13.00" x2="77.00" y2="26.00" class="tir"></line><circle cx="77.00" cy="19.50" r="3.6" class="fond-blanc"></circle><text x="77.00" y="22.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">0</text><text x="89.00" y="22.00" font-size="7.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">−</text></g></svg><!--/SVG-->
+</div>
+<div class="lignes">
+<p><span class="q-idx">•</span> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>−</mi><mn>1</mn><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a = -1 &lt; 0</annotation></semantics></math> : <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(x) \geqslant 0</annotation></semantics></math> entre les racines : <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒮</mi><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>1</mn><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mn>3</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\mathcal{S} = [-1\,;\,3]</annotation></semantics></math></span></span></span></p>
+</div>
+</div>
+</div>
+<!-- III.3 Sommet et axe de symétrie -->
+<h3 class="sous-partie" id="sommet-et-axe-de-symétrie">3. Sommet et axe de symétrie</h3>
+<div class="rangee">
+<div class="bloc propriete">
+<p>Si <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> a deux racines <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>1</mn></msub><annotation encoding="application/x-tex">x_1</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>2</mn></msub><annotation encoding="application/x-tex">x_2</annotation></semantics></math>, l’axe de symétrie passe au <strong>milieu des racines</strong> :</p>
+<div class="aeree centre">
+<p>axe : <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">x = \alpha</annotation></semantics></math> avec <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>2</mn></msub></mrow><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\alpha = \dfrac{x_1 + x_2}{2}</annotation></semantics></math> ; sommet <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mi>β</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S(\alpha\,;\,\beta)</annotation></semantics></math> avec <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\beta = f(\alpha)</annotation></semantics></math>.</p>
+</div>
+<p>Si <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> a une seule racine <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>1</mn></msub><annotation encoding="application/x-tex">x_1</annotation></semantics></math>, le sommet est <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S(x_1\,;\,0)</annotation></semantics></math>.</p>
+<div class="fig-wrap">
+<!--SVG:tv-ab--><svg class="fig-tableau2" viewbox="0.0 -11.0 186.0 52.0" role="img" aria-label="Tableaux de variations"><g transform="translate(1.00,0)"><text x="44.00" y="-3.00" font-size="7" text-anchor="middle" font-family="&#39;Source Sans 3&#39;, system-ui, sans-serif" class="titre-tab">Si 𝑎 &gt; 0</text><g class="cadre"><rect x="0" y="0" width="88" height="39" /><line x1="0.00" y1="13.00" x2="88.00" y2="13.00"></line><line x1="16.00" y1="0.00" x2="16.00" y2="39.00"></line></g><g class="labels"><text x="8.00" y="9.00" font-size="7.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">𝑥</text><text x="8.00" y="28.60" font-size="7.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">𝑓</text><text x="25.00" y="9.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">−∞</text><text x="52.00" y="9.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">α</text><text x="79.00" y="9.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">+∞</text></g><g class="fleches"><text x="52.00" y="35.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">β</text><line x1="27.00" y1="23.00" x2="41.09" y2="28.48" class="fl"></line><polygon points="45.00,30.00 40.40,30.25 41.77,26.71"></polygon><line x1="59.00" y1="30.00" x2="73.09" y2="24.52" class="fl"></line><polygon points="77.00,23.00 73.77,26.29 72.40,22.75"></polygon></g></g><g transform="translate(97.00,0)"><text x="44.00" y="-3.00" font-size="7" text-anchor="middle" font-family="&#39;Source Sans 3&#39;, system-ui, sans-serif" class="titre-tab">Si 𝑎 &lt; 0</text><g class="cadre"><rect x="0" y="0" width="88" height="39" /><line x1="0.00" y1="13.00" x2="88.00" y2="13.00"></line><line x1="16.00" y1="0.00" x2="16.00" y2="39.00"></line></g><g class="labels"><text x="8.00" y="9.00" font-size="7.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">𝑥</text><text x="8.00" y="28.60" font-size="7.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">𝑓</text><text x="25.00" y="9.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">−∞</text><text x="52.00" y="9.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">α</text><text x="79.00" y="9.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">+∞</text></g><g class="fleches"><text x="52.00" y="21.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">β</text><line x1="27.00" y1="30.00" x2="41.09" y2="24.52" class="fl"></line><polygon points="45.00,23.00 41.77,26.29 40.40,22.75"></polygon><line x1="59.00" y1="23.00" x2="73.09" y2="28.48" class="fl"></line><polygon points="77.00,30.00 72.40,30.25 73.77,26.71"></polygon></g></g></svg><!--/SVG-->
+</div>
+</div>
+<div class="pile">
+<!-- Méthode : trouver le sommet à partir des racines -->
+<div class="bloc methode">
+<ol type="1">
+<li>Trouver les racines <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>1</mn></msub><annotation encoding="application/x-tex">x_1</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>2</mn></msub><annotation encoding="application/x-tex">x_2</annotation></semantics></math>.</li>
+<li>Calculer <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>2</mn></msub></mrow><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\alpha = \dfrac{x_1 + x_2}{2}</annotation></semantics></math>, puis <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\beta = f(\alpha)</annotation></semantics></math>.</li>
+<li>Signe de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> : minimum (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a &gt; 0</annotation></semantics></math>) ou maximum (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a &lt; 0</annotation></semantics></math>).</li>
+</ol>
+</div>
+<!-- Exemple : une seule racine -->
+<div class="bloc exemple">
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>3</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">g(x) = 2(x - 3)^2</annotation></semantics></math> : sommet et extremum (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a &gt; 0</annotation></semantics></math>).</p>
+<div class="lignes">
+<p><span class="q-idx">•</span> <span class="blank-slot grow"><span class="corrige">une seule racine <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math> : <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S(3\,;\,0)</annotation></semantics></math></span> ; minimum <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="rangee">
+<!-- Exemple : étude complète de f(x) = −(x+1)(x−3) -->
+<div class="bloc exemple">
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(x) = -(x + 1)(x - 3)</annotation></semantics></math>, de racines <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math> (voir 1.) : sommet, variations, courbe.</p>
+<div class="rangee interne courbe-droite">
+<div class="pile">
+<div class="lignes">
+<p><span class="q-idx">•</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo></mrow><annotation encoding="application/x-tex">\alpha =</annotation></semantics></math> <span class="blank-slot grow aeree"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true"><mfrac><mrow><mi>−</mi><mn>1</mn><mo>+</mo><mn>3</mn></mrow><mn>2</mn></mfrac></mstyle><mo>=</mo></mrow><annotation encoding="application/x-tex">\dfrac{-1 + 3}{2} =</annotation></semantics></math> <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math></span></span></span></p>
+<p><span class="q-idx">•</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo></mrow><annotation encoding="application/x-tex">\beta = f(1) =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn><mo>×</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo></mrow><annotation encoding="application/x-tex">-2 \times (-2) =</annotation></semantics></math> <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math></span></span></span></p>
+<p><span class="q-idx">•</span> Sommet : <span class="blank-slot grow"><span class="corrige"><span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S(1\,;\,4)</annotation></semantics></math></span> ; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a &lt; 0</annotation></semantics></math> : maximum</span></span></p>
+</div>
+<div class="fig-wrap">
+<!--SVG:ex-var--><svg class="fig-tableau-ex" viewbox="-1.0 -1.0 112.0 42.0" role="img" aria-label="Tableau de variations de f(x) = −(x+1)(x−3)"><g class="cadre"><rect x="0" y="0" width="110" height="39" /><line x1="0.00" y1="13.00" x2="110.00" y2="13.00"></line><line x1="20.00" y1="0.00" x2="20.00" y2="39.00"></line></g><g class="labels"><text x="10.00" y="9.00" font-size="7.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">𝑥</text><text x="10.00" y="28.60" font-size="7.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">𝑓</text><text x="29.00" y="9.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">−∞</text><text x="65.00" y="9.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif" class="corrige-svg">1</text><text x="101.00" y="9.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">+∞</text></g><g class="fleches corrige-svg"><text x="65.00" y="21.00" font-size="7.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">4</text><line x1="31.00" y1="30.00" x2="53.93" y2="24.05" class="fl"></line><polygon points="58.00,23.00 54.41,25.89 53.46,22.21"></polygon><line x1="72.00" y1="23.00" x2="94.93" y2="28.95" class="fl"></line><polygon points="99.00,30.00 94.46,30.79 95.41,27.11"></polygon></g></svg><!--/SVG-->
+</div>
+</div>
+<div class="fig-wrap">
+<!--SVG:ex-courbe--><svg class="fig-repere fig-ex" viewbox="-27.4 -57.5 73.9 90.9" role="img" aria-label="Courbe de f(x) = −(x+1)(x−3)"><g class="grille"><line x1="-18.00" y1="21.60" x2="-18.00" y2="-48.60"></line><line x1="-9.00" y1="21.60" x2="-9.00" y2="-48.60"></line><line x1="0.00" y1="21.60" x2="0.00" y2="-48.60"></line><line x1="9.00" y1="21.60" x2="9.00" y2="-48.60"></line><line x1="18.00" y1="21.60" x2="18.00" y2="-48.60"></line><line x1="27.00" y1="21.60" x2="27.00" y2="-48.60"></line><line x1="36.00" y1="21.60" x2="36.00" y2="-48.60"></line><line x1="-21.60" y1="18.00" x2="39.60" y2="18.00"></line><line x1="-21.60" y1="9.00" x2="39.60" y2="9.00"></line><line x1="-21.60" y1="0.00" x2="39.60" y2="0.00"></line><line x1="-21.60" y1="-9.00" x2="39.60" y2="-9.00"></line><line x1="-21.60" y1="-18.00" x2="39.60" y2="-18.00"></line><line x1="-21.60" y1="-27.00" x2="39.60" y2="-27.00"></line><line x1="-21.60" y1="-36.00" x2="39.60" y2="-36.00"></line><line x1="-21.60" y1="-45.00" x2="39.60" y2="-45.00"></line></g><g class="axes"><line x1="-21.60" y1="0.00" x2="40.50" y2="0.00"></line><polygon points="40.5,-2.2 45.5,0 40.5,2.2"></polygon><line x1="0.00" y1="21.60" x2="0.00" y2="-49.50"></line><polygon points="-2.2,-49.5 0,-54.5 2.2,-49.5"></polygon></g><g class="labels"><text x="-18.00" y="7.50" font-size="6.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">−2</text><text x="-9.00" y="7.50" font-size="6.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">−1</text><text x="9.00" y="7.50" font-size="6.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">1</text><text x="18.00" y="7.50" font-size="6.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">2</text><text x="27.00" y="7.50" font-size="6.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">3</text><text x="36.00" y="7.50" font-size="6.5" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">4</text><text x="-2.50" y="-6.70" font-size="6.5" text-anchor="end" font-family="&#39;Maths Schola&#39;, math, serif">1</text><text x="-2.50" y="-15.70" font-size="6.5" text-anchor="end" font-family="&#39;Maths Schola&#39;, math, serif">2</text><text x="-2.50" y="-24.70" font-size="6.5" text-anchor="end" font-family="&#39;Maths Schola&#39;, math, serif">3</text><text x="-2.50" y="-33.70" font-size="6.5" text-anchor="end" font-family="&#39;Maths Schola&#39;, math, serif">4</text><text x="-2.50" y="-42.70" font-size="6.5" text-anchor="end" font-family="&#39;Maths Schola&#39;, math, serif">5</text><text x="42.50" y="-3.50" font-size="7.5" text-anchor="end" font-family="&#39;Maths Schola&#39;, math, serif">𝑥</text><text x="3.50" y="-50.50" font-size="7.5" text-anchor="start" font-family="&#39;Maths Schola&#39;, math, serif">𝑦</text></g><polyline class="courbe" points="-13.61,20.81 -13.28,19.13 -12.94,17.47 -12.60,15.84 -12.26,14.23 -11.92,12.65 -11.59,11.09 -11.25,9.56 -10.91,8.06 -10.58,6.58 -10.24,5.12 -9.90,3.69 -9.56,2.29 -9.22,0.91 -8.89,-0.45 -8.55,-1.78 -8.21,-3.08 -7.88,-4.36 -7.54,-5.61 -7.20,-6.84 -6.86,-8.04 -6.53,-9.22 -6.19,-10.37 -5.85,-11.50 -5.51,-12.60 -5.17,-13.67 -4.84,-14.72 -4.50,-15.75 -4.16,-16.75 -3.83,-17.72 -3.49,-18.67 -3.15,-19.60 -2.81,-20.50 -2.47,-21.37 -2.14,-22.22 -1.80,-23.04 -1.46,-23.84 -1.12,-24.61 -0.79,-25.36 -0.45,-26.08 -0.11,-26.77 0.22,-27.44 0.56,-28.09 0.90,-28.71 1.24,-29.30 1.57,-29.87 1.91,-30.42 2.25,-30.94 2.59,-31.43 2.93,-31.90 3.26,-32.34 3.60,-32.76 3.94,-33.15 4.28,-33.52 4.61,-33.86 4.95,-34.18 5.29,-34.47 5.62,-34.73 5.96,-34.97 6.30,-35.19 6.64,-35.38 6.97,-35.54 7.31,-35.68 7.65,-35.80 7.99,-35.89 8.32,-35.95 8.66,-35.99 9.00,-36.00 9.34,-35.99 9.68,-35.95 10.01,-35.89 10.35,-35.80 10.69,-35.68 11.03,-35.54 11.36,-35.38 11.70,-35.19 12.04,-34.97 12.38,-34.73 12.71,-34.47 13.05,-34.18 13.39,-33.86 13.72,-33.52 14.06,-33.15 14.40,-32.76 14.74,-32.34 15.07,-31.90 15.41,-31.43 15.75,-30.94 16.09,-30.42 16.43,-29.87 16.76,-29.30 17.10,-28.71 17.44,-28.09 17.78,-27.44 18.11,-26.77 18.45,-26.08 18.79,-25.36 19.12,-24.61 19.46,-23.84 19.80,-23.04 20.14,-22.22 20.48,-21.37 20.81,-20.50 21.15,-19.60 21.49,-18.67 21.82,-17.72 22.16,-16.75 22.50,-15.75 22.84,-14.72 23.18,-13.67 23.51,-12.60 23.85,-11.50 24.19,-10.37 24.52,-9.22 24.86,-8.04 25.20,-6.84 25.54,-5.61 25.88,-4.36 26.21,-3.08 26.55,-1.78 26.89,-0.45 27.23,0.91 27.56,2.29 27.90,3.69 28.24,5.12 28.57,6.58 28.91,8.06 29.25,9.56 29.59,11.09 29.93,12.65 30.26,14.23 30.60,15.84 30.94,17.47 31.27,19.13 31.61,20.81"></polyline><text x="31.95" y="14.40" font-size="7.5" text-anchor="start" font-family="&#39;Maths Schola&#39;, math, serif" class="lab-c1">𝒞</text><g class="corrige-svg"><line x1="9.00" y1="21.60" x2="9.00" y2="-48.60" class="tir"></line><text x="11.00" y="19.80" font-size="6.3" text-anchor="start" font-family="&#39;Maths Schola&#39;, math, serif">𝑥 = 1</text><circle cx="9.00" cy="-36.00" r="1.9" class="pt"></circle><text x="12.00" y="-38.50" font-size="6.3" text-anchor="start" font-family="&#39;Maths Schola&#39;, math, serif">𝑆(1 ; 4)</text><circle cx="-9.00" cy="0.00" r="1.7" class="pt"></circle><circle cx="27.00" cy="0.00" r="1.7" class="pt"></circle></g></svg><!--/SVG-->
+</div>
+</div>
+</div>
+<!-- Exemple : sommet par symétrie (forme développée) -->
+<div class="bloc exemple">
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">h(x) = x^2 - 4x + 1</annotation></semantics></math>. Calculer <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">h(0)</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">h(4)</annotation></semantics></math> ; en déduire le sommet.</p>
+<div class="lignes">
+<p><span class="q-idx">•</span> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">h(0) = 1</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>16</mn><mo>−</mo><mn>16</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">h(4) = 16 - 16 + 1 = 1</annotation></semantics></math></span></span></p>
+<p><span class="q-idx">•</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo></mrow><annotation encoding="application/x-tex">\alpha =</annotation></semantics></math> <span class="blank-slot grow aeree"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true"><mfrac><mrow><mn>0</mn><mo>+</mo><mn>4</mn></mrow><mn>2</mn></mfrac></mstyle><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\dfrac{0 + 4}{2} = 2</annotation></semantics></math> (milieu de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>)</span></span></p>
+<p><span class="q-idx">•</span> Sommet : <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">h(2) = -3</annotation></semantics></math> : <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mo>−</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S(2\,;\,-3)</annotation></semantics></math></span>, minimum</span></span></p>
+</div>
+<div class="remarque">
+<p>deux points de même ordonnée sont symétriques par rapport à l’axe.</p>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+/* =====================================================================
+   Pages centrées, boutons Version élève / complète et PDF,
+   contrôle de débordement des feuilles A4 (attribut data-deborde).
+   ===================================================================== */
+(function () {
+  "use strict";
+
+  const pages = Array.prototype.slice.call(document.querySelectorAll(".page"));
+  if (!pages.length) { return; }
+  const n = pages.length;
+  const d = pages[0].dataset;
+  const nomPdf = d.pdf || document.title || "Document";
+  const nomEleve = d.pdfEleve || nomPdf + "_ELEVE";
+
+  /* ---------- 1. Feuilles centrées ---------- */
+  const viewer = document.createElement("div");
+  viewer.className = "viewer-wrapper";
+  document.body.prepend(viewer);
+  pages.forEach(function (p) { viewer.appendChild(p); });
+
+  /* ---------- 1 bis. Racines carrées (MathML, vide à droite avec STIX) ---------- */
+  function ajusterRacines() {
+    document.querySelectorAll("msqrt").forEach(function (r) {
+      const dernier = r.lastElementChild;
+      if (!dernier || !r.getClientRects().length) { return; }
+      r.style.marginInlineEnd = "";
+      const fs = parseFloat(getComputedStyle(r).fontSize) || 16;
+      const vide = (r.getBoundingClientRect().right - dernier.getBoundingClientRect().right) / fs;
+      if (vide > 0.06) { r.style.marginInlineEnd = (-(vide - 0.06)).toFixed(3) + "em"; }
+    });
+  }
+
+  /* ---------- 1 ter. Contrôle : contenu qui dépasse la feuille A4 ---------- */
+  function controler() {
+    if (window.matchMedia("(max-width: 840px)").matches) { return; }
+    pages.forEach(function (p, i) {
+      const cols = p.querySelectorAll(".col");
+      let deborde = p.scrollHeight > p.clientHeight + 1;
+      cols.forEach(function (c) { if (c.scrollHeight > c.clientHeight + 1) { deborde = true; } });
+      p.dataset.deborde = deborde ? "oui" : "non";
+      if (deborde) { console.warn("Page " + (i + 1) + " : le contenu dépasse la feuille A4."); }
+    });
+  }
+  ajusterRacines();
+  controler();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () {
+      ajusterRacines();
+      controler();
+      if (document.body.classList.contains("printing-combined")) { prepareCombined(); }
+    });
+  }
+
+  /* ---------- 2. Boutons flottants ---------- */
+  const icones = {
+    oeil: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>',
+    imprimante: '<polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect>',
+    page: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline>',
+    pages: '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>'
+  };
+  function svg(nom, taille) {
+    return '<svg width="' + taille + '" height="' + taille + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + icones[nom] + "</svg>";
+  }
+  const pl = n > 1 ? " pages)" : " page)";
+
+  const combined = document.createElement("div");
+  combined.id = "print-combined-container";
+  combined.setAttribute("aria-hidden", "true");
+  document.body.appendChild(combined);
+
+  const fab = document.createElement("div");
+  fab.id = "fab-container";
+  fab.innerHTML =
+    '<div id="pdf-menu" role="menu" aria-label="Export PDF">' +
+    '  <div class="fab-menu-title">Export PDF</div>' +
+    '  <button type="button" class="fab-action" role="menuitem" data-action="vue">' + svg("page", 16) +
+    '    <span>Vue en cours<small id="pdf-current-label"></small></span></button>' +
+    '  <button type="button" class="fab-action" role="menuitem" data-action="deux">' + svg("pages", 16) +
+    "    <span>Complète + élève<small>" + 2 * n + " pages</small></span></button>" +
+    "</div>" +
+    '<div class="fab-row">' +
+    '  <button type="button" class="fab-btn" id="btn-toggle-version" aria-pressed="false">' + svg("oeil", 18) +
+    '    <span id="btn-version-label">Version élève</span></button>' +
+    '  <button type="button" class="fab-btn" id="btn-pdf" aria-haspopup="menu" aria-expanded="false" aria-controls="pdf-menu">' + svg("imprimante", 18) +
+    "    <span>PDF</span></button>" +
+    "</div>";
+  document.body.appendChild(fab);
+
+  const pdfBtn = document.getElementById("btn-pdf");
+  const pdfMenu = document.getElementById("pdf-menu");
+  function closePdfMenu() { pdfMenu.classList.remove("open"); pdfBtn.setAttribute("aria-expanded", "false"); }
+  function estComplet() { return document.body.classList.contains("show-corrige"); }
+  function titreVue() { return estComplet() ? nomPdf : nomEleve; }
+  function cleanupCombinedPrint() {
+    document.body.classList.remove("printing-combined");
+    combined.innerHTML = "";
+    document.title = titreVue();
+  }
+  function setComplet(complet) {
+    cleanupCombinedPrint();
+    document.body.classList.toggle("show-corrige", complet);
+    document.title = titreVue();
+    document.getElementById("btn-version-label").textContent = complet ? "Version élève" : "Version complète";
+    document.getElementById("pdf-current-label").textContent = (complet ? "Version complète (" : "Version élève (") + n + pl;
+    const btn = document.getElementById("btn-toggle-version");
+    btn.classList.toggle("is-active", !complet);
+    btn.setAttribute("aria-pressed", String(!complet));
+  }
+  function stripIds(root) {
+    root.removeAttribute("id");
+    root.querySelectorAll("[id]").forEach(function (el) { el.removeAttribute("id"); });
+    return root;
+  }
+  function printCurrentPage() { cleanupCombinedPrint(); closePdfMenu(); window.print(); }
+  /* Version complète (toutes les pages) puis version élève (toutes les pages) */
+  function prepareCombined() {
+    cleanupCombinedPrint();
+    closePdfMenu();
+    pages.forEach(function (p) { const c = stripIds(p.cloneNode(true)); c.classList.add("is-complet"); combined.appendChild(c); });
+    pages.forEach(function (p) { const c = stripIds(p.cloneNode(true)); c.classList.add("is-eleve"); combined.appendChild(c); });
+    document.body.classList.add("printing-combined");
+    document.title = nomPdf;
+  }
+  function printCombinedPDF() {
+    prepareCombined();
+    window.addEventListener("afterprint", cleanupCombinedPrint, { once: true });
+    window.print();
+  }
+
+  document.getElementById("btn-toggle-version").addEventListener("click", function () { setComplet(!estComplet()); });
+  pdfBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    const isOpen = pdfMenu.classList.toggle("open");
+    pdfBtn.setAttribute("aria-expanded", String(isOpen));
+  });
+  pdfMenu.querySelector('[data-action="vue"]').addEventListener("click", printCurrentPage);
+  pdfMenu.querySelector('[data-action="deux"]').addEventListener("click", printCombinedPDF);
+  document.addEventListener("click", function (e) { if (!fab.contains(e.target)) { closePdfMenu(); } });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closePdfMenu(); } });
+
+  const params = new URLSearchParams(window.location.search);
+  setComplet(!params.has("eleve"));
+  if (params.get("pdf") === "complet") { prepareCombined(); }
+})();
+</script>
+<style>
+#voile-source { position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,.6); display: none; padding: 12px; }
+#voile-source.ouvert { display: flex; }
+#boite-source { margin: auto; width: min(1000px, 100%); height: 100%; background: #fff; border-radius: 10px; display: flex; flex-direction: column; overflow: hidden; }
+#boite-source header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 12px; background: #1e293b; color: #fff; font-weight: 700; }
+#boite-source header span { margin-right: auto; }
+#boite-source header button { font: inherit; padding: 6px 12px; border: 0; border-radius: 6px; cursor: pointer; }
+#boite-source pre { flex: 1; margin: 0; padding: 12px; overflow: auto; font-family: "DejaVu Sans Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.45; }
+@media screen and (max-width: 840px) { #fab-container { right: 8px; bottom: 10px; } .fab-row { gap: 6px; flex-wrap: wrap; justify-content: flex-end; } .fab-btn { padding: 0 11px; font-size: 12px; } }
+@media print { #voile-source { display: none !important; } }
+</style>
+<script>
+(function () {
+  "use strict";
+  const nom = "1STI_Ch05_Deg2.qmd";
+  let source = null;
+  const rangee = document.querySelector("#fab-container .fab-row");
+  if (!rangee) { return; }
+  const voile = document.createElement("div");
+  voile.id = "voile-source";
+  voile.innerHTML = '<div id="boite-source" role="dialog" aria-label="Code source"><header><span></span>' +
+    '<button type="button" data-a="copier">Copier</button><button type="button" data-a="telecharger">Télécharger</button>' +
+    '<button type="button" data-a="fermer">Fermer</button></header><pre></pre></div>';
+  document.body.appendChild(voile);
+  voile.querySelector("span").textContent = nom;
+  const pre = voile.querySelector("pre");
+  const fermer = function () { voile.classList.remove("ouvert"); };
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.className = "fab-btn"; btn.id = "btn-source"; btn.textContent = "</> QMD";
+  btn.title = "Afficher le code source";
+  btn.onclick = function () {
+    voile.classList.add("ouvert");
+    if (source !== null) { return; }
+    pre.textContent = "Chargement…";
+    fetch(nom).then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.text(); })
+      .then(function (t) { source = t; pre.textContent = t; })
+      .catch(function () { pre.textContent = "Source illisible ici : elle s'affiche sur la page en ligne, avec le fichier " + nom + " placé à côté."; });
+  };
+  rangee.prepend(btn);
+  voile.addEventListener("click", function (e) {
+    const a = e.target.dataset.a;
+    if (e.target === voile || a === "fermer") { fermer(); }
+    if (a === "copier" && source !== null) {
+      navigator.clipboard.writeText(source).then(function () { e.target.textContent = "Copié"; },
+        function () { e.target.textContent = "Copie impossible"; });
+    }
+    if (a === "telecharger" && source !== null) {
+      const l = document.createElement("a");
+      l.href = URL.createObjectURL(new Blob([source], { type: "text/plain;charset=utf-8" }));
+      l.download = nom; l.click(); URL.revokeObjectURL(l.href);
+    }
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { fermer(); } });
+})();
+</script>
+
+
+
+
+</body></html>
