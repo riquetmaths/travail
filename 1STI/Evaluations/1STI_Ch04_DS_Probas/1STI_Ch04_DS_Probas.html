@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>1STI_Ch04_DS_Probas</title>
+<style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+width: 0.8em;
+margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
+}
+</style>
+
+
+<style>
+:root {
+--ink: #1e293b;
+--muted: #475569;
+--accent: #0f766e;
+--accent-soft: #f0fdfa;
+--corrige: #14532d;
+--corrige-bg: #f0fdf4;
+--corrige-border: #86efac;
+--prop: #c00000;
+--prop-bg: #fff5f5;
+--border: #cbd5e1;
+--grid-header: #e2e8f0;
+--bg-app: #e5e7eb;
+--fab-bg: #1e293b;
+--fab-texte: #ffffff;
+--font-sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+--font-mono: "DejaVu Sans Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body {
+margin: 0;
+padding: 0;
+background: var(--bg-app);
+color: var(--ink);
+font-family: var(--font-sans);
+font-size: 15px;
+line-height: 1.5;
+-webkit-font-smoothing: antialiased;
+}
+math {
+font-family: "Maths Schola", math;
+font-size: 1.06em;
+}
+
+.viewer-wrapper {
+width: 100%;
+min-height: 100vh;
+padding: 18px 12px 90px;
+display: flex;
+justify-content: center;
+align-items: flex-start;
+}
+.feuille {
+width: 210mm;
+max-width: 100%;
+background: #ffffff;
+padding: 14mm 15mm 16mm;
+border-radius: 4px;
+box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+}
+
+.ds-header {
+border-top: 4px solid var(--accent);
+border-bottom: 1.5px solid var(--border);
+padding: 0.75rem 0 0.7rem;
+margin-bottom: 1.15rem;
+}
+body.mode-corrige .feuille:not(.is-eleve) .ds-header,
+.feuille.is-corrige .ds-header {
+border-top-color: var(--corrige);
+}
+.ds-header-top {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 1rem;
+flex-wrap: wrap;
+}
+.ds-title {
+margin: 0;
+font-size: 1.4rem;
+font-weight: 700;
+color: var(--ink);
+letter-spacing: -0.01em;
+}
+.ds-subtitle {
+margin: 0.1rem 0 0;
+color: var(--muted);
+font-size: 0.92rem;
+}
+.ds-meta {
+display: flex;
+align-items: center;
+gap: 0.55rem;
+}
+.badge-classe {
+background: var(--accent);
+color: #ffffff;
+font-weight: 700;
+font-size: 0.85rem;
+padding: 0.2rem 0.65rem;
+border-radius: 4px;
+}
+.badge-corrige {
+display: none;
+background: #dcfce7;
+color: var(--corrige);
+border: 1.5px solid var(--corrige);
+font-weight: 800;
+font-size: 0.78rem;
+padding: 0.15rem 0.6rem;
+border-radius: 4px;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+body.mode-corrige .feuille:not(.is-eleve) .badge-corrige,
+.feuille.is-corrige .badge-corrige {
+display: inline-block;
+}
+.eleve-fields {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 1.5rem;
+margin-top: 0.7rem;
+padding-top: 0.55rem;
+border-top: 1px dashed var(--border);
+font-size: 0.94rem;
+}
+.eleve-field {
+display: flex;
+align-items: baseline;
+gap: 0.5rem;
+}
+.eleve-field .ligne {
+flex: 1;
+border-bottom: 1.2px dotted #64748b;
+height: 1.05em;
+}
+
+.exo-titre {
+display: flex;
+align-items: baseline;
+gap: 0.5rem;
+margin: 1.25rem 0 0.7rem;
+padding-bottom: 0.25rem;
+border-bottom: 2px solid var(--accent);
+}
+.exo-titre:first-of-type {
+margin-top: 0.4rem;
+}
+.exo-num {
+font-weight: 700;
+color: var(--accent);
+font-size: 1.1rem;
+white-space: nowrap;
+}
+.exo-theme {
+font-weight: 700;
+color: var(--ink);
+font-size: 1.06rem;
+}
+h3.partie-titre {
+font-size: 1rem;
+font-weight: 700;
+color: var(--accent);
+margin: 1rem 0 0.45rem;
+}
+.feuille p {
+margin: 0.4rem 0;
+}
+.note-indep {
+font-style: italic;
+color: var(--muted);
+margin-top: -0.2rem;
+margin-bottom: 0.55rem;
+}
+.consigne-box {
+background: var(--accent-soft);
+border-left: 3.5px solid var(--accent);
+padding: 0.5rem 0.8rem;
+margin: 0.75rem 0;
+border-radius: 0 4px 4px 0;
+font-size: 0.93rem;
+}
+.consigne-box p {
+margin: 0.15rem 0;
+}
+.question {
+margin: 0.65rem 0 0.25rem;
+}
+.sous-question {
+margin: 0.5rem 0 0.2rem;
+padding-left: 1.1rem;
+}
+
+.table-wrap {
+margin: 0.75rem 0;
+overflow-x: auto;
+}
+table.table-tableur {
+width: 100%;
+max-width: 600px;
+margin: 0 auto;
+border-collapse: collapse;
+font-size: 0.93rem;
+font-variant-numeric: tabular-nums;
+}
+table.table-tableur th,
+table.table-tableur td {
+border: 1px solid #94a3b8;
+padding: 0.34rem 0.65rem;
+}
+table.table-tableur thead th,
+table.table-tableur td.row-num {
+background: var(--grid-header);
+color: #334155;
+font-family: var(--font-mono);
+font-size: 0.82rem;
+font-weight: 600;
+text-align: center;
+}
+table.table-tableur td.row-num {
+width: 2rem;
+}
+table.table-tableur tr.header-row td:not(.row-num) {
+background: #f8fafc;
+font-weight: 700;
+text-align: center;
+}
+table.table-tableur td.num {
+text-align: right;
+}
+table.table-tableur tr.total-row td:not(.row-num),
+table.table-tableur td.total-col {
+background: #f8fafc;
+font-weight: 700;
+}
+
+table.table-croise {
+width: 100%;
+max-width: 560px;
+margin: 0.7rem auto;
+border-collapse: collapse;
+font-size: 0.93rem;
+font-variant-numeric: tabular-nums;
+}
+table.table-croise th,
+table.table-croise td {
+border: 1px solid #94a3b8;
+padding: 0.42rem 0.7rem;
+text-align: center;
+}
+table.table-croise thead th {
+background: #f1f5f9;
+font-weight: 700;
+}
+table.table-croise tbody th {
+background: #f8fafc;
+text-align: left;
+font-weight: 700;
+width: 44%;
+}
+table.table-croise tr.total-row th,
+table.table-croise tr.total-row td {
+background: #f1f5f9;
+font-weight: 700;
+}
+table.table-croise td.case-vide {
+height: 2rem;
+}
+table.table-croise td.val-corrige {
+color: var(--corrige);
+font-weight: 700;
+background: var(--corrige-bg);
+}
+
+code, code.formule {
+font-family: var(--font-mono);
+font-size: 0.9em;
+background: #f1f5f9;
+border: 1px solid #cbd5e1;
+border-radius: 4px;
+padding: 0.08rem 0.35rem;
+color: #0f172a;
+}
+.qcm-formules {
+display: flex;
+flex-wrap: wrap;
+gap: 1.5rem;
+list-style: disc;
+padding-left: 2.3rem;
+margin: 0.35rem 0 0.25rem;
+}
+.reponses-ligne {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 0.85rem;
+margin: 0.5rem 0 0.25rem;
+padding-left: 1.1rem;
+}
+.rep-champ {
+display: flex;
+align-items: baseline;
+gap: 0.35rem;
+}
+.rep-champ .pointilles {
+flex: 1;
+border-bottom: 1.2px dotted #64748b;
+height: 1.05em;
+}
+
+.corrige {
+display: none;
+margin: 0.45rem 0 0.75rem 1.1rem;
+padding: 0.55rem 0.85rem;
+background: var(--corrige-bg);
+border-left: 3.5px solid var(--corrige);
+border-radius: 0 5px 5px 0;
+color: var(--corrige);
+font-size: 0.93rem;
+}
+.corrige math {
+color: var(--corrige);
+}
+.corrige p { margin: 0.22rem 0; }
+.corrige ul { margin: 0.2rem 0; padding-left: 1.2rem; }
+body.mode-corrige .feuille:not(.is-eleve) .corrige,
+.feuille.is-corrige .corrige {
+display: block;
+}
+body.mode-corrige .feuille:not(.is-eleve) .sujet-only,
+.feuille.is-corrige .sujet-only {
+visibility: hidden;
+}
+.resultat {
+display: inline-block;
+background: #dcfce7;
+border: 1.3px solid var(--corrige);
+color: var(--corrige);
+font-weight: 800;
+padding: 0.05rem 0.38rem;
+border-radius: 3px;
+white-space: nowrap;
+-webkit-print-color-adjust: exact;
+print-color-adjust: exact;
+}
+.propriete-corrige {
+margin: 0.35rem 0 0.45rem;
+padding: 0.35rem 0.65rem;
+background: var(--prop-bg);
+border: 0.7pt solid var(--prop);
+border-radius: 3px;
+color: var(--ink);
+font-size: 0.9rem;
+font-weight: 400;
+}
+.propriete-corrige math {
+color: var(--ink);
+}
+
+#fab-container {
+position: fixed;
+bottom: 18px;
+right: 18px;
+z-index: 1000;
+display: flex;
+flex-direction: column;
+align-items: flex-end;
+gap: 9px;
+}
+.fab-row { display: flex; gap: 9px; }
+.fab-btn {
+height: 44px;
+padding: 0 16px;
+border-radius: 9999px;
+border: none;
+background: var(--fab-bg);
+color: var(--fab-texte);
+font-family: inherit;
+font-size: 13px;
+font-weight: 600;
+box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+cursor: pointer;
+display: flex;
+align-items: center;
+gap: 8px;
+transition: transform 0.16s ease, background-color 0.16s ease;
+}
+.fab-btn:hover { transform: translateY(-2px); }
+.fab-btn.is-active { background: var(--corrige); }
+#pdf-menu {
+width: 245px;
+background: var(--fab-bg);
+color: var(--fab-texte);
+border-radius: 13px;
+padding: 9px;
+box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34);
+display: flex;
+flex-direction: column;
+gap: 5px;
+opacity: 0;
+transform: translateY(8px) scale(0.96);
+pointer-events: none;
+transition: opacity 0.16s ease, transform 0.16s ease;
+}
+#pdf-menu.open {
+opacity: 1;
+transform: translateY(0) scale(1);
+pointer-events: auto;
+}
+.fab-menu-title {
+font-size: 10.5px;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+opacity: 0.72;
+padding: 2px 6px 4px;
+border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.fab-action {
+width: 100%;
+border: none;
+border-radius: 8px;
+padding: 8.5px 10px;
+background: rgba(255, 255, 255, 0.09);
+color: var(--fab-texte);
+font-family: inherit;
+font-size: 12.5px;
+font-weight: 600;
+text-align: left;
+cursor: pointer;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+.fab-action:hover { background: rgba(255, 255, 255, 0.18); }
+.fab-action small { display: block; font-weight: 400; opacity: 0.72; font-size: 11px; }
+#print-combined-container { display: none; }
+
+@page {
+size: A4 portrait;
+margin: 12mm 14mm;
+}
+@media print {
+html, body {
+background: #ffffff !important;
+font-size: 10.5pt;
+line-height: 1.42;
+-webkit-print-color-adjust: exact !important;
+print-color-adjust: exact !important;
+}
+#fab-container, #pdf-menu { display: none !important; }
+.viewer-wrapper {
+padding: 0 !important;
+min-height: 0 !important;
+display: block !important;
+}
+body.printing-combined .viewer-wrapper { display: none !important; }
+body.printing-combined #print-combined-container { display: block !important; }
+.feuille {
+width: auto !important;
+padding: 0 !important;
+box-shadow: none !important;
+border-radius: 0 !important;
+}
+.exo-saut-page,
+.page-break-before {
+break-before: page;
+page-break-before: always;
+}
+.corrige,
+.propriete-corrige,
+.consigne-box,
+table {
+break-inside: avoid;
+}
+}
+
+:root { --vert: #e2efd9; --ink: #000000; }
+.ds-header, .feuille .ds-header {
+border: none; padding: 0; margin-bottom: 1.1rem; }
+.ds-id { display: grid; grid-template-columns: 1fr 1fr auto; gap: 1rem; padding: 0 2px 1px;
+border-bottom: 1px solid #000; font-size: 0.92rem; }
+.ds-bandeau { position: relative; background: var(--vert); border-bottom: 1px solid #000; text-align: center; }
+.ds-bandeau .ds-title { font-family: Arial, Helvetica, sans-serif; font-weight: 400; font-size: 2rem; color: #000; padding: 0.1rem 0; }
+.ds-bandeau .badge-corrige { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); }
+.exo-titre { display: block; background: var(--vert); border-bottom: 1px solid #000; padding: 0.15rem 3px;
+margin: 1.1rem 0 1rem; font-size: 1.16rem; }
+.exo-num, .exo-theme { color: #000; font-size: 1.16rem; }
+.exo-theme { font-weight: 400; }
+h3.partie-titre { color: #000; text-decoration: underline; font-size: 0.98rem; margin: 0.9rem 0 0.3rem; }
+.note-indep { color: #000; font-weight: 700; font-style: italic; margin: -0.4rem 0 0.7rem; }
+.consigne { font-style: italic; }
+.consigne p { margin: 0; }
+.question { padding-left: 1.8rem; text-indent: -1.1rem; margin: 0.55rem 0 0.2rem; }
+.sous-question { padding-left: 2.6rem; text-indent: -1.1rem; margin: 0.4rem 0 0.2rem; }
+.partie-2 .sous-question { padding-left: 1.8rem; }
+.sous-question p, .question p { margin: 0; }
+.sous-question math, .question math { text-indent: 0; }
+.suite { padding-left: 1.8rem; }
+.reponses-ligne { padding-left: 1.8rem; margin-top: 1.1rem; }
+.rep-champ .pointilles { border-bottom: none; }
+
+.espace-1 { height: 2.8rem; } .espace-2 { height: 4.4rem; } .espace-3 { height: 5.8rem; }
+
+table.table-tableur { margin: 0; max-width: 540px; }
+table.table-tableur th, table.table-tableur td { border-color: #000; padding: 0.05rem 0.5rem; }
+table.table-tableur thead th, table.table-tableur td.row-num { background: #f2f2f2; border-color: #bbb;
+font-family: var(--font-sans); font-weight: 400; font-size: 0.9rem; }
+table.table-tableur tr.header-row td:not(.row-num) { background: #c6e0b4; }
+table.table-tableur tbody tr td:nth-child(2) { background: #c6e0b4; font-weight: 700; text-align: left; }
+table.table-tableur td.num { text-align: center; }
+table.table-tableur tr.total-row td.num, table.table-tableur td.total-col { background: var(--vert); font-weight: 700; }
+
+table.table-croise { max-width: 100%; width: 94%; }
+table.table-croise th, table.table-croise td { border-color: #000; padding: 0.1rem 0.6rem; }
+table.table-croise thead th { background: var(--vert); font-weight: 400; width: 22%; }
+table.table-croise thead th:first-child { background: none; border-top: none; border-left: none; width: 34%; }
+table.table-croise tbody th, table.table-croise tr.total-row th { background: var(--vert); font-weight: 400; width: 34%; }
+table.table-croise tr.total-row td { background: none; font-weight: 400; }
+table.table-croise td strong { font-weight: 400; }
+table.table-croise td.case-vide { height: auto; }
+table.a-completer tbody th, table.a-completer tbody td { height: 3.1rem; }
+table.table-tableur tbody tr.total-row td:nth-child(2) { background: #c6e0b4; }
+.partie-2 .espace-2 { height: 2rem; } .partie-2 .espace-1 { height: 1.6rem; }
+.qcm-formules { list-style: none; padding-left: 5rem; gap: 4.5rem; }
+.qcm-formules li::before { content: "•"; margin-right: 0.7rem; }
+code.formule { background: none; border: none; font-family: var(--font-sans); font-size: 1em; padding: 0; }
+
+@media screen {
+.exo-titre.exo-saut-page { position: relative; margin-top: calc(28mm + 18px); }
+.exo-titre.exo-saut-page::before { content: ""; position: absolute; left: -15mm; right: -15mm;
+top: calc(-14mm - 18px); height: 18px; background: var(--bg-app);
+box-shadow: inset 0 7px 8px -7px rgba(0, 0, 0, 0.3), inset 0 -4px 5px -4px rgba(0, 0, 0, 0.2); }
+}
+@media screen and (max-width: 600px) {
+.viewer-wrapper { padding: 6px 4px 90px; }
+.feuille { padding: 14px 10px; }
+.exo-titre.exo-saut-page { margin-top: 48px; }
+.exo-titre.exo-saut-page::before { left: -10px; right: -10px; top: -31px; height: 16px; }
+.reponses-ligne { grid-template-columns: 1fr; gap: 1.4rem; }
+.qcm-formules { gap: 0.3rem 1.5rem; padding-left: 2.8rem; }
+.question { padding-left: 1.1rem; } .sous-question { padding-left: 1.6rem; }
+table.table-tableur, table.table-croise { font-size: 12px; width: 100%; }
+table.table-tableur th, table.table-tableur td, table.table-croise th, table.table-croise td { padding: 0.1rem 0.2rem; }
+}
+
+.feuille .corrige { display: block; visibility: hidden; }
+body.mode-corrige .feuille:not(.is-eleve) .corrige, .feuille.is-corrige .corrige { visibility: visible; }
+.superpose { display: grid; grid-template-columns: minmax(0, 1fr); }
+.superpose > * { grid-area: 1 / 1; align-self: start; }
+.gabarit { margin: 0.45rem 0 0.75rem 1.1rem; padding: 0.55rem 0.85rem; border-left: 3.5px solid transparent; font-size: 0.93rem; }
+.page-1 .corrige { min-height: 3rem; }
+table.corrige-calculs { width: 100%; }
+
+.pts-q { float: right; text-indent: 0; font-size: 0.82em; font-weight: 400; font-style: normal; margin-left: 0.6rem; }
+.exo-pts { float: right; font-size: 0.82em; }
+.ds-bandeau { display: flex; align-items: center; gap: 1rem; padding: 4px 4px 4px 6px; text-align: left; }
+.ds-bandeau .ds-title { white-space: nowrap; }
+.ds-appreciation { position: relative; flex: 1; align-self: stretch; min-height: 17mm; background: #ffffff; border: 1px solid #000; }
+.ds-appreciation .badge-corrige { position: absolute; left: 6px; right: auto; top: 6px; transform: none; }
+.ds-note { position: absolute; right: 6px; bottom: 2px; font-weight: 700; font-size: 1.15rem; }
+@media screen and (max-width: 600px) { .ds-bandeau { gap: 0.5rem; } .ds-bandeau .ds-title { font-size: 1.25rem; } }
+table.corrige-calculs thead th:first-child, table.corrige-calculs tbody th { width: 28%; }
+table.corrige-calculs tbody td { height: 3.1rem; width: 24%; white-space: nowrap; }
+table.corrige-calculs math { math-style: normal; }
+@media print, screen and (min-width: 601px) {
+.corrige, .gabarit { margin: 0.2rem 0 0.35rem 1.8rem; padding: 0.2rem 0.6rem; font-size: 9.4pt; line-height: 1.3; }
+.corrige p { margin: 0.1rem 0; }
+.propriete-corrige { margin: 0.15rem 0 0.2rem; padding: 1mm; font-size: 9.2pt; }
+
+.corrige ul { margin: 0.1rem 0; }
+.feuille .exo-titre:not(.exo-saut-page) { margin: 0.6rem 0 0.5rem; }
+.feuille { font-size: 10pt; line-height: 1.28; }
+.feuille p { margin: 0.18rem 0; }
+.feuille .table-wrap { margin: 0.25rem 0; }
+.feuille table.table-croise { margin: 0.15rem auto; }
+.feuille .partie-titre { margin: 0.4rem 0 0.15rem; }
+.feuille .sous-question { margin: 0.2rem 0 0.1rem; }
+}
+</style>
+<script>
+/* POLICES (identique au modèle du projet : Source Sans 3 / TeX Gyre Schola Math / DejaVu Sans Mono) */
+(function () {
+  "use strict";
+  const dossiers = ["Font/", "../Font/", "../../Font/", "../../../Font/"];
+  const faces = [
+    ["Source Sans 3", "Source Sans 3", "SourceSans3-Regular", "SourceSans3-Regular", 400, "normal"],
+    ["Source Sans 3", "Source Sans 3 Italic", "SourceSans3-It", "SourceSans3-RegularIt", 400, "italic"],
+    ["Source Sans 3", "Source Sans 3 Semibold", "SourceSans3-Semibold", "SourceSans3-Semibold", 600, "normal"],
+    ["Source Sans 3", "Source Sans 3 Bold", "SourceSans3-Bold", "SourceSans3-Bold", 700, "normal"],
+    ["Maths Schola", "TeX Gyre Schola Math", "TeXGyreScholaMath-Regular", "texgyreschola-math", 400, "normal"],
+    ["Maths Schola", "Garamond-Math", "Garamond-Math", "Garamond-Math", 400, "normal", "unicode-range: U+03B1, U+1D6FC; size-adjust: 115%;"],
+    ["Maths Schola", "STIX Two Math", "STIXTwoMath-Regular", "STIXTwoMath-Regular", 400, "normal", "unicode-range: U+1D4AE;"],
+    ["DejaVu Sans Mono", "DejaVu Sans Mono", "DejaVuSansMono", "DejaVuSansMono", 400, "normal"]
+  ];
+  const css = faces.map(function (f) {
+    const urls = dossiers.map(function (d) {
+      const u = d + f[3];
+      return 'url("' + u + '.woff2") format("woff2"), url("' + u + '.otf") format("opentype"), url("' + u + '.ttf") format("truetype")';
+    }).join(", ");
+    return '@font-face { font-family: "' + f[0] + '"; ' +
+      'src: local("' + f[1] + '"), local("' + f[2] + '"), ' + urls + "; " +
+      "font-weight: " + f[4] + "; font-style: " + f[5] + "; font-display: swap;" + (f[6] ? " " + f[6] : "") + " }";
+  }).join("\n");
+  const style = document.createElement("style");
+  style.textContent = css;
+  document.head.appendChild(style);
+})();
+</script>
+
+
+</head>
+
+<body>
+
+
+
+
+
+<div class="feuille" data-pdf="1STI_Ch04_DS_Probas" data-pdf-eleve="1STI_Ch04_DS_ELEVE_Probas" data-pdf-corrige="1STI_Ch04_DS_CORRIGE_Probas">
+<header class="ds-header">
+  <div class="ds-id">
+    <span>Nom :</span>
+    <span>Prénom :</span>
+    <span>1<sup>re</sup> STI2D</span>
+  </div>
+  <div class="ds-bandeau">
+    <h1 class="ds-title">Devoir surveillé</h1>
+    <div class="ds-appreciation">
+      <span class="badge-corrige">Corrigé</span>
+      <span class="ds-note">/ 20</span>
+    </div>
+  </div>
+</header>
+<div class="page-1">
+<div class="exo-titre">
+<p><span class="exo-num">Exercice n°1 :</span> <span class="exo-theme">Statistiques</span> <span class="exo-pts">… / 9 points</span></p>
+</div>
+<p>On donne ci-dessous la répartition suivant le type d’inscription en handisport et en sport adapté en France en 2016 :</p>
+<div class="table-wrap">
+  
+<table class="table-tableur caption-top">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">A</th>
+<th data-quarto-table-cell-role="th">B</th>
+<th data-quarto-table-cell-role="th">C</th>
+<th data-quarto-table-cell-role="th">D</th>
+</tr>
+</thead>
+<tbody>
+<tr class="header-row odd">
+<td class="row-num">1</td>
+<td>Type d&#39;inscription</td>
+<td>Handisport</td>
+<td>Sport adapté</td>
+<td>Total</td>
+</tr>
+<tr class="even">
+<td class="row-num">2</td>
+<td>Licences</td>
+<td class="num">27 190</td>
+<td class="num">49 173</td>
+<td class="num total-col">76 363</td>
+</tr>
+<tr class="odd">
+<td class="row-num">3</td>
+<td>Clubs</td>
+<td class="num">1 394</td>
+<td class="num">1 180</td>
+<td class="num total-col">2 574</td>
+</tr>
+<tr class="even">
+<td class="row-num">4</td>
+<td>Autre type</td>
+<td class="num">8 109</td>
+<td class="num">11 287</td>
+<td class="num total-col">19 396</td>
+</tr>
+<tr class="total-row odd">
+<td class="row-num">5</td>
+<td>Total</td>
+<td class="num">36 693</td>
+<td class="num">61 640</td>
+<td class="num total-col">98 333</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+<div class="consigne">
+<p><strong>Dans cet exercice, les fréquences seront données en pourcentage et arrondies au dixième.</strong></p>
+<p><strong>Rappel : Card signifie « le nombre de » (ou « l’effectif »).</strong></p>
+</div>
+<div class="question">
+<p><strong>1. a.</strong> En notant <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> les inscrits en handisports, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> en sport adaptés, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math> les licenciés, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> les Clubs et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> les autres types, donner ou calculer : <span class="pts-q">(1,5 pt)</span></p>
+</div>
+<div class="superpose">
+<div class="reponses-ligne sujet-only">
+<div class="rep-champ">
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo></mrow><annotation encoding="application/x-tex">\mathrm{card}(H) =</annotation></semantics></math> <span class="pointilles"></span></p>
+</div>
+<div class="rep-champ">
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mo>∩</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo></mrow><annotation encoding="application/x-tex">\mathrm{card}(H \cap A) =</annotation></semantics></math> <span class="pointilles"></span></p>
+</div>
+<div class="rep-champ">
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mo>∪</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo></mrow><annotation encoding="application/x-tex">\mathrm{card}(H \cup A) =</annotation></semantics></math> <span class="pointilles"></span></p>
+</div>
+</div>
+<div class="corrige">
+<ul>
+<li>Lecture directe dans la cellule <code>B5</code> : <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>36</mn><mspace width="0.167em"></mspace><mn>693</mn></mrow><annotation encoding="application/x-tex">\mathrm{card}(H) = 36\,693</annotation></semantics></math></span>.</li>
+<li>Lecture directe dans la cellule <code>B4</code> (handisport <strong>et</strong> autre type) : <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mo>∩</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>8</mn><mspace width="0.167em"></mspace><mn>109</mn></mrow><annotation encoding="application/x-tex">\mathrm{card}(H \cap A) = 8\,109</annotation></semantics></math></span>.</li>
+</ul>
+<div class="propriete-corrige">
+<p><strong>Formule du cardinal d’une réunion :</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mo>∪</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mo>∩</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{card}(H \cup A) = \mathrm{card}(H) + \mathrm{card}(A) - \mathrm{card}(H \cap A)</annotation></semantics></math>.</p>
+</div>
+<ul>
+<li>Calcul : <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mo>∪</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>36</mn><mspace width="0.167em"></mspace><mn>693</mn><mo>+</mo><mn>19</mn><mspace width="0.167em"></mspace><mn>396</mn><mo>−</mo><mn>8</mn><mspace width="0.167em"></mspace><mn>109</mn><mo>=</mo></mrow><annotation encoding="application/x-tex">\mathrm{card}(H \cup A) = 36\,693 + 19\,396 - 8\,109 =</annotation></semantics></math> <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>47</mn><mspace width="0.167em"></mspace><mn>980</mn></mrow><annotation encoding="application/x-tex">47\,980</annotation></semantics></math></span>.</li>
+</ul>
+</div>
+</div>
+<div class="question">
+<p><strong>2. a.</strong> Calculer la fréquence des personnes inscrites avec une licence en handisport. <span class="pts-q">(1,5 pt)</span></p>
+</div>
+<div class="corrige">
+<div class="propriete-corrige">
+<p><strong>Fréquence dans la population totale :</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mstyle displaystyle="true"><mfrac><mtext mathvariant="normal">effectif</mtext><mtext mathvariant="normal">effectif total</mtext></mfrac></mstyle></mrow><annotation encoding="application/x-tex">f = \dfrac{\text{effectif}}{\text{effectif total}}</annotation></semantics></math>.</p>
+</div>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>L</mi><mo>∩</mo><mi>H</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mn>27</mn><mspace width="0.167em"></mspace><mn>190</mn></mrow><mrow><mn>98</mn><mspace width="0.167em"></mspace><mn>333</mn></mrow></mfrac></mstyle><mo>≈</mo><mn>0</mn><mo>,</mo><mn>27651</mn></mrow><annotation encoding="application/x-tex">f(L \cap H) = \dfrac{27\,190}{98\,333} \approx 0{,}27651</annotation></semantics></math>, soit environ <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>27</mn><mo>,</mo><mn>7</mn><mspace width="0.167em"></mspace><mi>%</mi></mrow><annotation encoding="application/x-tex">27{,}7\,\%</annotation></semantics></math></span>.</p>
+</div>
+<div class="sous-question">
+<p><strong>b.</strong> Quelle formule, saisie dans une autre cellule du tableur, permettrait d’obtenir cette fréquence ? <span class="pts-q">(1 pt)</span></p>
+</div>
+<div class="corrige">
+<p>En mettant la cellule au format pourcentage : <span class="resultat"><code>=B2/D5</code></span> (ou <code>=B2/D5*100</code> sans format pourcentage).</p>
+</div>
+<div class="question">
+<p><strong>3. a.</strong> Calculer la fréquence des personnes inscrites en sport adapté parmi les inscrits en club. <span class="pts-q">(1,5 pt)</span></p>
+</div>
+<div class="corrige">
+<div class="propriete-corrige">
+<p><strong>Fréquence conditionnelle de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> parmi <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> :</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>C</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>∩</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">f_C(S) = \dfrac{\mathrm{card}(S \cap C)}{\mathrm{card}(C)}</annotation></semantics></math>.</p>
+</div>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>C</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mn>1</mn><mspace width="0.167em"></mspace><mn>180</mn></mrow><mrow><mn>2</mn><mspace width="0.167em"></mspace><mn>574</mn></mrow></mfrac></mstyle><mo>≈</mo><mn>0</mn><mo>,</mo><mn>45843</mn></mrow><annotation encoding="application/x-tex">f_C(S) = \dfrac{1\,180}{2\,574} \approx 0{,}45843</annotation></semantics></math>, soit environ <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>45</mn><mo>,</mo><mn>8</mn><mspace width="0.167em"></mspace><mi>%</mi></mrow><annotation encoding="application/x-tex">45{,}8\,\%</annotation></semantics></math></span>.</p>
+</div>
+<div class="sous-question">
+<p><strong>b.</strong> Parmi les formules ci-dessous, laquelle permet d’obtenir la fréquence de la question 3.a. ? <span class="pts-q">(1 pt)</span></p>
+</div>
+<ul class="qcm-formules">
+  <li><code class="formule">=C3/D3</code></li>
+  <li><code class="formule">=C3/C5</code></li>
+  <li><code class="formule">=C3/D5</code></li>
+</ul>
+<div class="corrige">
+<p>La bonne formule est <span class="resultat"><code>=C3/D3</code></span> (<code>C3</code> contient <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mspace width="0.167em"></mspace><mn>180</mn></mrow><annotation encoding="application/x-tex">1\,180</annotation></semantics></math> et <code>D3</code> le total des inscrits en club <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mspace width="0.167em"></mspace><mn>574</mn></mrow><annotation encoding="application/x-tex">2\,574</annotation></semantics></math>).</p>
+</div>
+<div class="question">
+<p><strong>4. a.</strong> Calculer la fréquence des personnes inscrites avec une licence parmi les inscrits en sport adapté. <span class="pts-q">(1,5 pt)</span></p>
+</div>
+<div class="corrige">
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>S</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>L</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>L</mi><mo>∩</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mstyle><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mn>49</mn><mspace width="0.167em"></mspace><mn>173</mn></mrow><mrow><mn>61</mn><mspace width="0.167em"></mspace><mn>640</mn></mrow></mfrac></mstyle><mo>≈</mo><mn>0</mn><mo>,</mo><mn>79774</mn></mrow><annotation encoding="application/x-tex">f_S(L) = \dfrac{\mathrm{card}(L \cap S)}{\mathrm{card}(S)} = \dfrac{49\,173}{61\,640} \approx 0{,}79774</annotation></semantics></math>, soit environ <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>79</mn><mo>,</mo><mn>8</mn><mspace width="0.167em"></mspace><mi>%</mi></mrow><annotation encoding="application/x-tex">79{,}8\,\%</annotation></semantics></math></span>.</p>
+</div>
+<div class="sous-question">
+<p><strong>b.</strong> Quelle formule, saisie dans une autre cellule du tableur, permettrait d’obtenir cette fréquence ? <span class="pts-q">(1 pt)</span></p>
+</div>
+<div class="corrige">
+<p>Au format pourcentage : <span class="resultat"><code>=C2/C5</code></span> (ou <code>=C2/C5*100</code> sans format pourcentage).</p>
+</div>
+</div>
+<!-- ================= PAGE 2 : EXERCICE 2 ================= -->
+<div class="exo-titre exo-saut-page">
+<p><span class="exo-num">Exercice n°2 :</span> <span class="exo-theme">Statistiques et probabilités conditionnelles</span> <span class="exo-pts">… / 11 points</span></p>
+</div>
+<p><span class="note-indep">Les deux parties de cet exercice sont indépendantes</span></p>
+<p>La société Sun-NRJY fabrique des cellules photovoltaïques qu’elle fait ensuite assembler dans 2 usines : l’une à <span style="white-space: nowrap">Montauban (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>)</span> et la deuxième à Albi (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>). Les panneaux (carrés ou rectangulaires) sont ensuite envoyés sur le site de vente à Toulouse.</p>
+<h3 class="partie-titre" id="première-partie">1. Première partie</h3>
+<p>Dans chaque usine les cellules sont soudées pour constituer des panneaux et le fonctionnement de chaque panneau est contrôlé pour vérifier qu’il n’y a pas de défaut (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>) de soudure.</p>
+<p>La société comptabilise <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>540</mn><annotation encoding="application/x-tex">540</annotation></semantics></math> panneaux fabriqués chaque semaine dont <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>40</mn><mspace width="0.167em"></mspace><mi>%</mi></mrow><annotation encoding="application/x-tex">40\,\%</annotation></semantics></math> dans l’usine d’Albi. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mn>12</mn><mtext mathvariant="normal">e</mtext></msup></mrow><annotation encoding="application/x-tex">1/12^{\text{e}}</annotation></semantics></math> des panneaux présentent des défauts de soudure dont <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>35</mn><annotation encoding="application/x-tex">35</annotation></semantics></math> dans l’usine de Montauban.</p>
+<p>Compléter le tableau croisé d’effectif ci-dessous, <strong>en indiquant les (éventuels) calculs directement dans le tableau :</strong> <span class="pts-q">(4 pts)</span></p>
+<div class="superpose">
+<div class="gabarit sujet-only">
+<div class="table-wrap">
+  
+<table class="table-croise a-completer corrige-calculs caption-top">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Montauban (<em>M</em>)</th>
+<th data-quarto-table-cell-role="th">Albi (<em>A</em>)</th>
+<th data-quarto-table-cell-role="th">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Sans défaut de soudure (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>D</mi><mo accent="true">¯</mo></mover><annotation encoding="application/x-tex">\overline{D}</annotation></semantics></math>)</th>
+<td class="case-vide"></td>
+<td class="case-vide"></td>
+<td class="case-vide"></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Avec défaut de soudure (<em>D</em>)</th>
+<td class="case-vide"></td>
+<td class="case-vide"></td>
+<td class="case-vide"></td>
+</tr>
+<tr class="total-row odd">
+<th data-quarto-table-cell-role="th">Total</th>
+<td class="case-vide"></td>
+<td class="case-vide"></td>
+<td>540</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="corrige">
+<div class="table-wrap">
+  
+<table class="table-croise corrige-calculs caption-top">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Montauban (<em>M</em>)</th>
+<th data-quarto-table-cell-role="th">Albi (<em>A</em>)</th>
+<th data-quarto-table-cell-role="th">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Sans défaut de soudure (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>D</mi><mo accent="true">¯</mo></mover><annotation encoding="application/x-tex">\overline{D}</annotation></semantics></math>)</th>
+<td class="val-corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>324</mn><mo>−</mo><mn>35</mn><mo>=</mo></mrow><annotation encoding="application/x-tex">324 - 35 =</annotation></semantics></math> <span class="resultat">289</span></td>
+<td class="val-corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>216</mn><mo>−</mo><mn>10</mn><mo>=</mo></mrow><annotation encoding="application/x-tex">216 - 10 =</annotation></semantics></math> <span class="resultat">206</span></td>
+<td class="val-corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>540</mn><mo>−</mo><mn>45</mn><mo>=</mo></mrow><annotation encoding="application/x-tex">540 - 45 =</annotation></semantics></math> <span class="resultat">495</span></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Avec défaut de soudure (<em>D</em>)</th>
+<td class="val-corrige">35 (énoncé)</td>
+<td class="val-corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>45</mn><mo>−</mo><mn>35</mn><mo>=</mo></mrow><annotation encoding="application/x-tex">45 - 35 =</annotation></semantics></math> <span class="resultat">10</span></td>
+<td class="val-corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>12</mn></mfrac><mo>×</mo><mn>540</mn><mo>=</mo></mrow><annotation encoding="application/x-tex">\frac{1}{12} \times 540 =</annotation></semantics></math> <span class="resultat">45</span></td>
+</tr>
+<tr class="total-row odd">
+<th data-quarto-table-cell-role="th">Total</th>
+<td class="val-corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>540</mn><mo>−</mo><mn>216</mn><mo>=</mo></mrow><annotation encoding="application/x-tex">540 - 216 =</annotation></semantics></math> <span class="resultat">324</span></td>
+<td class="val-corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>40</mn><mn>100</mn></mfrac><mo>×</mo><mn>540</mn><mo>=</mo></mrow><annotation encoding="application/x-tex">\frac{40}{100} \times 540 =</annotation></semantics></math> <span class="resultat">216</span></td>
+<td>540</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<section id="deuxième-partie" class="partie-titre partie-2">
+<h3 class="partie-titre">2. Deuxième partie</h3>
+<p>Le tableau ci-dessous donne le nombre de panneaux carrés (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>) et rectangulaires (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>) envoyés par les usines d’Albi (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>) et de Montauban (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>) et réceptionnés, un jour de livraison, sur le site de Toulouse.</p>
+<div class="table-wrap">
+  
+<table class="table-croise caption-top">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Montauban (<em>M</em>)</th>
+<th data-quarto-table-cell-role="th">Albi (<em>A</em>)</th>
+<th data-quarto-table-cell-role="th">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Panneaux carrés (<em>C</em>)</th>
+<td>465</td>
+<td>135</td>
+<td><strong>600</strong></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Panneaux rectangulaires (<em>R</em>)</th>
+<td>310</td>
+<td>340</td>
+<td><strong>650</strong></td>
+</tr>
+<tr class="total-row odd">
+<th data-quarto-table-cell-role="th">Total</th>
+<td>775</td>
+<td>475</td>
+<td>1 250</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+<p>On choisit un panneau au hasard dans cette livraison.</p>
+<div class="sous-question">
+<p><strong>a.</strong> Quelle est la probabilité que le panneau soit carré ? <span class="pts-q">(1 pt)</span></p>
+</div>
+<div class="corrige">
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>600</mn><mrow><mn>1</mn><mspace width="0.167em"></mspace><mn>250</mn></mrow></mfrac></mstyle><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>12</mn><mn>25</mn></mfrac></mstyle><mo>=</mo></mrow><annotation encoding="application/x-tex">p(C) = \dfrac{600}{1\,250} = \dfrac{12}{25} =</annotation></semantics></math> <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>48</mn></mrow><annotation encoding="application/x-tex">0{,}48</annotation></semantics></math></span> (soit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>48</mn><mspace width="0.167em"></mspace><mi>%</mi></mrow><annotation encoding="application/x-tex">48\,\%</annotation></semantics></math>).</p>
+</div>
+<div class="sous-question">
+<p><strong>b.</strong> Quelle est la probabilité que le panneau ait été assemblé dans l’usine de Montauban ? <span class="pts-q">(1 pt)</span></p>
+</div>
+<div class="corrige">
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>775</mn><mrow><mn>1</mn><mspace width="0.167em"></mspace><mn>250</mn></mrow></mfrac></mstyle><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>31</mn><mn>50</mn></mfrac></mstyle><mo>=</mo></mrow><annotation encoding="application/x-tex">p(M) = \dfrac{775}{1\,250} = \dfrac{31}{50} =</annotation></semantics></math> <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>62</mn></mrow><annotation encoding="application/x-tex">0{,}62</annotation></semantics></math></span> (soit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>62</mn><mspace width="0.167em"></mspace><mi>%</mi></mrow><annotation encoding="application/x-tex">62\,\%</annotation></semantics></math>).</p>
+</div>
+<div class="sous-question">
+<p><strong>c.</strong> Traduire l’événement <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>∩</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">M \cap C</annotation></semantics></math> par une phrase dans le contexte de l’exercice. <span class="pts-q">(1 pt)</span></p>
+</div>
+<div class="corrige">
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>∩</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">M \cap C</annotation></semantics></math> : <span class="resultat">« Le panneau choisi a été assemblé dans l’usine de Montauban <strong>et</strong> est carré. »</span></p>
+</div>
+<div class="suite">
+<p>Déterminer <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo>∩</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(M \cap C)</annotation></semantics></math>. <span class="pts-q">(1 pt)</span></p>
+</div>
+<div class="corrige">
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo>∩</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>465</mn><mrow><mn>1</mn><mspace width="0.167em"></mspace><mn>250</mn></mrow></mfrac></mstyle><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>93</mn><mn>250</mn></mfrac></mstyle><mo>=</mo></mrow><annotation encoding="application/x-tex">p(M \cap C) = \dfrac{465}{1\,250} = \dfrac{93}{250} =</annotation></semantics></math> <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>372</mn></mrow><annotation encoding="application/x-tex">0{,}372</annotation></semantics></math></span> (soit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>37</mn><mo>,</mo><mn>2</mn><mspace width="0.167em"></mspace><mi>%</mi></mrow><annotation encoding="application/x-tex">37{,}2\,\%</annotation></semantics></math>).</p>
+</div>
+<div class="sous-question">
+<p><strong>d.</strong> Quelle est la probabilité que le panneau soit rectangulaire sachant qu’il a été assemblé à Albi ? <span class="pts-q">(1,5 pt)</span></p>
+</div>
+<div class="corrige">
+<div class="propriete-corrige">
+<p><strong>Probabilité conditionnelle de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> sachant <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> :</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>A</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∩</mo><mi>R</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mstyle><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∩</mo><mi>R</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">p_A(R) = \dfrac{\mathrm{card}(A \cap R)}{\mathrm{card}(A)} = \dfrac{p(A \cap R)}{p(A)}</annotation></semantics></math>.</p>
+</div>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>A</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>340</mn><mn>475</mn></mfrac></mstyle><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>68</mn><mn>95</mn></mfrac></mstyle><mo>≈</mo></mrow><annotation encoding="application/x-tex">p_A(R) = \dfrac{340}{475} = \dfrac{68}{95} \approx</annotation></semantics></math> <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>716</mn></mrow><annotation encoding="application/x-tex">0{,}716</annotation></semantics></math></span> (environ <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>71</mn><mo>,</mo><mn>6</mn><mspace width="0.167em"></mspace><mi>%</mi></mrow><annotation encoding="application/x-tex">71{,}6\,\%</annotation></semantics></math>).</p>
+</div>
+<div class="sous-question">
+<p><strong>e.</strong> Déterminer <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>C</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p_C(M)</annotation></semantics></math>. <span class="pts-q">(1,5 pt)</span></p>
+</div>
+<div class="corrige">
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>C</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo>∩</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mstyle><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>465</mn><mn>600</mn></mfrac></mstyle><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>31</mn><mn>40</mn></mfrac></mstyle><mo>=</mo></mrow><annotation encoding="application/x-tex">p_C(M) = \dfrac{\mathrm{card}(M \cap C)}{\mathrm{card}(C)} = \dfrac{465}{600} = \dfrac{31}{40} =</annotation></semantics></math> <span class="resultat"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>775</mn></mrow><annotation encoding="application/x-tex">0{,}775</annotation></semantics></math></span> (soit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>77</mn><mo>,</mo><mn>5</mn><mspace width="0.167em"></mspace><mi>%</mi></mrow><annotation encoding="application/x-tex">77{,}5\,\%</annotation></semantics></math>).</p>
+</div>
+</section>
+</div>
+
+<script>
+/* BOUTONS CORRIGÉ / PDF + ?corrige + ?pdf=complet */
+(function () {
+  "use strict";
+  const feuille = document.querySelector(".feuille");
+  if (!feuille) return;
+
+  const nomPdf = feuille.dataset.pdf || document.title || "Devoir";
+  const nomEleve = feuille.dataset.pdfEleve || nomPdf + "_ELEVE";
+  const nomCorrige = feuille.dataset.pdfCorrige || nomPdf + "_CORRIGE";
+
+  const viewer = document.createElement("div");
+  viewer.className = "viewer-wrapper";
+  document.body.prepend(viewer);
+  viewer.appendChild(feuille);
+
+  const combined = document.createElement("div");
+  combined.id = "print-combined-container";
+  combined.setAttribute("aria-hidden", "true");
+  document.body.appendChild(combined);
+
+  const fab = document.createElement("div");
+  fab.id = "fab-container";
+  fab.innerHTML =
+    '<div id="pdf-menu" role="menu" aria-label="Export PDF">' +
+    '  <div class="fab-menu-title">Export PDF</div>' +
+    '  <button type="button" class="fab-action" data-action="vue"><span>Vue en cours<small id="pdf-current-label">Sujet élève</small></span></button>' +
+    '  <button type="button" class="fab-action" data-action="complet"><span>Sujet + corrigé<small>Sujet puis corrigé complet</small></span></button>' +
+    '</div>' +
+    '<div class="fab-row">' +
+    '  <button type="button" class="fab-btn" id="btn-toggle-corrige" aria-pressed="false"><span id="btn-corr-label">Afficher le corrigé</span></button>' +
+    '  <button type="button" class="fab-btn" id="btn-pdf" aria-haspopup="menu" aria-expanded="false"><span>PDF</span></button>' +
+    '</div>';
+  document.body.appendChild(fab);
+
+  const btnCorrige = document.getElementById("btn-toggle-corrige");
+  const btnPdf = document.getElementById("btn-pdf");
+  const pdfMenu = document.getElementById("pdf-menu");
+
+  function closeMenu() {
+    pdfMenu.classList.remove("open");
+    btnPdf.setAttribute("aria-expanded", "false");
+  }
+
+  function titreVue() {
+    return document.body.classList.contains("mode-corrige") ? nomCorrige : nomEleve;
+  }
+
+  function cleanupCombined() {
+    document.body.classList.remove("printing-combined");
+    combined.innerHTML = "";
+    document.title = titreVue();
+  }
+
+  function setCorrige(on) {
+    cleanupCombined();
+    document.body.classList.toggle("mode-corrige", on);
+    document.title = titreVue();
+    document.getElementById("btn-corr-label").textContent = on ? "Masquer le corrigé" : "Afficher le corrigé";
+    document.getElementById("pdf-current-label").textContent = on ? "Corrigé seul" : "Sujet élève";
+    btnCorrige.classList.toggle("is-active", on);
+    btnCorrige.setAttribute("aria-pressed", String(on));
+  }
+
+  function prepareCombined() {
+    cleanupCombined();
+    closeMenu();
+    const eleve = feuille.cloneNode(true);
+    eleve.classList.add("is-eleve");
+    const corr = feuille.cloneNode(true);
+    corr.classList.add("is-corrige", "page-break-before");
+    combined.appendChild(eleve);
+    combined.appendChild(corr);
+    document.body.classList.add("printing-combined");
+    document.title = nomPdf;
+  }
+
+  btnCorrige.addEventListener("click", function () {
+    setCorrige(!document.body.classList.contains("mode-corrige"));
+  });
+
+  btnPdf.addEventListener("click", function (e) {
+    e.stopPropagation();
+    const open = pdfMenu.classList.toggle("open");
+    btnPdf.setAttribute("aria-expanded", String(open));
+  });
+
+  pdfMenu.querySelector('[data-action="vue"]').addEventListener("click", function () {
+    cleanupCombined();
+    closeMenu();
+    window.print();
+  });
+
+  pdfMenu.querySelector('[data-action="complet"]').addEventListener("click", function () {
+    prepareCombined();
+    window.addEventListener("afterprint", cleanupCombined, { once: true });
+    window.print();
+  });
+
+  document.addEventListener("click", function (e) {
+    if (!fab.contains(e.target)) closeMenu();
+  });
+
+  const params = new URLSearchParams(window.location.search);
+  setCorrige(params.has("corrige"));
+  if (params.get("pdf") === "complet") prepareCombined();
+})();
+</script>
+
+
+
+
+</body></html>

@@ -18,6 +18,8 @@ Site publié : **https://riquetmaths.github.io/travail/**
   https://riquetmaths.github.io/travail/1STI/Cours/1STI_Ch05_Deg2/1STI_Ch05_ELEVE_Deg2.html
 - Chapitre V — Degré 2 : exercices sur les fonctions ax² et ax² + c (énoncé seul, sans corrigé)
   https://riquetmaths.github.io/travail/1STI/Cours/1STI_Ch05_Deg2/1STI_Ch05_Exos-II_ELEVE_Deg2.html
+- Chapitre IV — Probabilités : DS (version complète, avec corrigé)
+  https://riquetmaths.github.io/travail/1STI/Evaluations/1STI_Ch04_DS_Probas/1STI_Ch04_DS_Probas.html
 
 ### TEDS
 
