@@ -19,6 +19,8 @@
                    (même mise en page) ; boutons Corrigé / PDF.
        exos      : texte continu (classe .flux sur la page), corrigés
                    ::: corrige-bloc masqués dans la version élève.
+                   Avec corrige-par-exo="oui" sur la .page : case « corrigé »
+                   dans le bandeau de chaque exercice (à l'écran seulement).
      ===================================================================== -->
 <style>
 :root {
@@ -390,6 +392,33 @@ body.show-corrige .corrige-bloc, .page.is-corrige .corrige-bloc { display: block
 .corrige-bloc > * + * { margin-top: 0.8mm !important; }
 .corrige-bloc .corrige { opacity: 1; visibility: visible; }
 
+/* Case « corrigé » de chaque exercice (corrige-par-exo="oui") : à droite du bandeau */
+.exercice.montre-corrige .corrige-bloc { display: block; }
+.exercice.montre-corrige .corrige, .exercice.montre-corrige .corrige-svg { opacity: 1; visibility: visible; }
+.case-corrige { display: none; }
+@media screen {
+  .avec-case { position: relative; }
+  .avec-case::before { padding-right: 22mm; }
+  .avec-case > .case-corrige {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 0 !important;
+    padding: 0.35mm 1.6mm 0.45mm 4mm;
+    display: flex;
+    align-items: center;
+    gap: 1mm;
+    color: #ffffff;
+    font-size: 11px;
+    line-height: 1.2;
+    cursor: pointer;
+    user-select: none;
+  }
+  .case-corrige input { width: 11px; height: 11px; margin: 0; accent-color: #ffffff; cursor: pointer; }
+  .case-corrige:hover { text-decoration: underline; }
+  .case-corrige:focus-within { outline: 1.5px solid #ffffff; outline-offset: -2px; }
+}
+
 /* Propriété rappelée au corrigé : cadre rouge, marge 1 mm, 8 pt, texte en couleur habituelle */
 .propriete-corrige {
   border: 0.6pt solid #c00000;
@@ -464,7 +493,46 @@ pre.py { margin: 1mm 0; font-size: 9pt; line-height: 1.35; background: #f2f3f4; 
 .prise { animation: appel-prise 1.6s ease-in-out infinite; }
 .utilisee .prise { animation: none; }
 @media (prefers-reduced-motion: reduce) { .prise { animation: none; } }
-@media print { .repere-interactif { display: none !important; } }
+@media print { .repere-interactif, .bouton-plein { display: none !important; } }
+/* Logo « pleine page » des encadrés (pleine-page="oui" sur la .page) : à droite du bandeau */
+.bouton-encadre { display: none; }
+@media screen {
+  .avec-logo { position: relative; }
+  .avec-logo::before { padding-right: 7mm; }
+  .avec-logo > .bouton-encadre { position: absolute; top: 0; right: 0; z-index: 3; margin: 0 !important; width: 6.5mm; height: 3.9mm; padding: 0; display: flex; align-items: center; justify-content: center; border: 0; background: none; color: #fff; opacity: 0.75; cursor: pointer; }
+  .avec-logo > .bouton-encadre:hover, .avec-logo > .bouton-encadre:focus-visible { opacity: 1; }
+  .bouton-encadre svg { display: block; width: 2.9mm; height: 2.9mm; margin: 0; }
+  .bloc.pleine-page { position: fixed; inset: 0; z-index: 2000; margin: 0 !important; border-radius: 0; box-sizing: border-box; overflow: auto; zoom: var(--agrandissement, 1); }
+  .bloc.pleine-page::before { border-radius: 0; }
+}
+/* Même logo sur les figures à manipuler (.animee), à côté du repère « interactif » */
+.animee > .coin-figure { position: absolute; top: 0; right: 0; z-index: 2; display: flex; align-items: stretch; gap: 1mm; pointer-events: none; }
+.animee.repere-gauche > .coin-figure { right: auto; left: 0; } .animee.repere-haut > .coin-figure { top: -4mm; }
+.bloc .animee.repere-haut > .coin-figure { top: -1.4mm; }
+.bouton-plein { display: flex; align-items: center; justify-content: center; width: 5.4mm; padding: 0; border: 0; border-radius: 3mm; background: #1e3a8a; color: #fff; cursor: pointer; pointer-events: auto; }
+.bouton-plein:hover { background: #2f55c4; }
+.bouton-plein svg { display: block; width: 2.9mm; height: 2.9mm; margin: 0 !important; }
+@media screen {
+  .animee.pleine-page { position: fixed; inset: 0; z-index: 2000; width: 100%; height: 100%; margin: 0; padding: 12px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px; background: #fff; overflow: auto; }
+  .animee.pleine-page > svg { width: var(--largeur-dessin, 90vw) !important; height: auto !important; max-width: none !important; margin: 0 !important; flex: none; }
+  .animee.pleine-page > svg .axes line { stroke-width: 0.12; }
+  .animee.pleine-page > svg .grille line { stroke-width: 0.09; }
+  .animee.pleine-page > .coin-figure { top: 14px !important; right: 16px; left: auto; }
+  .animee.pleine-page .repere-interactif { display: none; }
+  /* figure ouverte depuis un encadré déjà agrandi : annule l'agrandissement de l'encadré */
+  .bloc.pleine-page .animee.pleine-page { zoom: calc(1 / var(--agrandissement, 1)); }
+  .animee.pleine-page .bouton-plein { width: 42px; height: 42px; border-radius: 50%; }
+  .animee.pleine-page .bouton-plein svg { width: 22px; height: 22px; }
+  .animee.pleine-page .commandes { flex: none; width: 100%; min-width: 0; margin: 0 !important; font-size: clamp(16px, 1.6vw, 28px); gap: 10px 16px; }
+  .animee.pleine-page .commandes button, .animee.pleine-page .commandes select { width: auto; height: auto; padding: 0.45em 1em; border-radius: 0.5em; font-size: clamp(16px, 1.5vw, 26px); }
+  .animee.pleine-page .commandes input[type=range] { width: clamp(140px, 20vw, 340px); height: 26px; }
+  .animee.pleine-page .commandes input[type=checkbox] { width: 1em; height: 1em; }
+  .animee.pleine-page .lecture, .animee.pleine-page .calcul { flex: none; width: 100%; min-width: 0; height: auto !important; min-height: 1.4em; margin: 0; font-size: clamp(16px, 1.6vw, 28px) !important; white-space: normal; }
+  .animee.pleine-page .lecture .ecart { width: 1.4em; } .animee.pleine-page > [id$="-outils"] { flex: none; width: 100%; }
+  .animee.pleine-page .termes { font-size: clamp(14px, 1.4vw, 24px); } .animee.pleine-page .termes :is(th, td) { width: 3.6em; height: 1.8em; }
+  .animee.pleine-page .tableau { flex: none; }
+  .animee.pleine-page .tableau :is(th, td) { font-size: clamp(15px, 1.5vw, 26px) !important; padding: 0.2em 1em; }
+}
 .legende { font-size: 10.4px; color: #374151; text-align: center; }
 
 svg .grille line { stroke: #dbe3ee; stroke-width: 0.18; }
@@ -647,6 +715,9 @@ svg .corrige-svg .fond-blanc { fill: #ffffff; }
   .write-frame { height: auto !important; min-height: 26mm; }
   .frame-corrige-text, .corrige-bloc { font-size: 14px; }
   .propriete-corrige { font-size: 12.5px; }
+  .avec-case::before { padding: 2mm 27mm 2mm 2.1mm; font-size: 13px; }
+  .avec-case > .case-corrige { font-size: 13px; padding: 2mm 2.5mm 2mm 5mm; gap: 1.5mm; }
+  .case-corrige input { width: 16px; height: 16px; }
   .avec-rappel { grid-template-columns: minmax(0, 1fr); row-gap: 1.5mm; }
   .avec-rappel > .propriete-corrige::before, .avec-rappel > .propriete-corrige::after { display: none; }
   .fig-wrap { flex-wrap: wrap; }
