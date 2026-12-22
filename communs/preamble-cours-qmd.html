@@ -1,0 +1,765 @@
+<!-- =====================================================================
+     communs/preamble-cours-qmd.html — PRÉAMBULE COMMUN DES COURS EN QUARTO (.qmd)
+     Style et polices des pages HTML de cours : activité, cours, exercices.
+     Appelé dans l'en-tête YAML du .qmd :
+       include-in-header:
+         - file: ../../../communs/preamble-cours-qmd.html
+       include-after-body:
+         - file: ../../../communs/scripts-cours-qmd.html
+     Avec embed-resources: true, Quarto RECOPIE ce fichier dans le .html produit :
+     la page reste autonome ; pour la publication web (dépôt travail), seul le
+     .html est à copier (et le dossier Font/ à la racine du site, déjà présent).
+
+     Charte (comme communs/preamble-cours.typ) : Définition bleu, Propriété rouge,
+     Exemple vert, Méthode violet, À retenir orange, Exercice vert.
+
+     Trois modes, choisis par l'attribut mode="…" de la première .page :
+       cours     : document complet, rien de masqué ; bouton PDF.
+       activite  : feuilles A4 à compléter ; réponses .corrige masquées
+                   (même mise en page) ; boutons Corrigé / PDF.
+       exos      : texte continu (classe .flux sur la page), corrigés
+                   ::: corrige-bloc masqués dans la version élève.
+     ===================================================================== -->
+<style>
+:root {
+  --bg-app: #e5e7eb;
+  --bg-page: #ffffff;
+  --texte: #111827;
+  --texte-secondaire: #4b5563;
+  --bordure: #cbd5e1;
+  --corrige-couleur: #14532d;
+  --fab-bg: #1e293b;
+  --fab-texte: #ffffff;
+  /* Palette des cours Typst (communs/preamble-cours.typ) */
+  --accent-bord: #507080;
+  --accent-fond: #f0f4fa;
+  --def: #5b7fa5;        --def-fond: #f0f4fa;
+  --prop: #b35050;       --prop-fond: #f7eded;
+  --ex: #5a8a5a;         --ex-fond: #f5faf5;
+  --meth: #4d004d;       --meth-fond: #f9f2f9;
+  --imp: #b07030;        --imp-fond: #f5ede3;
+  --gris-cadre: #646464;
+  --courbe: #2563a6;
+  --courbe2: #b35050;
+  --courbe3: #2d8a4e;
+  --courbe4: #b07030;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-app);
+  color: var(--texte);
+  -webkit-font-smoothing: antialiased;
+}
+
+.viewer-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  padding: 14px 10px 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ================= FEUILLE A4 STRICTE ================= */
+.page {
+  width: 210mm;
+  min-width: 210mm;
+  height: 297mm;
+  min-height: 297mm;
+  max-height: 297mm;
+  padding: 5mm 10mm 6mm;
+  background-color: var(--bg-page);
+  color: var(--texte);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex-shrink: 0;
+  font-size: 11.8px;
+  line-height: 1.36;
+}
+
+/* Texte continu (exercices) : la feuille s'allonge, l'impression coupe en pages A4 */
+.page.flux {
+  height: auto;
+  max-height: none;
+  min-height: 297mm;
+  overflow: visible;
+  display: block;
+}
+
+.page p { margin: 0; }
+.page p + p { margin-top: 1mm; }
+
+/* ================= PETIT EN-TÊTE DE PAGE (8 pt, écriture fine) ================= */
+.petit-entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 8pt;
+  font-weight: 400;
+  color: var(--texte-secondaire);
+  border-bottom: 0.5pt solid var(--gris-cadre);
+  padding-bottom: 1mm;
+  margin-bottom: 5mm;   /* décalage sous l'en-tête : 5 mm visés */
+}
+.petit-entete .badge-version { font-weight: 700; color: var(--corrige-couleur); display: none; }
+body.show-corrige .petit-entete .badge-version,
+.page.is-corrige .petit-entete .badge-version { display: inline; }
+.page.is-eleve .petit-entete .badge-version { display: none !important; }
+
+/* ================= TITRES DE DOCUMENT ================= */
+/* Cours : titre centré dans un cadre (titrecours) */
+.titre-cours {
+  align-self: center;
+  width: 85%;
+  margin: 0 auto 1mm;
+  background-color: var(--accent-fond);
+  border: 1.5pt solid var(--accent-bord);
+  border-radius: 6px;
+  padding: 1.2mm 4mm 1.6mm;
+  text-align: center;
+}
+.titre-cours .niveau {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--texte-secondaire);
+}
+.titre-cours .titre { font-size: 22px; font-weight: 700; line-height: 1.15; margin-top: 0.5mm; }
+
+/* Activité, exercices : titre noir en gras, aligné à gauche, une seule ligne */
+.titre-doc {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 2.5mm;
+  white-space: nowrap;
+}
+
+.intro { color: var(--texte-secondaire); margin-bottom: 2.5mm !important; }
+
+/* ================= RANGÉES (lecture de gauche à droite, puis vers le bas) ================= */
+.rangee {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 5mm;
+  align-items: start;
+}
+.rangee.interne { column-gap: 4mm; }
+.rangee.fig-droite { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.rangee.fig-gauche { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+.rangee.trois { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rangee > *, .pile > * { min-width: 0; }
+.pile { display: flex; flex-direction: column; }
+.pile > h3.sous-partie:first-child, .pile > h2.partie:first-child { margin-top: 0; }
+
+/* Deux colonnes qui remplissent la feuille (activité) */
+.cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 4mm;
+  flex: 1;
+  min-height: 0;
+}
+.col { display: flex; flex-direction: column; gap: 2.5mm; min-width: 0; }
+.col > .remplir { flex: 1; }
+
+/* ================= TITRES (partie / sous-partie) ================= */
+.page h2.partie {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 4mm 0 2mm;
+  padding-bottom: 0.6mm;
+  border-bottom: 1.2pt solid var(--accent-bord);
+}
+.petit-entete + h2.partie, .titre-cours + h2.partie { margin-top: 2mm; }
+.page h3.sous-partie { font-size: 13.5px; font-weight: 700; line-height: 1.2; margin: 2.6mm 0 1.6mm; }
+
+/* ================= ENCADRÉS (comme les boîtes Typst) ================= */
+.bloc {
+  --c: var(--def);
+  --f: var(--def-fond);
+  border: 1pt solid var(--c);
+  border-radius: 4px;
+  background-color: var(--f);
+  margin: 0 0 2.4mm;
+  padding: 0 0 1.6mm;
+  break-inside: avoid;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.bloc::before {
+  display: block;
+  background-color: var(--c);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 1.2;
+  padding: 0.35mm 2.1mm 0.45mm;
+  margin-bottom: 1mm;
+  border-radius: 2.5px 2.5px 0 0;
+}
+.bloc > * { margin-left: 2.1mm !important; margin-right: 2.1mm !important; }
+.bloc > * + * { margin-top: 1mm !important; }
+.bloc ul, .bloc ol { padding-left: 4.5mm; margin-top: 0; margin-bottom: 0; }
+.bloc li + li { margin-top: 0.6mm; }
+
+.definition { --c: var(--def); --f: var(--def-fond); }
+.definition::before { content: "Définition " attr(data-suffixe); }
+.propriete { --c: var(--prop); --f: var(--prop-fond); }
+.propriete::before { content: "Propriété " attr(data-suffixe); }
+.methode { --c: var(--meth); --f: var(--meth-fond); }
+.methode::before { content: "Méthode " attr(data-suffixe); }
+.exemple { --c: var(--ex); --f: var(--ex-fond); }
+.exemple::before { content: "Exemple " attr(data-suffixe); }
+.demo { --c: var(--gris-cadre); --f: #fafafa; }
+.demo::before { content: "Démonstration " attr(data-suffixe); }
+
+/* Exercice : bandeau vert portant le titre (attribut titre="…") */
+.exercice { --c: var(--ex); --f: #ffffff; }
+.exercice::before { content: attr(data-titre); }
+
+/* Bloc d'activité : cadre gris, titre bleu en capitales */
+.exo-block {
+  border: 1px solid var(--bordure);
+  border-radius: 7px;
+  padding: 1.6mm 2.3mm;
+  background-color: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+  gap: 1mm;
+}
+.exo-block > h2 {
+  margin: 0 0 0.5mm;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--accent-bord);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.exo-block > h2::before {
+  content: "";
+  display: inline-block;
+  width: 3.5px;
+  height: 10px;
+  background-color: var(--accent-bord);
+  border-radius: 2px;
+}
+.exo-block p + p { margin-top: 0; }
+
+/* À retenir : encadré simple, texte gras dans la couleur du cadre */
+.retenir {
+  --c: var(--imp);
+  --f: var(--imp-fond);
+  padding: 1.2mm 0;
+  color: var(--imp);
+  font-weight: 700;
+}
+.retenir::before { display: none; }
+.retenir math { color: var(--imp); }
+
+/* Rappel de cours (activité) : toujours complet, visible élève et corrigé */
+.rappel {
+  border-left: 3px solid var(--def);
+  background-color: var(--def-fond);
+  border-radius: 0 5px 5px 0;
+  padding: 0.8mm 2mm;
+  font-size: 11.2px;
+}
+.rappel p + p { margin-top: 0.4mm; }
+
+/* Remarque, Attention (petits, italique) */
+.remarque { font-style: italic; font-size: 10.6px; color: #374151; }
+.remarque::before { content: "Remarque : "; font-weight: 600; }
+.attention { font-size: 10.6px; color: #7f1d1d; }
+.attention::before { content: "Attention : "; font-weight: 700; }
+.remarque > p:first-child, .attention > p:first-child { display: inline; }
+
+.sous-titre { font-weight: 700; color: var(--texte-secondaire); }
+.aeree { padding: 2mm 0 !important; }   /* ligne contenant une fraction : 2 mm avant et après */
+.centre { text-align: center; }
+.nowrap { white-space: nowrap; }
+.petit { font-size: 10.6px; }
+
+/* ================= RÉPONSES À COMPLÉTER ================= */
+.lignes { display: flex; flex-direction: column; gap: 0.4mm; }
+.lignes > p { display: flex; align-items: baseline; gap: 5px; flex-wrap: nowrap; margin: 0 !important; }
+.q-idx { font-weight: 700; flex-shrink: 0; }
+
+.blank-slot {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  min-height: 7mm;
+  border-bottom: 1.2px dotted #6b7280;
+  padding: 0 3px 1px;
+  vertical-align: baseline;
+}
+.blank-slot.grow { flex: 1; min-width: 14mm; }
+.blank-slot.w-xs { width: 9mm; flex-shrink: 0; justify-content: center; }
+.blank-slot.w-sm { width: 14mm; flex-shrink: 0; justify-content: center; }
+.blank-slot.w-md { width: 24mm; flex-shrink: 0; justify-content: center; }
+.blank-slot.w-lg { width: 36mm; flex-shrink: 0; justify-content: center; }
+.blank-slot .corrige { white-space: normal; line-height: 1.3; }
+
+/* Résultat final : badge vert (fond vert clair, contour vert foncé, gras) */
+.resultat {
+  background-color: #dcfce7;
+  border: 1.3px solid #14532d;
+  border-radius: 3px;
+  display: inline-block;
+  padding: 0.3mm 3px;
+  line-height: 1.3;
+  font-weight: 800;
+  white-space: nowrap;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.resultat math { font-weight: 700; }
+
+/* ================= CADRES DE RÉDACTION (activité) ================= */
+.write-frame {
+  border: 1px solid var(--bordure);
+  border-radius: 6px;
+  padding: 1mm 2mm;
+  background-color: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.frame-enonce { padding-bottom: 0.6mm; border-bottom: 1px dashed var(--bordure); flex-shrink: 0; }
+.frame-body { position: relative; flex: 1; padding-top: 0.6mm; overflow: hidden; }
+.student-ruled-lines {
+  position: absolute;
+  inset: 2px 0 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  pointer-events: none;
+}
+.student-ruled-lines span { display: block; width: 100%; border-bottom: 1px dotted #cbd5e1; height: 1px; }
+.frame-corrige-text { position: relative; z-index: 1; font-size: 9.2pt; line-height: 1.3; }
+.frame-corrige-text > * + * { margin-top: 0.5mm !important; }
+
+/* ================= CORRIGÉ ================= */
+.corrige, .corrige math { color: var(--corrige-couleur) !important; }
+/* Réponses dans les zones à compléter : masquées sans changer la mise en page */
+.corrige { font-weight: 600; opacity: 0; visibility: hidden; }
+.corrige-svg { opacity: 0; visibility: hidden; }
+body.show-corrige .corrige, body.show-corrige .corrige-svg,
+.page.is-corrige .corrige, .page.is-corrige .corrige-svg,
+.page[data-mode="cours"] .corrige, .page[data-mode="cours"] .corrige-svg { opacity: 1; visibility: visible; }
+.page.is-eleve .corrige, .page.is-eleve .corrige-svg { opacity: 0 !important; visibility: hidden !important; }
+body.show-corrige .student-ruled-lines, .page.is-corrige .student-ruled-lines { opacity: 0; visibility: hidden; }
+.page.is-eleve .student-ruled-lines { opacity: 1 !important; visibility: visible !important; }
+
+/* Texte propre à une version (titres « Exercices… » / « Corrigés des exercices… ») */
+.si-corrige { display: none; }
+body.show-corrige .si-corrige, .page.is-corrige .si-corrige { display: inline; }
+body.show-corrige .si-eleve, .page.is-corrige .si-eleve { display: none; }
+.page.is-eleve .si-corrige { display: none !important; }
+.page.is-eleve .si-eleve { display: inline !important; }
+
+/* Corrigé d'exercice (mode exos) : retiré de la version élève, filet noir + « Corrigé : » en rouge */
+.corrige-bloc { display: none; }
+body.show-corrige .corrige-bloc, .page.is-corrige .corrige-bloc { display: block; }
+.page.is-eleve .corrige-bloc { display: none !important; }
+.corrige-bloc {
+  border-top: 0.8pt solid #111827;
+  margin-top: 1.6mm !important;
+  padding-top: 1.2mm;
+  font-size: 9pt;
+  line-height: 1.35;
+}
+.corrige-bloc::before { content: "Corrigé : "; color: #c00000; font-weight: 700; }
+.corrige-bloc > p:first-child { display: inline; }
+.corrige-bloc > * + * { margin-top: 0.8mm !important; }
+.corrige-bloc .corrige { opacity: 1; visibility: visible; }
+
+/* Propriété rappelée au corrigé : cadre rouge, marge 1 mm, 8 pt, texte en couleur habituelle */
+.propriete-corrige {
+  border: 0.6pt solid #c00000;
+  padding: 1mm;
+  margin: 0.8mm 0;
+  font-size: 8pt;
+  line-height: 1.3;
+  width: fit-content;
+  max-width: 100%;
+}
+.propriete-corrige, .propriete-corrige p, .propriete-corrige math { color: var(--texte) !important; font-weight: 400; }
+
+/* Rappel à droite des lignes où il sert, relié par une flèche arrondie */
+.avec-rappel { display: grid; grid-template-columns: minmax(0, 1fr) fit-content(42%); column-gap: 7mm; align-items: center; }
+.avec-rappel > .propriete-corrige { position: relative; margin: 0; }
+.avec-rappel > .propriete-corrige::before {
+  content: "";
+  position: absolute;
+  left: -6mm;
+  top: 50%;
+  width: 5.2mm;
+  height: 3.2mm;
+  border-left: 0.8pt solid #c00000;
+  border-bottom: 0.8pt solid #c00000;
+  border-radius: 0 0 0 3.2mm;
+  transform: translateY(-100%);
+}
+.avec-rappel > .propriete-corrige::after {
+  content: "";
+  position: absolute;
+  left: -6.95mm;
+  top: calc(50% - 3.5mm);
+  border: 1mm solid transparent;
+  border-bottom: 1.6mm solid #c00000;
+  border-top: 0;
+}
+
+/* ================= TABLEAUX (markdown) ================= */
+.tableau table { border-collapse: collapse; margin: 0.6mm auto; }
+.tableau th, .tableau td { border: 0.8px solid #374151; padding: 0.6mm 2.4mm; text-align: center; font-weight: 400; }
+.tableau thead th { background: var(--accent-fond); }
+.tableau tbody td:first-child { background: var(--accent-fond); }
+.tableau.gauche table { margin-left: 0; }
+
+/* ================= TABLEUR ET PYTHON (comme le DS de suites) =================
+   <table class="tableur"><tr><td></td><th>A</th></tr><tr><td>1</td><td>5</td></tr>…</table>
+   <pre class="py"><span class="kw">def</span> <span class="fn">terme</span>(n): …</pre>
+   <span class="case"></span> case à cocher */
+table.tableur { border-collapse: collapse; line-height: 1.25; margin: 0.6mm auto; }
+.tableur td, .tableur th { border: 0.5pt solid #374151; padding: 0.2mm 1.8mm; text-align: right; min-width: 7mm; font-weight: 400; }
+.tableur tr > :first-child, .tableur tr:first-child > * { background: #e9edef; text-align: center; }
+.tableur td.vide { background: #fff; }
+.tableur .formule { font-family: "DejaVu Sans Mono", ui-monospace, Menlo, monospace; font-size: 0.88em; }
+pre.py { margin: 1mm 0; font-size: 9pt; line-height: 1.35; background: #f2f3f4; padding: 0.8mm 2.5mm; white-space: pre; border-radius: 1mm; }
+.py .kw { color: #13852c; font-weight: 700; } .py .fn { color: #153db5; } .py .cm { color: #6b7280; font-style: italic; }
+.case { display: inline-block; width: 2.7mm; height: 2.7mm; border: 0.6pt solid #000; margin-right: 1mm; vertical-align: -0.3mm; }
+
+/* ================= FIGURES SVG ================= */
+.fig-wrap { display: flex; justify-content: center; align-items: center; gap: 3mm; }
+.fig-wrap svg { display: block; height: auto; }
+/* Figures à manipuler : classe .animee (figure), .trace (programme pas à pas) ou .convertisseur (saisie).
+   scripts-cours-qmd.html y ajoute seul le repère « interactif » (coin haut droit ;
+   coin gauche avec la classe .repere-gauche, au-dessus de la figure avec .repere-haut). Les poignées .prise clignotent jusqu'au
+   premier déplacement. Rien de tout cela n'est imprimé. */
+.animee { position: relative; }
+.animee svg text { pointer-events: none; user-select: none; -webkit-user-select: none; }
+.repere-interactif { display: inline-flex; align-items: center; gap: 0.8mm; padding: 0.5mm 1.5mm 0.5mm 1.1mm; border-radius: 3mm; background: #1e3a8a; color: #fff; font: 600 9px/1.2 "Source Sans 3", system-ui, sans-serif; white-space: nowrap; }
+.repere-interactif svg { display: block; margin: 0 !important; width: 10px; height: 10px; }
+.animee > .repere-interactif { position: absolute; top: 0; right: 0; z-index: 2; pointer-events: none; }
+.animee.repere-gauche > .repere-interactif { right: auto; left: 0; } .animee.repere-haut > .repere-interactif { top: -4mm; }
+@keyframes appel-prise { 50% { fill-opacity: 0.45; } }
+.prise { animation: appel-prise 1.6s ease-in-out infinite; }
+.utilisee .prise { animation: none; }
+@media (prefers-reduced-motion: reduce) { .prise { animation: none; } }
+@media print { .repere-interactif { display: none !important; } }
+.legende { font-size: 10.4px; color: #374151; text-align: center; }
+
+svg .grille line { stroke: #dbe3ee; stroke-width: 0.18; }
+svg .axes line { stroke: #374151; stroke-width: 0.22; }
+svg .axes polygon { fill: #374151; }
+svg text { fill: var(--texte); }
+svg .courbe { fill: none; stroke: var(--courbe); stroke-width: 0.45; }
+svg .courbe.c2 { stroke: var(--courbe2); }
+svg .courbe.c3 { stroke: var(--courbe3); }
+svg .courbe.c4 { stroke: var(--courbe4); }
+svg .secante { stroke: var(--prop); stroke-width: 0.35; stroke-dasharray: 1.6 1; fill: none; }
+svg .tir { stroke: #374151; stroke-width: 0.22; stroke-dasharray: 1 0.8; fill: none; }
+svg .delta { stroke: var(--courbe3); stroke-width: 0.35; fill: none; }
+svg .pt { fill: var(--texte); }
+svg .pt-rouge { fill: var(--prop); }
+svg text.lab-c1 { fill: var(--courbe); }
+svg text.lab-c2 { fill: var(--courbe2); }
+svg text.lab-c3 { fill: var(--courbe3); }
+svg text.lab-c4 { fill: var(--courbe4); }
+svg text.lab-rouge { fill: var(--prop); }
+svg text.lab-vert { fill: var(--courbe3); }
+svg .cadre rect, svg .cadre line { fill: none; stroke: #374151; stroke-width: 0.2; }
+svg .fl { stroke: var(--texte); stroke-width: 0.3; fill: none; }
+svg .fleches polygon { fill: var(--texte); }
+svg .fond-blanc { fill: #ffffff; }
+/* cercle trigonométrique */
+svg .cercle-trigo { fill: none; stroke: var(--texte); stroke-width: 0.35; }
+svg .rayon { stroke: var(--texte); stroke-width: 0.25; }
+svg .rayon.c1 { stroke: var(--courbe); } svg .rayon.c2 { stroke: var(--courbe2); } svg .rayon.c3 { stroke: var(--courbe3); }
+svg .arc-angle { fill: none; stroke: var(--prop); stroke-width: 0.3; }
+svg .arc-angle-pointe { fill: var(--prop); }
+svg .arc-cercle { fill: none; stroke: var(--courbe3); stroke-width: 0.9; stroke-linecap: round; }
+svg .pointe { fill: var(--texte); }
+svg .droite-reels { stroke: #374151; stroke-width: 0.3; }
+svg .branche { stroke: #374151; stroke-width: 0.3; }
+svg .trait-frac { stroke: currentColor; stroke-width: 0.17; }
+svg g.lab-c1, svg g.lab-c1 text { fill: var(--courbe); color: var(--courbe); }
+svg g.lab-c2, svg g.lab-c2 text { fill: var(--courbe2); color: var(--courbe2); }
+svg g.lab-c3, svg g.lab-c3 text { fill: var(--courbe3); color: var(--courbe3); }
+svg g.lab-c4, svg g.lab-c4 text { fill: var(--courbe4); color: var(--courbe4); }
+svg g.lab-rouge, svg g.lab-rouge text { fill: var(--prop); color: var(--prop); }
+svg g.lab-gris, svg g.lab-gris text, svg text.lab-gris { fill: #4b5563; color: #4b5563; }
+svg .pt-c1 { fill: var(--courbe); } svg .pt-c2 { fill: var(--courbe2); } svg .pt-c3 { fill: var(--courbe3); } svg .pt-c4 { fill: var(--courbe4); }
+svg g.corrige-svg, svg g.corrige-svg text { fill: var(--corrige-couleur); color: var(--corrige-couleur); }
+svg .corrige-svg text, svg text.corrige-svg, svg .corrige-svg circle, svg .corrige-svg polygon { fill: var(--corrige-couleur); }
+svg .corrige-svg line, svg .corrige-svg polyline, svg line.corrige-svg, svg polyline.corrige-svg { stroke: var(--corrige-couleur); }
+svg .corrige-svg .fond-blanc { fill: #ffffff; }
+
+/* ================= BOUTONS FLOTTANTS ================= */
+#fab-container {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 9px;
+}
+.fab-row { display: flex; gap: 9px; }
+.fab-btn {
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 9999px;
+  border: none;
+  background-color: var(--fab-bg);
+  color: var(--fab-texte);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+.fab-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.34); }
+.fab-btn:active { transform: scale(0.96); }
+.fab-btn.is-active { background-color: #14532d; }
+#pdf-menu {
+  width: 250px;
+  background-color: var(--fab-bg);
+  color: var(--fab-texte);
+  border-radius: 13px;
+  padding: 9px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transform-origin: bottom right;
+  opacity: 0;
+  transform: translateY(8px) scale(0.96);
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+#pdf-menu.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+.fab-menu-title {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.72;
+  padding: 2px 6px 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  margin-bottom: 2px;
+}
+.fab-action {
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  padding: 8.5px 10px;
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--fab-texte);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.14s ease;
+}
+.fab-action:hover { background: rgba(255, 255, 255, 0.18); }
+.fab-action small { display: block; font-weight: 400; opacity: 0.7; font-size: 11px; }
+#print-combined-container { display: none; }
+
+/* ================= PANNEAU « CODE » (source .qmd) ================= */
+#panneau-code {
+  width: min(1000px, 94vw);
+  height: 88vh;
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  overflow: hidden;
+  color: #1e293b;
+  background: #ffffff;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.4);
+}
+#panneau-code[open] { display: flex; flex-direction: column; }
+#panneau-code::backdrop { background: rgba(15, 23, 42, 0.55); }
+.code-tete { display: flex; align-items: center; gap: 7px; padding: 8px 10px; background: var(--fab-bg); color: var(--fab-texte); font-size: 13px; }
+.code-nom { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+.code-tete button { height: 32px; padding: 0 11px; border: none; border-radius: 7px; background: rgba(255, 255, 255, 0.14); color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.code-tete button:hover { background: rgba(255, 255, 255, 0.26); }
+#panneau-code pre { flex: 1; min-height: 0; margin: 0; padding: 12px 14px; overflow: auto; background: #f8fafc; border: none; }
+#panneau-code code { font-family: "DejaVu Sans Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; background: none; padding: 0; color: inherit; }
+#panneau-code .code-com { color: #15803d; }
+#panneau-code .code-bloc { color: #1d4ed8; font-weight: 600; }
+
+/* ================= TÉLÉPHONE ================= */
+@media screen and (max-width: 840px) {
+  .viewer-wrapper { padding: 8px 6px 96px; overflow-x: visible; }
+  .page, .page.flux {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    padding: 12px 11px;
+    overflow: visible;
+    border-radius: 6px;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .petit-entete { font-size: 11px; }
+  .titre-cours { width: 100%; }
+  .titre-doc { white-space: normal; font-size: 19px; }
+  .rangee, .rangee.fig-droite, .rangee.fig-gauche, .rangee.trois, .cols { grid-template-columns: minmax(0, 1fr); }
+  .lignes > p { flex-wrap: wrap; }
+  .page h2.partie { font-size: 19px; }
+  .page h3.sous-partie { font-size: 16.5px; }
+  .remarque, .attention, .legende, .rappel { font-size: 13.5px; }
+  .blank-slot { min-height: 9mm; }
+  .write-frame { height: auto !important; min-height: 26mm; }
+  .frame-corrige-text, .corrige-bloc { font-size: 14px; }
+  .propriete-corrige { font-size: 12.5px; }
+  .avec-rappel { grid-template-columns: minmax(0, 1fr); row-gap: 1.5mm; }
+  .avec-rappel > .propriete-corrige::before, .avec-rappel > .propriete-corrige::after { display: none; }
+  .fig-wrap { flex-wrap: wrap; }
+  .fig-wrap svg { max-width: 100%; }
+  #fab-container { right: 8px; bottom: 10px; }
+  .fab-row { gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .fab-btn { height: 42px; padding: 0 11px; font-size: 12px; }
+}
+
+/* ================= IMPRESSION A4 ================= */
+@page { size: A4 portrait; margin: 0; }
+/* Texte continu : marges haute et basse sur chaque feuille imprimée */
+@page flux { size: A4 portrait; margin: 9mm 0 10mm; }
+
+@media print {
+  :root { --bg-app: #ffffff !important; --bg-page: #ffffff !important; }
+  html, body {
+    width: 210mm;
+    height: auto;
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  #fab-container, #pdf-menu, #panneau-code { display: none !important; }
+  .viewer-wrapper {
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+    display: block !important;
+    overflow: visible !important;
+  }
+  body.printing-combined .viewer-wrapper { display: none !important; }
+  body.printing-combined #print-combined-container { display: block !important; }
+  .page {
+    width: 210mm !important;
+    min-width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+  }
+  .page.flux {
+    page: flux;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  .page + .page { break-before: page; page-break-before: always; }
+  .bloc, .exo-block, .write-frame, .fig-wrap, .avec-rappel, .propriete-corrige, tr { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+}
+
+/* ================= POLICES : comme les .typ, replis système ================= */
+html, body, .page, button {
+  font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+code, pre, kbd, samp {
+  font-family: "DejaVu Sans Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 1em;
+}
+pre code, pre { font-size: 0.9em; }
+math { font-family: "Maths Schola", math; font-size: 1.08em; }
+/* v italique pointu (Libertinus Serif italique), pour ne pas le confondre avec le u :
+   le script de fin (scripts-cours-qmd.html) pose la classe .v-pointu sur les <mi>v</mi> et les 𝑣 des figures */
+math .v-pointu, svg .v-pointu { font-family: "V pointu", "Maths Schola", math; font-style: italic; }
+</style>
+<script>
+/* =====================================================================
+   polices — mêmes polices que les modèles Typst :
+     texte  Source Sans 3     code  DejaVu Sans Mono
+     maths  TeX Gyre Schola Math (α de Garamond-Math, 𝒮 de STIX Two Math,
+            v italique pointu de Libertinus Serif, agrandi à 107 % : même hauteur d'x que Schola)
+   Ordre : police installée ; sinon dossier Font/ à côté du .html ou dans un
+   dossier parent (jusqu'à 3 niveaux : un seul Font/ à la racine du site web) ;
+   sinon police habituelle du navigateur. Déclaration par script : Quarto
+   (embed-resources) n'intègre pas les polices et l'absence du dossier ne gêne rien.
+   ===================================================================== */
+(function () {
+  "use strict";
+  const dossiers = ["Font/", "../Font/", "../../Font/", "../../../Font/"];
+  const faces = [
+    ["Source Sans 3", "Source Sans 3", "SourceSans3-Regular", "SourceSans3-Regular", 400, "normal"],
+    ["Source Sans 3", "Source Sans 3 Italic", "SourceSans3-It", "SourceSans3-RegularIt", 400, "italic"],
+    ["Source Sans 3", "Source Sans 3 Semibold", "SourceSans3-Semibold", "SourceSans3-Semibold", 600, "normal"],
+    ["Source Sans 3", "Source Sans 3 Semibold Italic", "SourceSans3-SemiboldIt", "SourceSans3-SemiboldIt", 600, "italic"],
+    ["Source Sans 3", "Source Sans 3 Bold", "SourceSans3-Bold", "SourceSans3-Bold", 700, "normal"],
+    ["Source Sans 3", "Source Sans 3 Bold Italic", "SourceSans3-BoldIt", "SourceSans3-BoldIt", 700, "italic"],
+    ["Maths Schola", "TeX Gyre Schola Math", "TeXGyreScholaMath-Regular", "texgyreschola-math", 400, "normal"],
+    ["Maths Schola", "Garamond-Math", "Garamond-Math", "Garamond-Math", 400, "normal", "unicode-range: U+03B1, U+1D6FC; size-adjust: 115%;"],
+    ["Maths Schola", "STIX Two Math", "STIXTwoMath-Regular", "STIXTwoMath-Regular", 400, "normal", "unicode-range: U+1D4AE;"],
+    ["V pointu", "Libertinus Serif Italic", "LibertinusSerif-Italic", "LibertinusSerif-Italic", 400, "italic", "size-adjust: 107%;"],
+    ["DejaVu Sans Mono", "DejaVu Sans Mono", "DejaVuSansMono", "DejaVuSansMono", 400, "normal"]
+  ];
+  const css = faces.map(function (f) {
+    const urls = dossiers.map(function (d) {
+      const u = d + f[3];
+      return 'url("' + u + '.woff2") format("woff2"), url("' + u + '.otf") format("opentype"), url("' + u + '.ttf") format("truetype")';
+    }).join(", ");
+    return '@font-face { font-family: "' + f[0] + '"; ' +
+      'src: local("' + f[1] + '"), local("' + f[2] + '"), ' + urls + "; " +
+      "font-weight: " + f[4] + "; font-style: " + f[5] + "; font-display: swap;" + (f[6] ? " " + f[6] : "") + " }";
+  }).join("\n");
+  const style = document.createElement("style");
+  style.id = "polices-projet";
+  style.textContent = css;
+  document.head.appendChild(style);
+})();
+</script>

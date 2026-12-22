@@ -1,0 +1,348 @@
+---
+# =====================================================================
+# 1STI2D — Chapitre 3 : Trigonométrie (spécialité physique-chimie et mathématiques)
+# SYNTHÈSE (2 pages A4) : 1. l'essentiel du cours ; 2. cercle trigonométrique complet.
+# Version Quarto de 1STI_Ch03_Trigo_Synthese.typ, avec figures à manipuler :
+#   radian (M se déplace), angles opposés et supplémentaires (t se déplace),
+#   convertisseur degrés / radians, cercle complet (un angle à la fois, ou tous).
+# À l'impression : figures dans leur position de référence, cercle complet.
+#
+# Style, polices et scripts : préambule commun des cours en Quarto
+#   communs/preamble-cours-qmd.html  (en-tête)   communs/scripts-cours-qmd.html (fin)
+#   communs/source-qmd.lua (bouton « Code »)
+#
+# Compilation, depuis la racine du projet :
+#   quarto render 1STI/Cours/1STI_Ch03_Trigo_SPE/1STI_Ch03_Trigo_Synthese.qmd
+# Dans VS Code : Cmd+Maj+K une fois, puis chaque Cmd+S recompile.
+#
+# Formules essentielles : [$…$]{.fcle} (fond orange clair, cadre rouge arrondi).
+# =====================================================================
+pagetitle: "1STI_Ch03_Trigo_Synthese"
+lang: fr
+format:
+  html:
+    minimal: true
+    embed-resources: true
+    html-math-method: mathml
+    section-divs: false
+    anchor-sections: false
+    include-in-header:
+      - file: ../../../communs/preamble-cours-qmd.html
+      # ---------- FIGURES ANIMÉES : poignées, boutons et valeurs, masqués à l'impression ----------
+      - text: |
+          <style>.animee svg { display: block; margin: 0 auto; max-width: 100%; height: auto; } .commandes { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1mm 1.6mm; font-size: 11px; } .commandes button { height: 5.4mm; padding: 0 1.8mm; border: 1px solid var(--bordure); border-radius: 1.4mm; background: #fff; color: #1e3a8a; font: 10.5px/1 "Source Sans 3", system-ui, sans-serif; cursor: pointer; } .commandes button.choisi { background: #1e3a8a; color: #fff; } .commandes button i { font-family: "Maths Schola", math, serif; font-style: normal; } .commandes label { display: inline-flex; align-items: center; gap: 1mm; cursor: pointer; } .commandes input[type=checkbox] { margin: 0; accent-color: #1e3a8a; } .lecture { width: 0; min-width: 100%; text-align: center; font-size: 11px; line-height: 1.5; } @media screen and (max-width: 840px) { .page .tableau { overflow-x: auto; } } .lecture.deux { height: 13.5mm; } .lecture.une { height: 8mm; } .lecture.deux-b { height: 11.5mm; } .lecture .ecart { display: inline-block; width: 3mm; } .lecture.une .ecart { width: 7mm; } .el { pointer-events: none; } @media screen { svg.un .gris { display: none; } } svg .valeur text { paint-order: stroke; stroke: #fff; stroke-width: 0.8; } .prise { fill: var(--courbe2); fill-opacity: 0.16; stroke: none; cursor: grab; touch-action: none; } .prise:active { cursor: grabbing; } @media screen { .animee svg { margin-bottom: -2.5mm; } #fig-enroul { margin-bottom: 1.5mm; } #fig-remarquables, #fig-associes { margin: -2.5mm auto -4mm; } svg.un .el:not(.vu), svg:not(.un) .hors-ne:not(.vu), svg.secret .valeur, svg.sans-angles .etiquette { display: none; } } @media print { .commandes, .lecture, .prise, .mobile { display: none !important; } .hors-ne { display: none; } } </style>
+      # ---------- Formules essentielles, tableau, cercle complet ----------
+      - text: |
+          <style>.fcle { display: inline-block; background: #FFD59E; border: 0.8pt solid #c00000; border-radius: 4px; padding: 0.6mm 2mm; white-space: nowrap; -webkit-print-color-adjust: exact; print-color-adjust: exact; } .page .bloc { line-height: 1.45; margin-bottom: 2.7mm; } .commandes select { height: 5.4mm; border: 1px solid var(--bordure); border-radius: 1.4mm; background: #fff; color: #1e3a8a; font: 11px "Source Sans 3", system-ui, sans-serif; } #ra-texte { height: 15mm; line-height: 2.45; } #fig-radian { margin: -2mm auto -1mm; } .titre-cours + .rangee { margin-top: 3mm; } .lecture { height: 8.5mm; } .page .tableau td, .page .tableau th { padding: 0.6mm 2mm; } .formules p { display: flex; margin: 0; flex-wrap: wrap; justify-content: center; gap: 2mm 6mm; } .formules { margin: 1.8mm 0; } .grand { font-size: 13px !important; gap: 1mm 6mm !important; } .lecture.grand { font-size: 17px !important; height: 14mm; margin-top: 2mm; } .lecture.grand .ecart { width: 14mm; } @media screen and (max-width: 840px) { .lecture.grand .ecart { width: 5mm; } .page .lecture.grand { font-size: 15px !important; height: auto; min-height: 14mm; } } .commandes.grand { margin-top: 3mm; } .commandes.convertisseur { justify-content: flex-start; font-size: 12.5px; } .convertisseur .repere-interactif { margin-left: auto; } .titre-cours + .rangee .animee > .repere-interactif { top: -2.8mm; } .convertisseur input { width: 17mm; font: inherit; padding: 0.4mm 1mm; border: 1px solid var(--bordure); border-radius: 1mm; } .cercle-complet { margin-top: 20mm; } @media print { .cercle-complet { margin-top: 32mm; } } @media screen and (max-width: 840px) { .cercle-complet { margin-top: 2mm; } } </style>
+    include-after-body:
+      - file: ../../../communs/scripts-cours-qmd.html
+    # ---------- Bouton « Code » : affiche ce fichier .qmd dans la page ----------
+    filters:
+      - ../../../communs/source-qmd.lua
+---
+
+<!-- ===================================================================== -->
+<!-- SYNTHÈSE — PAGE 1 : l'essentiel                                        -->
+<!-- ===================================================================== -->
+
+::::::::: {.page mode="cours" pdf="1STI_Ch03_Trigo_Synthese"}
+
+<div class="petit-entete"><span>Première STI2D — Chapitre 3</span><span>Trigonométrie</span></div>
+
+<div class="titre-cours"><div class="niveau"><span>Première STI2D — Spécialité PC-Maths</span><span>Chapitre 3</span></div><div class="titre">Trigonométrie — Synthèse</div></div>
+
+:::::: {.rangee .fig-droite}
+
+::::: {.pile}
+
+<!-- SYNTHÈSE — Cercle trigonométrique -->
+::: {.bloc .definition suffixe="(cercle trigonométrique)"}
+Le **cercle trigonométrique** est le cercle de centre $O$, de **rayon** $1$, orienté dans le **sens direct** (sens antihoraire).
+:::
+
+<!-- SYNTHÈSE — Mesure en radians -->
+::: {.bloc .definition suffixe="(mesure en radians)"}
+Soit $M$ un point du cercle trigonométrique. La mesure en radians de l'angle orienté $\big(\overrightarrow{OI},\,\overrightarrow{OM}\big)$ est la longueur algébrique de l'arc parcouru de $I$ à $M$ : positive dans le sens direct, négative dans le sens horaire. Sur le schéma, $t = \ell$ car $OI = 1$.
+:::
+
+:::::
+
+<!-- SYNTHÈSE — Figure : radian -->
+::: {.fig-wrap}
+```{=html}
+<div class="animee">
+<!--SVG:s-radian--><svg id="fig-radian" viewBox="-22.00 -22.00 44.00 44.00" style="width:44.00mm" role="img" aria-label="Mesure en radians de l'angle orienté (OI, OM)"><circle cx="0" cy="0" r="14.00" class="cercle-trigo"/><line x1="0" y1="0" x2="14" y2="0" class="rayon"/><line data-k="rayon" class="rayon" x1="0" y1="0" x2="0" y2="0"/><path data-k="angle" class="arc-angle" d=""/><polygon data-k="pointe" class="arc-angle-pointe" points="0,0"/><path data-k="arc" class="arc-cercle" style="stroke:var(--courbe2)" d=""/><circle data-k="prise" class="prise" cx="0" cy="0" r="3.4"/><circle data-k="m" class="pt" cx="0" cy="0" r="0.8" pointer-events="none"/><text data-k="t-m" x="0" y="0" font-size="2.8" text-anchor="middle" font-family="'Maths Schola', math, serif" class="">𝑀</text><text data-k="t-l" x="0" y="0" font-size="3" text-anchor="middle" font-family="'Maths Schola', math, serif" class="lab-rouge">ℓ</text><text data-k="t-t" x="0" y="0" font-size="2.7" text-anchor="middle" font-family="'Maths Schola', math, serif" class="lab-rouge">𝑡</text><text data-k="t-1" x="8" y="0" font-size="2.7" text-anchor="middle" font-family="'Maths Schola', math, serif" class="">1</text><text x="-1" y="3" font-size="2.8" text-anchor="end" font-family="'Maths Schola', math, serif">𝑂</text><text x="15" y="3" font-size="2.8" font-family="'Maths Schola', math, serif">𝐼</text><circle cx="14" cy="0" r="0.55" class="pt" pointer-events="none"/></svg><!--/SVG-->
+<div class="commandes"><select id="ra-choix" aria-label="Angle remarquable"><option value="">…</option><option value="-330">−11π/6</option><option value="-315">−7π/4</option><option value="-300">−5π/3</option><option value="-270">−3π/2</option><option value="-240">−4π/3</option><option value="-225">−5π/4</option><option value="-210">−7π/6</option><option value="-180">−π</option><option value="-150">−5π/6</option><option value="-135">−3π/4</option><option value="-120">−2π/3</option><option value="-90">−π/2</option><option value="-60">−π/3</option><option value="-45">−π/4</option><option value="-30">−π/6</option><option value="0">0</option><option value="30">π/6</option><option value="45">π/4</option><option value="60">π/3</option><option value="90">π/2</option><option value="120">2π/3</option><option value="135">3π/4</option><option value="150">5π/6</option><option value="180">π</option><option value="210">7π/6</option><option value="225">5π/4</option><option value="240">4π/3</option><option value="270">3π/2</option><option value="300">5π/3</option><option value="315">7π/4</option><option value="330">11π/6</option></select><button type="button" id="ra-moins">− 1 tour</button><button type="button" id="ra-plus">+ 1 tour</button></div>
+<div class="lecture" id="ra-texte"></div>
+</div>
+```
+:::
+
+::::::
+
+:::::: {.rangee}
+
+<!-- SYNTHÈSE — Point image et mesure principale -->
+::: {.bloc .propriete suffixe="(point image)"}
+Deux réels $t$ et $t'$ ont le **même point image** si et seulement si [$t' = t + 2k\pi$]{.fcle} avec [$k \in \mathbb{Z}$.]{style="white-space: nowrap"}
+
+La **mesure principale** est l'unique mesure de l'intervalle [$]-\pi\,;\,\pi]$.]{style="white-space: nowrap"}
+:::
+
+<!-- SYNTHÈSE — Radians, degrés et longueur d'arc -->
+::: {.bloc .propriete suffixe="(radians, degrés, longueur d'arc)"}
+$\pi$ radians $= 180°$, donc $r = \dfrac{d\pi}{180}$ et $d = \dfrac{180\,r}{\pi}$.
+
+La longueur d'un arc de rayon $r$ et d'angle $t$ (en radians) est [$\ell = r\,t$]{.fcle}.
+
+```{=html}
+<div class="commandes convertisseur"><b>Convertir :</b><label><input type="number" id="cv-degres" value="75" step="15" aria-label="Angle en degrés">°</label><span id="cv-texte"></span></div>
+```
+:::
+
+::::::
+
+<!-- SYNTHÈSE — Cosinus et sinus, périodicité -->
+::: {.bloc .propriete suffixe="(cosinus et sinus)"}
+Le **cosinus de $t$ est l'abscisse** du point image de $t$. Le **sinus en est l'ordonnée**. Pour tout réel $t$ :
+
+:::: {.formules}
+[$-1 \leqslant \cos(t) \leqslant 1$]{.fcle} [$-1 \leqslant \sin(t) \leqslant 1$]{.fcle} [$\cos^2(t) + \sin^2(t) = 1$]{.fcle}
+::::
+
+**Périodicité.** Ajouter un nombre entier de tours conserve le cosinus et le sinus ; pour tout $k \in \mathbb{Z}$ :
+
+:::: {.formules}
+[$\cos(t + 2k\pi) = \cos(t)$]{.fcle} [$\sin(t + 2k\pi) = \sin(t)$]{.fcle}
+::::
+:::
+
+<!-- SYNTHÈSE — Valeurs remarquables -->
+::: {.bloc .propriete suffixe="(valeurs remarquables)"}
+:::: {.tableau}
+| $t$ (rad) | $0$ | $\dfrac{\pi}{6}$ | $\dfrac{\pi}{4}$ | $\dfrac{\pi}{3}$ | $\dfrac{\pi}{2}$ |
+|:--:|:--:|:--:|:--:|:--:|:--:|
+| $\cos(t)$ | $1$ | $\dfrac{\sqrt{3}}{2}$ | $\dfrac{\sqrt{2}}{2}$ | $\dfrac{1}{2}$ | $0$ |
+| $\sin(t)$ | $0$ | $\dfrac{1}{2}$ | $\dfrac{\sqrt{2}}{2}$ | $\dfrac{\sqrt{3}}{2}$ | $1$ |
+| degrés | $0°$ | $30°$ | $45°$ | $60°$ | $90°$ |
+::::
+:::
+
+<!-- SYNTHÈSE — Angles associés -->
+:::::: {.rangee}
+
+<!-- SYNTHÈSE — Angles opposés -->
+::: {.bloc .propriete suffixe="(angles opposés)"}
+:::: {.formules}
+[$\cos(-t) = \cos(t)$]{.fcle}
+::::
+
+```{=html}
+<div class="animee">
+<!--SVG:s-opposes--><svg id="fig-opposes" viewBox="-29.00 -26.00 58.00 52.00" style="width:58.00mm" role="img" aria-label="Angles opposés"><g class="axes"><line x1="-23.00" y1="0" x2="23.00" y2="0"/><polygon points="23.00,-1 25.20,0 23.00,1"/><line x1="0" y1="23.00" x2="0" y2="-23.00"/><polygon points="-1,-23.00 0,-25.20 1,-23.00"/></g><circle cx="0" cy="0" r="19.00" class="cercle-trigo"/><line data-k="r1" class="" x1="0" y1="0" x2="0" y2="0" style="stroke:var(--courbe3);stroke-width:0.4"/><line data-k="r2" class="" x1="0" y1="0" x2="0" y2="0" style="stroke:var(--courbe3);stroke-width:0.4"/><line data-k="trait" class="" x1="0" y1="0" x2="0" y2="0" style="stroke:var(--courbe3);stroke-width:0.4;stroke-dasharray:1.2 0.9"/><text x="-1.0" y="3.20" font-size="2.80" text-anchor="end" font-family="'Maths Schola', math, serif">𝑂</text><text x="19.80" y="3.40" font-size="2.80" text-anchor="start" font-family="'Maths Schola', math, serif">𝐼</text><text x="1.0" y="-20.00" font-size="2.80" text-anchor="start" font-family="'Maths Schola', math, serif">𝐽</text><circle cx="19.00" cy="0" r="0.55" class="pt"/><circle cx="0" cy="-19.00" r="0.55" class="pt"/><circle data-k="prise" class="prise" cx="0" cy="0" r="3.4"/><circle data-k="m1" style="fill:var(--courbe3)" cx="0" cy="0" r="0.8" pointer-events="none"/><circle data-k="m2" style="fill:var(--courbe3)" cx="0" cy="0" r="0.8" pointer-events="none"/><circle data-k="pied" style="fill:var(--courbe3)" cx="0" cy="0" r="0.8" pointer-events="none"/><text data-k="t-1" x="0" y="0" font-size="2.8" text-anchor="middle" font-family="'Maths Schola', math, serif" class="">𝑡</text><text data-k="t-2" x="0" y="0" font-size="2.8" text-anchor="middle" font-family="'Maths Schola', math, serif" class="">−𝑡</text><text data-k="t-v" x="0" y="0" font-size="2.6" text-anchor="start" font-family="'Maths Schola', math, serif" class="lab-vert">cos(𝑡)</text></svg><!--/SVG-->
+<div class="lecture" id="op-texte"></div>
+</div>
+```
+:::
+
+<!-- SYNTHÈSE — Angles supplémentaires -->
+::: {.bloc .propriete suffixe="(angles supplémentaires)"}
+:::: {.formules}
+[$\sin(\pi - t) = \sin(t)$]{.fcle}
+::::
+
+```{=html}
+<div class="animee">
+<!--SVG:s-supplementaires--><svg id="fig-supplementaires" viewBox="-29.00 -26.00 58.00 52.00" style="width:58.00mm" role="img" aria-label="Angles supplémentaires"><g class="axes"><line x1="-23.00" y1="0" x2="23.00" y2="0"/><polygon points="23.00,-1 25.20,0 23.00,1"/><line x1="0" y1="23.00" x2="0" y2="-23.00"/><polygon points="-1,-23.00 0,-25.20 1,-23.00"/></g><circle cx="0" cy="0" r="19.00" class="cercle-trigo"/><line data-k="r1" class="" x1="0" y1="0" x2="0" y2="0" style="stroke:var(--courbe2);stroke-width:0.4"/><line data-k="r2" class="" x1="0" y1="0" x2="0" y2="0" style="stroke:var(--courbe2);stroke-width:0.4"/><line data-k="trait" class="" x1="0" y1="0" x2="0" y2="0" style="stroke:var(--courbe2);stroke-width:0.4;stroke-dasharray:1.2 0.9"/><text x="-1.0" y="3.20" font-size="2.80" text-anchor="end" font-family="'Maths Schola', math, serif">𝑂</text><text x="19.80" y="3.40" font-size="2.80" text-anchor="start" font-family="'Maths Schola', math, serif">𝐼</text><text x="1.0" y="-20.00" font-size="2.80" text-anchor="start" font-family="'Maths Schola', math, serif">𝐽</text><circle cx="19.00" cy="0" r="0.55" class="pt"/><circle cx="0" cy="-19.00" r="0.55" class="pt"/><circle data-k="prise" class="prise" cx="0" cy="0" r="3.4"/><circle data-k="m1" style="fill:var(--courbe2)" cx="0" cy="0" r="0.8" pointer-events="none"/><circle data-k="m2" style="fill:var(--courbe2)" cx="0" cy="0" r="0.8" pointer-events="none"/><circle data-k="pied" style="fill:var(--courbe2)" cx="0" cy="0" r="0.8" pointer-events="none"/><text data-k="t-1" x="0" y="0" font-size="2.8" text-anchor="middle" font-family="'Maths Schola', math, serif" class="">𝑡</text><text data-k="t-2" x="0" y="0" font-size="2.8" text-anchor="middle" font-family="'Maths Schola', math, serif" class="">π − 𝑡</text><text data-k="t-v" x="0" y="0" font-size="2.6" text-anchor="start" font-family="'Maths Schola', math, serif" class="lab-rouge">sin(𝑡)</text></svg><!--/SVG-->
+<div class="lecture" id="su-texte"></div>
+</div>
+```
+:::
+
+::::::
+
+:::::::::
+
+<!-- ===================================================================== -->
+<!-- SYNTHÈSE — PAGE 2 : cercle trigonométrique complet                     -->
+<!-- ===================================================================== -->
+
+::::::::: {.page}
+
+<div class="petit-entete"><span>Première STI2D — Chapitre 3</span><span>Trigonométrie</span></div>
+
+<div class="titre-cours"><div class="niveau"><span>Première STI2D — Spécialité PC-Maths</span><span>Chapitre 3</span></div><div class="titre">Cercle trigonométrique complet</div></div>
+
+::: {.fig-wrap .cercle-complet}
+```{=html}
+<div class="animee">
+<!--SVG:s-complet--><svg id="fig-complet" class="un" viewBox="-76.00 -80.00 182.00 162.00" style="width:182.00mm" role="img" aria-label="Cercle trigonométrique et valeurs remarquables"><g class="axes"><line x1="-70.00" y1="0" x2="70.00" y2="0"/><polygon points="70.00,-1 72.20,0 70.00,1"/><line x1="0" y1="70.00" x2="0" y2="-70.00"/><polygon points="-1,-70.00 0,-72.20 1,-70.00"/></g><circle cx="0" cy="0" r="66.00" class="cercle-trigo"/><g class="mobile"><line data-k="v" class="tir" x1="0" y1="0" x2="0" y2="0"/><line data-k="h" class="tir" x1="0" y1="0" x2="0" y2="0"/><line data-k="cos" class="" x1="0" y1="0" x2="0" y2="0" style="stroke:var(--courbe3);stroke-width:1.35"/><line data-k="sin" class="" x1="0" y1="0" x2="0" y2="0" style="stroke:var(--courbe2);stroke-width:1.35"/><line data-k="rayon" class="rayon" x1="0" y1="0" x2="0" y2="0" style="stroke-width:0.52"/><circle data-k="prise" class="prise" cx="0" cy="0" r="5.4"/><circle data-k="m" class="pt" cx="0" cy="0" r="1.6500000000000001" pointer-events="none"/></g><path d="M -63.38 -62.43 A 2.60 2.60 0 1 0 -67.12 -63.79" class="fl"/><polygon points="-67.12,-63.79 -68.17,-64.90 -67.04,-65.31" class="pointe"/><text x="-64.68" y="-63.68" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">+</text><g class="el" data-d="30"><line x1="0" y1="0" x2="57.16" y2="-33.00" class="tir gris" style="stroke:#9ca3af"/><line x1="57.16" y1="-33.00" x2="57.16" y2="0" class="tir" style="stroke:var(--courbe3)"/><line x1="57.16" y1="-33.00" x2="0" y2="-33.00" class="tir" style="stroke:var(--courbe2)"/><circle cx="57.16" cy="-33.00" r="1.05" class="pt-c1"/><g class="etiquette"><g class=""><text x="63.61" y="-37.27" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">π</text><line x1="62.21" y1="-36.72" x2="65.01" y2="-36.72" class="trait-frac"/><text x="63.61" y="-32.94" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">6</text></g></g></g><g class="el" data-d="45"><line x1="0" y1="0" x2="46.67" y2="-46.67" class="tir gris" style="stroke:#9ca3af"/><line x1="46.67" y1="-46.67" x2="46.67" y2="0" class="tir" style="stroke:var(--courbe3)"/><line x1="46.67" y1="-46.67" x2="0" y2="-46.67" class="tir" style="stroke:var(--courbe2)"/><circle cx="46.67" cy="-46.67" r="1.05" class="pt-c2"/><g class="etiquette"><g class=""><text x="51.93" y="-52.48" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">π</text><line x1="50.53" y1="-51.93" x2="53.33" y2="-51.93" class="trait-frac"/><text x="51.93" y="-48.15" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">4</text></g></g></g><g class="el" data-d="60"><line x1="0" y1="0" x2="33.00" y2="-57.16" class="tir gris" style="stroke:#9ca3af"/><line x1="33.00" y1="-57.16" x2="33.00" y2="0" class="tir" style="stroke:var(--courbe3)"/><line x1="33.00" y1="-57.16" x2="0" y2="-57.16" class="tir" style="stroke:var(--courbe2)"/><circle cx="33.00" cy="-57.16" r="1.05" class="pt-c3"/><g class="etiquette"><g class=""><text x="36.72" y="-64.16" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">π</text><line x1="35.32" y1="-63.61" x2="38.12" y2="-63.61" class="trait-frac"/><text x="36.72" y="-59.82" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">3</text></g></g></g><g class="el" data-d="120"><line x1="0" y1="0" x2="-33.00" y2="-57.16" class="tir gris" style="stroke:#9ca3af"/><line x1="-33.00" y1="-57.16" x2="-33.00" y2="0" class="tir" style="stroke:var(--courbe3)"/><line x1="-33.00" y1="-57.16" x2="0" y2="-57.16" class="tir" style="stroke:var(--courbe2)"/><circle cx="-33.00" cy="-57.16" r="1.05" class="pt-c3"/><g class="etiquette"><g class=""><text x="-36.72" y="-64.16" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">2π</text><line x1="-39.22" y1="-63.61" x2="-34.22" y2="-63.61" class="trait-frac"/><text x="-36.72" y="-59.82" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">3</text></g></g></g><g class="el" data-d="135"><line x1="0" y1="0" x2="-46.67" y2="-46.67" class="tir gris" style="stroke:#9ca3af"/><line x1="-46.67" y1="-46.67" x2="-46.67" y2="0" class="tir" style="stroke:var(--courbe3)"/><line x1="-46.67" y1="-46.67" x2="0" y2="-46.67" class="tir" style="stroke:var(--courbe2)"/><circle cx="-46.67" cy="-46.67" r="1.05" class="pt-c2"/><g class="etiquette"><g class=""><text x="-51.93" y="-52.48" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">3π</text><line x1="-54.43" y1="-51.93" x2="-49.43" y2="-51.93" class="trait-frac"/><text x="-51.93" y="-48.15" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">4</text></g></g></g><g class="el" data-d="150"><line x1="0" y1="0" x2="-57.16" y2="-33.00" class="tir gris" style="stroke:#9ca3af"/><line x1="-57.16" y1="-33.00" x2="-57.16" y2="0" class="tir" style="stroke:var(--courbe3)"/><line x1="-57.16" y1="-33.00" x2="0" y2="-33.00" class="tir" style="stroke:var(--courbe2)"/><circle cx="-57.16" cy="-33.00" r="1.05" class="pt-c1"/><g class="etiquette"><g class=""><text x="-63.61" y="-37.27" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">5π</text><line x1="-66.11" y1="-36.72" x2="-61.11" y2="-36.72" class="trait-frac"/><text x="-63.61" y="-32.94" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">6</text></g></g></g><g class="el" data-d="-150"><line x1="0" y1="0" x2="-57.16" y2="33.00" class="tir gris" style="stroke:#9ca3af"/><line x1="-57.16" y1="33.00" x2="-57.16" y2="0" class="tir" style="stroke:var(--courbe3)"/><line x1="-57.16" y1="33.00" x2="0" y2="33.00" class="tir" style="stroke:var(--courbe2)"/><circle cx="-57.16" cy="33.00" r="1.05" class="pt-c1"/><g class="etiquette"><g class=""><text x="-70.83" y="37.95" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">−5π</text><line x1="-74.43" y1="38.50" x2="-67.23" y2="38.50" class="trait-frac"/><text x="-70.83" y="42.28" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">6</text></g><g class=""><text x="-62.03" y="37.95" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">7π</text><line x1="-64.53" y1="38.50" x2="-59.53" y2="38.50" class="trait-frac"/><text x="-62.03" y="42.28" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">6</text></g></g></g><g class="el" data-d="-135"><line x1="0" y1="0" x2="-46.67" y2="46.67" class="tir gris" style="stroke:#9ca3af"/><line x1="-46.67" y1="46.67" x2="-46.67" y2="0" class="tir" style="stroke:var(--courbe3)"/><line x1="-46.67" y1="46.67" x2="0" y2="46.67" class="tir" style="stroke:var(--courbe2)"/><circle cx="-46.67" cy="46.67" r="1.05" class="pt-c2"/><g class="etiquette"><g class=""><text x="-59.01" y="52.65" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">−3π</text><line x1="-62.61" y1="53.20" x2="-55.41" y2="53.20" class="trait-frac"/><text x="-59.01" y="56.99" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">4</text></g><g class=""><text x="-50.21" y="52.65" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">5π</text><line x1="-52.71" y1="53.20" x2="-47.71" y2="53.20" class="trait-frac"/><text x="-50.21" y="56.99" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">4</text></g></g></g><g class="el" data-d="-120"><line x1="0" y1="0" x2="-33.00" y2="57.16" class="tir gris" style="stroke:#9ca3af"/><line x1="-33.00" y1="57.16" x2="-33.00" y2="0" class="tir" style="stroke:var(--courbe3)"/><line x1="-33.00" y1="57.16" x2="0" y2="57.16" class="tir" style="stroke:var(--courbe2)"/><circle cx="-33.00" cy="57.16" r="1.05" class="pt-c3"/><g class="etiquette"><g class=""><text x="-43.60" y="63.94" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">−2π</text><line x1="-47.20" y1="64.49" x2="-40.00" y2="64.49" class="trait-frac"/><text x="-43.60" y="68.27" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">3</text></g><g class=""><text x="-34.80" y="63.94" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">4π</text><line x1="-37.30" y1="64.49" x2="-32.30" y2="64.49" class="trait-frac"/><text x="-34.80" y="68.27" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">3</text></g></g></g><g class="el" data-d="-60"><line x1="0" y1="0" x2="33.00" y2="57.16" class="tir gris" style="stroke:#9ca3af"/><line x1="33.00" y1="57.16" x2="33.00" y2="0" class="tir" style="stroke:var(--courbe3)"/><line x1="33.00" y1="57.16" x2="0" y2="57.16" class="tir" style="stroke:var(--courbe2)"/><circle cx="33.00" cy="57.16" r="1.05" class="pt-c3"/><g class="etiquette"><g class=""><text x="34.80" y="63.94" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">−π</text><line x1="32.30" y1="64.49" x2="37.30" y2="64.49" class="trait-frac"/><text x="34.80" y="68.27" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">3</text></g><g class=""><text x="43.60" y="63.94" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">5π</text><line x1="41.10" y1="64.49" x2="46.10" y2="64.49" class="trait-frac"/><text x="43.60" y="68.27" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">3</text></g></g></g><g class="el" data-d="-45"><line x1="0" y1="0" x2="46.67" y2="46.67" class="tir gris" style="stroke:#9ca3af"/><line x1="46.67" y1="46.67" x2="46.67" y2="0" class="tir" style="stroke:var(--courbe3)"/><line x1="46.67" y1="46.67" x2="0" y2="46.67" class="tir" style="stroke:var(--courbe2)"/><circle cx="46.67" cy="46.67" r="1.05" class="pt-c2"/><g class="etiquette"><g class=""><text x="50.21" y="52.65" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">−π</text><line x1="47.71" y1="53.20" x2="52.71" y2="53.20" class="trait-frac"/><text x="50.21" y="56.99" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">4</text></g><g class=""><text x="59.01" y="52.65" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">7π</text><line x1="56.51" y1="53.20" x2="61.51" y2="53.20" class="trait-frac"/><text x="59.01" y="56.99" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">4</text></g></g></g><g class="el" data-d="-30"><line x1="0" y1="0" x2="57.16" y2="33.00" class="tir gris" style="stroke:#9ca3af"/><line x1="57.16" y1="33.00" x2="57.16" y2="0" class="tir" style="stroke:var(--courbe3)"/><line x1="57.16" y1="33.00" x2="0" y2="33.00" class="tir" style="stroke:var(--courbe2)"/><circle cx="57.16" cy="33.00" r="1.05" class="pt-c1"/><g class="etiquette"><g class=""><text x="62.03" y="37.95" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">−π</text><line x1="59.53" y1="38.50" x2="64.53" y2="38.50" class="trait-frac"/><text x="62.03" y="42.28" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">6</text></g><g class=""><text x="70.83" y="37.95" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">11π</text><line x1="67.23" y1="38.50" x2="74.43" y2="38.50" class="trait-frac"/><text x="70.83" y="42.28" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">6</text></g></g></g><g class="el" data-d="0"><circle cx="66.00" cy="-0.00" r="1.05" class="pt"/><g class="etiquette"><text x="67.69" y="-2.03" font-size="4.40" text-anchor="start" font-family="'Maths Schola', math, serif" class="">0</text><text x="67.69" y="5.08" font-size="4.40" text-anchor="start" font-family="'Maths Schola', math, serif" class="">2π</text></g></g><g class="el" data-d="90"><circle cx="0.00" cy="-66.00" r="1.05" class="pt"/><g class="etiquette"><g class=""><text x="-4.40" y="-72.64" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">π</text><line x1="-5.80" y1="-72.09" x2="-3.00" y2="-72.09" class="trait-frac"/><text x="-4.40" y="-68.31" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">2</text></g></g></g><g class="el" data-d="180"><circle cx="-66.00" cy="-0.00" r="1.05" class="pt"/><g class="etiquette"><text x="-67.69" y="-2.03" font-size="4.40" text-anchor="end" font-family="'Maths Schola', math, serif" class="">π</text><text x="-67.69" y="5.08" font-size="4.40" text-anchor="end" font-family="'Maths Schola', math, serif" class="">−π</text></g></g><g class="el" data-d="-90"><circle cx="-0.00" cy="66.00" r="1.05" class="pt"/><g class="etiquette"><g class=""><text x="-4.40" y="71.54" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">−π</text><line x1="-6.90" y1="72.09" x2="-1.90" y2="72.09" class="trait-frac"/><text x="-4.40" y="75.88" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">2</text></g><g class=""><text x="4.74" y="71.54" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">3π</text><line x1="2.24" y1="72.09" x2="7.24" y2="72.09" class="trait-frac"/><text x="4.74" y="75.88" font-size="4.40" text-anchor="middle" font-family="'Maths Schola', math, serif">2</text></g></g></g><g class="el valeur" data-cos="√3/2"><line x1="57.16" y1="-1.35" x2="57.16" y2="1.35" style="stroke:var(--courbe3);stroke-width:0.59"/><g class="lab-c3"><text x="53.86" y="5.19" font-size="3.50" text-anchor="middle" font-family="'Maths Schola', math, serif">√3</text><line x1="51.81" y1="5.74" x2="55.91" y2="5.74" class="trait-frac"/><text x="53.86" y="8.75" font-size="3.50" text-anchor="middle" font-family="'Maths Schola', math, serif">2</text></g></g><g class="el valeur" data-sin="√3/2"><line x1="-1.35" y1="-57.16" x2="1.35" y2="-57.16" style="stroke:var(--courbe2);stroke-width:0.59"/><g class="lab-rouge"><text x="-4.25" y="-53.31" font-size="3.50" text-anchor="middle" font-family="'Maths Schola', math, serif">√3</text><line x1="-6.30" y1="-52.76" x2="-2.20" y2="-52.76" class="trait-frac"/><text x="-4.25" y="-49.75" font-size="3.50" text-anchor="middle" font-family="'Maths Schola', math, serif">2</text></g></g><g class="el valeur" data-cos="√2/2"><line x1="46.67" y1="-1.35" x2="46.67" y2="1.35" style="stroke:var(--courbe3);stroke-width:0.59"/><g class="lab-c3"><text x="43.37" y="5.19" font-size="3.50" text-anchor="middle" font-family="'Maths Schola', math, serif">√2</text><line x1="41.32" y1="5.74" x2="45.42" y2="5.74" class="trait-frac"/><text x="43.37" y="8.75" font-size="3.50" text-anchor="middle" font-family="'Maths Schola', math, serif">2</text></g></g><g class="el valeur" data-sin="√2/2"><line x1="-1.35" y1="-46.67" x2="1.35" y2="-46.67" style="stroke:var(--courbe2);stroke-width:0.59"/><g class="lab-rouge"><text x="-4.25" y="-42.82" font-size="3.50" text-anchor="middle" font-family="'Maths Schola', math, serif">√2</text><line x1="-6.30" y1="-42.27" x2="-2.20" y2="-42.27" class="trait-frac"/><text x="-4.25" y="-39.26" font-size="3.50" text-anchor="middle" font-family="'Maths Schola', math, serif">2</text></g></g><g class="el valeur" data-cos="1/2"><line x1="33.00" y1="-1.35" x2="33.00" y2="1.35" style="stroke:var(--courbe3);stroke-width:0.59"/><g class="lab-c3"><text x="29.70" y="5.19" font-size="3.50" text-anchor="middle" font-family="'Maths Schola', math, serif">1</text><line x1="28.53" y1="5.74" x2="30.88" y2="5.74" class="trait-frac"/><text x="29.70" y="8.75" font-size="3.50" text-anchor="middle" font-family="'Maths Schola', math, serif">2</text></g></g><g class="el valeur" data-sin="1/2"><line x1="-1.35" y1="-33.00" x2="1.35" y2="-33.00" style="stroke:var(--courbe2);stroke-width:0.59"/><g class="lab-rouge"><text x="-3.38" y="-29.15" font-size="3.50" text-anchor="middle" font-family="'Maths Schola', math, serif">1</text><line x1="-4.55" y1="-28.60" x2="-2.20" y2="-28.60" class="trait-frac"/><text x="-3.38" y="-25.59" font-size="3.50" text-anchor="middle" font-family="'Maths Schola', math, serif">2</text></g></g><g class="el valeur" data-cos="1"><text x="64.65" y="4.40" font-size="4.02" text-anchor="end" font-family="'Maths Schola', math, serif" class="lab-vert">1</text></g><g class="el valeur" data-sin="1"><text x="1.69" y="-61.60" font-size="4.02" text-anchor="start" font-family="'Maths Schola', math, serif" class="lab-rouge">1</text></g><g class="el valeur" data-cos="-√3/2"><line x1="-57.16" y1="-1.35" x2="-57.16" y2="1.35" style="stroke:var(--courbe3);stroke-width:0.59"/><g class="lab-c3"><text x="-53.86" y="5.19" font-size="3.50" text-anchor="middle" font-family="'Maths Schola', math, serif">−√3</text><line x1="-56.78" y1="5.74" x2="-50.93" y2="5.74" class="trait-frac"/><text x="-53.86" y="8.75" font-size="3.50" text-anchor="middle" font-family="'Maths Schola', math, serif">2</text></g></g><g class="el valeur" data-sin="-√3/2"><line x1="-1.35" y1="57.16" x2="1.35" y2="57.16" style="stroke:var(--courbe2);stroke-width:0.59"/><g class="lab-rouge"><text x="-5.12" y="52.21" font-size="3.50" text-anchor="middle" font-family="'Maths Schola', math, serif">−√3</text><line x1="-8.05" y1="52.76" x2="-2.20" y2="52.76" class="trait-frac"/><text x="-5.12" y="55.77" font-size="3.50" text-anchor="middle" font-family="'Maths Schola', math, serif">2</text></g></g><g class="el valeur" data-cos="-√2/2"><line x1="-46.67" y1="-1.35" x2="-46.67" y2="1.35" style="stroke:var(--courbe3);stroke-width:0.59"/><g class="lab-c3"><text x="-43.37" y="5.19" font-size="3.50" text-anchor="middle" font-family="'Maths Schola', math, serif">−√2</text><line x1="-46.29" y1="5.74" x2="-40.44" y2="5.74" class="trait-frac"/><text x="-43.37" y="8.75" font-size="3.50" text-anchor="middle" font-family="'Maths Schola', math, serif">2</text></g></g><g class="el valeur" data-sin="-√2/2"><line x1="-1.35" y1="46.67" x2="1.35" y2="46.67" style="stroke:var(--courbe2);stroke-width:0.59"/><g class="lab-rouge"><text x="-5.12" y="41.72" font-size="3.50" text-anchor="middle" font-family="'Maths Schola', math, serif">−√2</text><line x1="-8.05" y1="42.27" x2="-2.20" y2="42.27" class="trait-frac"/><text x="-5.12" y="45.28" font-size="3.50" text-anchor="middle" font-family="'Maths Schola', math, serif">2</text></g></g><g class="el valeur" data-cos="-1/2"><line x1="-33.00" y1="-1.35" x2="-33.00" y2="1.35" style="stroke:var(--courbe3);stroke-width:0.59"/><g class="lab-c3"><text x="-29.70" y="5.19" font-size="3.50" text-anchor="middle" font-family="'Maths Schola', math, serif">−1</text><line x1="-31.75" y1="5.74" x2="-27.65" y2="5.74" class="trait-frac"/><text x="-29.70" y="8.75" font-size="3.50" text-anchor="middle" font-family="'Maths Schola', math, serif">2</text></g></g><g class="el valeur" data-sin="-1/2"><line x1="-1.35" y1="33.00" x2="1.35" y2="33.00" style="stroke:var(--courbe2);stroke-width:0.59"/><g class="lab-rouge"><text x="-4.25" y="28.05" font-size="3.50" text-anchor="middle" font-family="'Maths Schola', math, serif">−1</text><line x1="-6.30" y1="28.60" x2="-2.20" y2="28.60" class="trait-frac"/><text x="-4.25" y="31.61" font-size="3.50" text-anchor="middle" font-family="'Maths Schola', math, serif">2</text></g></g><g class="el valeur" data-cos="-1"><text x="-64.65" y="4.40" font-size="4.02" text-anchor="start" font-family="'Maths Schola', math, serif" class="lab-vert">−1</text></g><g class="el valeur" data-sin="-1"><text x="1.69" y="64.31" font-size="4.02" text-anchor="start" font-family="'Maths Schola', math, serif" class="lab-rouge">−1</text></g><text x="-1.52" y="4.57" font-size="4.40" text-anchor="end" font-family="'Maths Schola', math, serif" class="">𝑂</text><text x="73.00" y="9.50" font-size="4.20" text-anchor="start" font-family="'Source Sans 3', system-ui, sans-serif" class="lab-vert">abscisses (cos)</text><text x="3.00" y="-71.50" font-size="4.20" text-anchor="start" font-family="'Source Sans 3', system-ui, sans-serif" class="lab-rouge">ordonnées (sin)</text></svg><!--/SVG-->
+<div class="commandes grand"><label><input type="checkbox" id="co-tous"> afficher le cercle complet</label><label><input type="checkbox" id="co-cacher"> cacher les valeurs de cos et sin</label><label><input type="checkbox" id="co-angles"> cacher les valeurs des angles</label></div>
+<div class="lecture grand" id="co-texte"></div>
+</div>
+```
+:::
+
+:::::::::
+
+<!-- ============ FIGURES ANIMÉES : radian, angles opposés et supplémentaires, convertisseur, cercle complet ============ -->
+
+```{=html}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  "use strict";
+  /* ---------- Outils communs aux cercles animés ---------- */
+  const lire = function (id) { return document.getElementById(id); };
+  const piece = function (fig, k) { return fig.querySelector('[data-k="' + k + '"]'); };
+  const poser = function (e, o) { Object.keys(o).forEach(function (n) { e.setAttribute(n, typeof o[n] === "number" ? o[n].toFixed(2) : o[n]); }); };
+  const voir = function (e, oui) { e.setAttribute("visibility", oui ? "visible" : "hidden"); };
+  const RAD = Math.PI / 180;
+  const pol = function (r, d) { return [r * Math.cos(d * RAD), -r * Math.sin(d * RAD)]; };       /* d en degrés */
+  const degres = function (x, y) { return Math.atan2(-y, x) / RAD; };
+  const principal = function (d) { d = ((d % 360) + 360) % 360; return d > 180 ? d - 360 : d; };
+  const nb = function (x, n) { return (Math.abs(x) < 0.5 * Math.pow(10, -n) ? 0 : x).toFixed(n).replace("-", "\u2212").replace(".", ","); };
+  const arc = function (r, d1, d2) {
+    const a = pol(r, d1), b = pol(r, d2);
+    return "M " + a[0].toFixed(2) + " " + a[1].toFixed(2) + " A " + r + " " + r + " 0 " + (Math.abs(d2 - d1) > 180 ? 1 : 0) + " " + (d2 > d1 ? 0 : 1) + " " + b[0].toFixed(2) + " " + b[1].toFixed(2);
+  };
+  /* pointe de flèche au bout d'un arc allant de 0 à d */
+  const pointe = function (r, d) {
+    const b = pol(r, d), s = d >= 0 ? 1 : -1, t = [-Math.sin(d * RAD) * s, -Math.cos(d * RAD) * s], c = [b[0] - 1.3 * t[0], b[1] - 1.3 * t[1]];
+    return [b, [c[0] - 0.55 * t[1], c[1] + 0.55 * t[0]], [c[0] + 0.55 * t[1], c[1] - 0.55 * t[0]]].map(function (p) { return p[0].toFixed(2) + "," + p[1].toFixed(2); }).join(" ");
+  };
+  const ancre = function (d) { const c = Math.cos(d * RAD); return c > 0.2 ? "start" : c < -0.2 ? "end" : "middle"; };
+  /* texte placé autour du cercle, à la distance e */
+  const autour = function (t, r, e, d) { const p = pol(r + (ancre(d) === "middle" ? e + 1.2 : e), d); poser(t, { x: p[0], y: p[1] + 1, "text-anchor": ancre(d) }); };
+  /* déplacement d'une poignée : suivre(x, y) en coordonnées de la figure */
+  const deplacer = function (fig, prise, suivre) {
+    let saisi = false;
+    const pt = function (v) { return new DOMPoint(v.clientX, v.clientY).matrixTransform(fig.getScreenCTM().inverse()); };
+    prise.addEventListener("pointerdown", function (v) { saisi = true; try { prise.setPointerCapture(v.pointerId); } catch (_) { /* pointeur simulé */ } v.preventDefault(); });
+    prise.addEventListener("pointermove", function (v) { if (saisi) { const p = pt(v); suivre(p.x, p.y); } });
+    ["pointerup", "pointercancel"].forEach(function (n) { prise.addEventListener(n, function () { saisi = false; }); });
+  };
+  /* impression : figure dans son état de référence, puis retour à l'état de l'écran */
+  const imprimer = function (avant, apres) { window.addEventListener("beforeprint", avant); window.addEventListener("afterprint", apres); };
+
+  /* ---------- Écritures mathématiques (MathML) ---------- */
+  const mn = function (x) { return "<mn>" + x + "</mn>"; }, mi = function (x) { return "<mi>" + x + "</mi>"; }, mo = function (x) { return "<mo>" + x + "</mo>"; };
+  const frac = function (a, b) { return "<mfrac><mrow>" + a + "</mrow><mrow>" + b + "</mrow></mfrac>"; };
+  const par = function (x) { const s = x.includes("<mfrac") ? "" : ' stretchy="false"'; return "<mrow><mo" + s + ">(</mo><mrow>" + x + "</mrow><mo" + s + ">)</mo></mrow>"; };
+  const f = function (nom, x) { return "<mrow>" + mi(nom) + par(x) + "</mrow>"; };
+  const math = function (x) { return '<math displaystyle="true"><mrow>' + x + "</mrow></math>"; };
+  const pgcd = function (a, b) { return b ? pgcd(b, a % b) : a; };
+  /* angle en degrés -> multiple de pi */
+  const enPi = function (d) {
+    if (d === 0) { return mn(0); }
+    const g = pgcd(Math.abs(d), 180), p = Math.abs(d) / g, q = 180 / g, n = (p > 1 ? mn(p) : "") + mi("π");
+    return "<mrow>" + (d < 0 ? mo("−") : "") + (q > 1 ? frac(n, mn(q)) : n) + "</mrow>";
+  };
+  /* clé d'une valeur remarquable : "0", "1", "1/2", "√2/2", "√3/2", précédée de "-" si besoin */
+  const cle = function (v) {
+    const i = [0, 0.5, Math.SQRT1_2, Math.sqrt(3) / 2, 1].findIndex(function (w) { return Math.abs(Math.abs(v) - w) < 1e-6; });
+    return i < 0 ? null : (v < -1e-6 ? "-" : "") + ["0", "1/2", "√2/2", "√3/2", "1"][i];
+  };
+  const valeur = function (k) {
+    const n = k[0] === "-", c = n ? k.slice(1) : k;
+    return "<mrow>" + (n ? mo("−") : "") + (c === "1/2" ? frac(mn(1), mn(2)) : c[0] === "√" ? frac("<msqrt>" + mn(c[1]) + "</msqrt>", mn(2)) : mn(c)) + "</mrow>";
+  };
+  const cosinus = function (d) { return Math.cos(d * RAD); }, sinus = function (d) { return Math.sin(d * RAD); };
+  const REMARQUABLES = [0, 30, 45, 60, 90, 120, 135, 150, 180, -150, -135, -120, -90, -60, -45, -30];
+  /* aimantation sur les angles remarquables (2 degrés près) */
+  const aimanter = function (d) { d = principal(Math.round(d)); const r = REMARQUABLES.find(function (a) { return Math.abs(principal(d - a)) <= 2; }); return r === undefined ? d : r; };
+  /* valeur exacte si l'angle est remarquable, approchée sinon */
+  const egal = function (v) { const k = cle(v); return k ? mo("=") + valeur(k) : mo("≈") + mn(nb(v, 2)); };
+  const mesure = function (d) { return mi("t") + (REMARQUABLES.includes(d) ? mo("=") + enPi(d) : mo("≈") + mn(nb(d * RAD, 2))); };
+
+  /* ---------- Cercle des valeurs remarquables : un angle à la fois, ou tous ---------- */
+  function cercleRemarquable(id, R, texte, caseTous, caseCacher, caseAngles) {
+    const S = lire(id), prise = piece(S, "prise"), tous = lire(caseTous), cacher = caseCacher ? lire(caseCacher) : null, angles = caseAngles ? lire(caseAngles) : null, T = lire(texte);
+    let d = 30;
+    function tracer() {
+      const p = pol(R, d), kc = cle(cosinus(d)), ks = cle(sinus(d)), secret = cacher && cacher.checked, sansAngle = angles && angles.checked, t = sansAngle ? mi("t") : enPi(d);
+      S.classList.toggle("un", !tous.checked); S.classList.toggle("secret", Boolean(secret)); S.classList.toggle("sans-angles", Boolean(sansAngle));
+      S.querySelectorAll(".el").forEach(function (e) { e.classList.toggle("vu", e.dataset.d === String(d) || e.dataset.cos === kc || e.dataset.sin === ks); });
+      poser(piece(S, "rayon"), { x2: p[0], y2: p[1] }); poser(piece(S, "cos"), { x2: p[0] }); poser(piece(S, "sin"), { y2: p[1] });
+      poser(piece(S, "v"), { x1: p[0], x2: p[0], y2: p[1] }); poser(piece(S, "h"), { y1: p[1], x2: p[0], y2: p[1] });
+      poser(piece(S, "m"), { cx: p[0], cy: p[1] }); poser(prise, { cx: p[0], cy: p[1] });
+      T.innerHTML = math(f("cos", t) + mo("=") + (secret ? mtexte("?") : valeur(kc))) + '<span class="ecart"></span>' + math(f("sin", t) + mo("=") + (secret ? mtexte("?") : valeur(ks))) + '<span class="ecart"></span>' + (sansAngle ? math(mi("t") + mo("=") + mtexte("?")) : "(" + nb(d, 0) + "°)");
+    }
+    function suivre(x, y) {
+      const a = degres(x, y); let mieux = 400, choix = d;
+      REMARQUABLES.forEach(function (r) { const e = Math.abs(principal(a - r)); if (e < mieux) { mieux = e; choix = r; } });
+      if (choix !== d) { d = choix; tracer(); }
+    }
+    deplacer(S, prise, suivre);
+    /* un clic près du cercle amène directement le point */
+    S.addEventListener("click", function (v) { const p = new DOMPoint(v.clientX, v.clientY).matrixTransform(S.getScreenCTM().inverse()); if (Math.hypot(p.x, p.y) > 0.6 * R) { suivre(p.x, p.y); } });
+    [tous, cacher, angles].forEach(function (c) { if (c) { c.addEventListener("change", tracer); } });
+    tracer();
+  }
+  const mtexte = function (x) { return "<mtext>" + x + "</mtext>"; };
+
+  /* ---------- Mesure en radians : M se déplace, plusieurs tours possibles, t = l ---------- */
+  (function () {
+    const S = lire("fig-radian"), R = 14, prise = piece(S, "prise"), T = lire("ra-texte"), choix = lire("ra-choix"), moins = lire("ra-moins"), plus = lire("ra-plus"), p = function (k) { return piece(S, k); };
+    const MAX = 3 * 360 + 180;
+    let d = 60;                                           /* mesure en degrés, tours compris */
+    /* arc de 0 à d ; au-delà d'un tour, spirale qui s'écarte de e à chaque tour */
+    const spirale = function (r, e) {
+      const n = Math.max(2, Math.ceil(Math.abs(d) / 4)), l = [], ecart = Math.abs(d) > 360 ? e : 0;
+      for (let i = 0; i <= n; i++) { const a = d * i / n, q = pol(r + ecart * Math.abs(a) / 360, a); l.push(q[0].toFixed(2) + " " + q[1].toFixed(2)); }
+      return "M " + l.join(" L ");
+    };
+    function tracer() {
+      /* d = c + k tours, c du même signe que d et |c| < 360 : on ne revient jamais à la mesure la plus courte */
+      const k = Math.trunc(d / 360), c = d - 360 * k, tours = Math.abs(d) > 360 ? Math.abs(d) / 360 : 0, m = pol(R, c), grand = Math.abs(d) > 14;
+      poser(p("rayon"), { x2: m[0], y2: m[1] }); poser(p("m"), { cx: m[0], cy: m[1] }); poser(prise, { cx: m[0], cy: m[1] }); autour(p("t-m"), R, 1.8 + 1.1 * tours, c);
+      poser(p("arc"), { d: spirale(R, 1.1) }); poser(p("angle"), { d: spirale(3.6, 1.3) }); poser(p("pointe"), { points: pointe(3.6 + 1.3 * tours, d) });
+      const b = tours ? c + 180 : d / 2, q = pol(5.8 + 1.3 * tours, b); autour(p("t-l"), R, 1.6 + 1.1 * tours, b);
+      poser(p("t-t"), { x: q[0], y: q[1] + 0.9 }); ["angle", "pointe", "t-t", "t-l"].forEach(function (n) { voir(p(n), grand); }); voir(p("arc"), d !== 0);
+      poser(p("t-1"), { x: tours ? 11.5 : 8, y: d >= 0 ? 3.2 : -1.2 });
+      const exact = REMARQUABLES.includes(principal(d)), s = exact ? mo("=") : mo("≈"), ec = function (x) { return exact ? enPi(x) : mn(nb(x * RAD, 2)); };
+      const ajout = (k < 0 ? mo("−") : mo("+")) + (Math.abs(k) > 1 ? mn(Math.abs(k)) + mo("×") : "") + mn(2) + mi("π");
+      T.innerHTML = math(mi("t") + mo("=") + mi("ℓ") + s + ec(d)) + '<span class="ecart"></span>(' + nb(d, 0) + "°)" + (k && c ? "<br>" + math(mi("t") + s + ec(c) + ajout) : "");
+      choix.value = exact ? String(c) : ""; choix.classList.toggle("vide", !exact); moins.disabled = d - 360 < -MAX; plus.disabled = d + 360 > MAX;
+    }
+    /* suivi continu : passer par I ajoute ou retire un tour */
+    deplacer(S, prise, function (x, y) { const v = d + principal(aimanter(degres(x, y)) - principal(d)); if (Math.abs(v) <= MAX) { d = v; tracer(); } });
+    choix.addEventListener("change", function () { if (choix.value !== "") { const v = Number(choix.value), k = Math.trunc(d / 360); d = k * v > 0 ? 360 * k + v : v; tracer(); } });
+    moins.addEventListener("click", function () { d -= 360; tracer(); });
+    plus.addEventListener("click", function () { d += 360; tracer(); });
+    let memoire = d; tracer();
+    imprimer(function () { memoire = d; d = 60; tracer(); }, function () { d = memoire; tracer(); });
+  })();
+  /* ---------- Angles opposés (cosinus) et supplémentaires (sinus) : t se déplace ---------- */
+  [["fig-opposes", "op-texte", true], ["fig-supplementaires", "su-texte", false]].forEach(function (c) {
+    const S = lire(c[0]), R = 19, prise = piece(S, "prise"), T = lire(c[1]), estCos = c[2], p = function (k) { return piece(S, k); };
+    let d = 40;
+    function tracer() {
+      const e = estCos ? -d : 180 - d, m = pol(R, d), q = pol(R, e);
+      poser(p("r1"), { x2: m[0], y2: m[1] }); poser(p("r2"), { x2: q[0], y2: q[1] }); poser(p("trait"), { x1: m[0], y1: m[1], x2: q[0], y2: q[1] });
+      poser(p("m1"), { cx: m[0], cy: m[1] }); poser(p("m2"), { cx: q[0], cy: q[1] }); poser(prise, { cx: m[0], cy: m[1] });
+      autour(p("t-1"), R, 1.8, d); autour(p("t-2"), R, 1.8, e);
+      if (estCos) { poser(p("pied"), { cx: m[0], cy: 0 }); poser(p("t-v"), { x: m[0] + (m[0] >= 0 ? -1.2 : 1.2), y: 3.2, "text-anchor": m[0] >= 0 ? "end" : "start" }); }
+      else { poser(p("pied"), { cx: 0, cy: m[1] }); poser(p("t-v"), { x: 1, y: m[1] + (m[1] <= 0 ? -1 : 3) }); }
+      const g = estCos ? cosinus : sinus, n = estCos ? "cos" : "sin", autre = estCos ? mo("−") + mi("t") : mi("π") + mo("−") + mi("t");
+      T.innerHTML = math(mesure(d)) + " : " + math(f(n, autre) + mo("=") + f(n, mi("t")) + egal(g(d)));
+    }
+    deplacer(S, prise, function (x, y) { d = aimanter(degres(x, y)); tracer(); });
+    let memoire = d; tracer();
+    imprimer(function () { memoire = d; d = 40; tracer(); }, function () { d = memoire; tracer(); });
+  });
+
+  /* ---------- Convertisseur degrés -> radians ---------- */
+  (function () {
+    const D = lire("cv-degres"), T = lire("cv-texte");
+    function convertir() {
+      const d = parseFloat(D.value.replace(",", "."));
+      T.innerHTML = !Number.isFinite(d) ? "saisir un nombre" : math((Number.isInteger(d) ? mo("=") + enPi(d) : "") + (d === 0 ? "" : mo("≈") + mn(nb(d * RAD, 3)))) + " rad";
+    }
+    D.addEventListener("input", convertir); convertir();
+  })();
+
+  /* ---------- Cercle trigonométrique complet ---------- */
+  cercleRemarquable("fig-complet", 66, "co-texte", "co-tous", "co-cacher", "co-angles");
+});
+</script>
+```

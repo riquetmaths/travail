@@ -11,6 +11,9 @@ Site publié : **https://riquetmaths.github.io/travail/**
 
 ### 1STI
 
+- Chapitre 3 — Trigonométrie : synthèse avec figures interactives
+  https://riquetmaths.github.io/travail/1STI/Cours/1STI_Ch03_Trigo_SPE/1STI_Ch03_Trigo_Synthese.html
+  Son code source (`1STI_Ch03_Trigo_Synthese.qmd`, rangé à côté) s’affiche avec le bouton « Code ».
 - Chapitre V — Degré 2 : activité préparatoire
   https://riquetmaths.github.io/travail/1STI/Cours/1STI_Ch05_Deg2/1STI_Ch05_Activite-preparatoire_Deg2.html
   Son code source (`1STI_Ch05_Activite-preparatoire_Deg2.qmd`, rangé à côté) s’affiche avec le bouton « QMD ».
@@ -51,5 +54,6 @@ Les pages des 1STI proposent « Afficher le corrigé » et « PDF » ; ajouter `
 
 - Les dossiers reprennent l'arborescence du dépôt de travail (`1STI/Cours/…`) ; seuls des `.html` autonomes sont publiés ici (pages Quarto, figures 3D interactives).
 - Les PDF reliés par une page (fiches, corrigés, corrections détaillées) sont rangés à côté d’elle, exactement comme dans la collection PDF locale : la même page `index.html` fonctionne ainsi en local, sur la clé USB et en ligne, sans modifier ses liens relatifs.
+- `communs/` : style, scripts et filtre partagés par les cours Quarto. Inutiles pour consulter les pages, ils servent à recompiler un `.qmd` qui les déclare dans son en-tête, depuis la racine du dépôt : `quarto render 1STI/Cours/1STI_Ch03_Trigo_SPE/1STI_Ch03_Trigo_Synthese.qmd`.
 - `.nojekyll` : indispensable pour que GitHub Pages serve les dossiers commençant par `_` (`_TEDS/`).
 - `Font/` : polices partagées par toutes les pages (Source Sans 3, TeX Gyre Schola Math, α de Garamond-Math, 𝒮 de STIX Two Math, DejaVu Sans Mono). Chaque page cherche d'abord la police installée, puis `Font/` à côté d'elle et dans les dossiers parents (jusqu'à 3 niveaux), sinon les polices habituelles du navigateur. Un seul dossier `Font/` à la racine suffit donc : ne pas le déplacer.

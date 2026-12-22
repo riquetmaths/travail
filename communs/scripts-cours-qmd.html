@@ -1,0 +1,303 @@
+<!-- =====================================================================
+     communs/scripts-cours-qmd.html — SCRIPTS COMMUNS DES COURS EN QUARTO (.qmd)
+     À appeler après le corps (include-after-body), avec le préambule
+     communs/preamble-cours-qmd.html. Recopié dans le .html (embed-resources).
+     Attributs lus sur la première .page :
+       mode="cours | activite | exos"   pdf="Nom"   pdf-eleve="…"   pdf-corrige="…"
+     Adresse : ?corrige ouvre le corrigé ; ?pdf=complet prépare l'export
+     élève puis corrigé (modes activite et exos).
+     ===================================================================== -->
+<script>
+(function () {
+  "use strict";
+
+  const pages = Array.prototype.slice.call(document.querySelectorAll(".page"));
+  if (!pages.length) { return; }
+  const n = pages.length;
+  const d = pages[0].dataset;
+  const mode = d.mode || "cours";
+  pages.forEach(function (p) { p.dataset.mode = mode; });
+  const avecCorrige = mode !== "cours";
+  const nomPdf = d.pdf || document.title || "Document";
+  const nomEleve = d.pdfEleve || nomPdf + "_ELEVE";
+  const nomCorrige = d.pdfCorrige || nomPdf + "_CORRIGE";
+
+  /* ---------- 1. Feuilles centrées ---------- */
+  const viewer = document.createElement("div");
+  viewer.className = "viewer-wrapper";
+  document.body.prepend(viewer);
+  pages.forEach(function (p) { viewer.appendChild(p); });
+
+  /* ---------- 2. Cadres de rédaction (1er paragraphe = énoncé, :::: corrige = réponse) ---------- */
+  document.querySelectorAll(".write-frame").forEach(function (frame) {
+    const enonce = frame.firstElementChild;
+    if (enonce && !enonce.classList.contains("corrige")) { enonce.classList.add("frame-enonce"); }
+    const body = document.createElement("div");
+    body.className = "frame-body";
+    const lignes = document.createElement("div");
+    lignes.className = "student-ruled-lines";
+    lignes.setAttribute("aria-hidden", "true");
+    const k = parseInt(frame.dataset.lignes || "3", 10);
+    for (let i = 0; i < k; i += 1) { lignes.appendChild(document.createElement("span")); }
+    body.appendChild(lignes);
+    frame.querySelectorAll(":scope > .corrige").forEach(function (c) {
+      c.classList.add("frame-corrige-text");
+      body.appendChild(c);
+    });
+    frame.appendChild(body);
+  });
+
+  /* ---------- 3. Racines carrées (MathML : vide à droite avec certaines polices) ---------- */
+  function ajusterRacines() {
+    document.querySelectorAll("msqrt").forEach(function (r) {
+      const dernier = r.lastElementChild;
+      if (!dernier || !r.getClientRects().length) { return; }
+      r.style.marginInlineEnd = "";
+      const fs = parseFloat(getComputedStyle(r).fontSize) || 16;
+      const vide = (r.getBoundingClientRect().right - dernier.getBoundingClientRect().right) / fs;
+      if (vide > 0.06) { r.style.marginInlineEnd = (-(vide - 0.06)).toFixed(3) + "em"; }
+    });
+  }
+
+  /* ---------- 4. Contrôle : contenu qui dépasse une feuille A4 fixe (attribut data-deborde) ---------- */
+  function controler() {
+    if (window.matchMedia("(max-width: 840px)").matches) { return; }
+    pages.forEach(function (p, i) {
+      if (p.classList.contains("flux")) { p.dataset.deborde = "non"; return; }
+      let deborde = p.scrollHeight > p.clientHeight + 1;
+      p.querySelectorAll(".col, .write-frame .frame-body").forEach(function (c) {
+        if (c.scrollHeight > c.clientHeight + 1) { deborde = true; }
+      });
+      p.dataset.deborde = deborde ? "oui" : "non";
+      if (deborde) { console.warn("Page " + (i + 1) + " : le contenu dépasse la feuille A4."); }
+    });
+  }
+
+  /* ---------- 5. Boutons flottants ---------- */
+  const icones = {
+    oeil: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>',
+    code: '<polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline>',
+    imprimante: '<polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect>',
+    page: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline>',
+    pages: '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>'
+  };
+  function svg(nom, taille) {
+    return '<svg width="' + taille + '" height="' + taille + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + icones[nom] + "</svg>";
+  }
+  const flux = pages.some(function (p) { return p.classList.contains("flux"); });
+  const nbPages = flux ? "" : " (" + n + (n > 1 ? " pages)" : " page)");
+
+  const combined = document.createElement("div");
+  combined.id = "print-combined-container";
+  combined.setAttribute("aria-hidden", "true");
+  document.body.appendChild(combined);
+
+  const source = document.getElementById("source-qmd");
+  const fab = document.createElement("div");
+  fab.id = "fab-container";
+  fab.innerHTML =
+    '<div id="pdf-menu" role="menu" aria-label="Export PDF">' +
+    '  <div class="fab-menu-title">Export PDF</div>' +
+    '  <button type="button" class="fab-action" role="menuitem" data-action="vue">' + svg("page", 16) +
+    '    <span>Vue en cours<small id="pdf-current-label"></small></span></button>' +
+    (avecCorrige ? '  <button type="button" class="fab-action" role="menuitem" data-action="deux">' + svg("pages", 16) +
+      "    <span>Élève + corrigé<small>" + (flux ? "à la suite" : 2 * n + " pages") + "</small></span></button>" : "") +
+    "</div>" +
+    '<div class="fab-row">' +
+    (avecCorrige ? '  <button type="button" class="fab-btn" id="btn-toggle-corrige" aria-pressed="false">' + svg("oeil", 18) +
+      '    <span id="btn-corr-label">Afficher le corrigé</span></button>' : "") +
+    (source ? '  <button type="button" class="fab-btn" id="btn-code" title="Source Quarto (.qmd) de cette page">' + svg("code", 18) + "    <span>Code</span></button>" : "") +
+    '  <button type="button" class="fab-btn" id="btn-pdf" aria-haspopup="menu" aria-expanded="false" aria-controls="pdf-menu">' + svg("imprimante", 18) +
+    "    <span>PDF</span></button>" +
+    "</div>";
+  document.body.appendChild(fab);
+
+  const pdfBtn = document.getElementById("btn-pdf");
+  const pdfMenu = document.getElementById("pdf-menu");
+  function closePdfMenu() { pdfMenu.classList.remove("open"); pdfBtn.setAttribute("aria-expanded", "false"); }
+  function estCorrige() { return document.body.classList.contains("show-corrige"); }
+  function titreVue() { return !avecCorrige ? nomPdf : (estCorrige() ? nomCorrige : nomEleve); }
+  function cleanupCombinedPrint() {
+    document.body.classList.remove("printing-combined");
+    combined.innerHTML = "";
+    document.title = titreVue();
+  }
+  function setCorrige(oui) {
+    cleanupCombinedPrint();
+    document.body.classList.toggle("show-corrige", oui);
+    document.title = titreVue();
+    const lab = document.getElementById("pdf-current-label");
+    if (!avecCorrige) { lab.textContent = "Cours" + nbPages; return; }
+    lab.textContent = (oui ? "Corrigé" : "Version élève") + nbPages;
+    document.getElementById("btn-corr-label").textContent = oui ? "Masquer le corrigé" : "Afficher le corrigé";
+    const btn = document.getElementById("btn-toggle-corrige");
+    btn.classList.toggle("is-active", oui);
+    btn.setAttribute("aria-pressed", String(oui));
+  }
+  function stripIds(root) {
+    root.removeAttribute("id");
+    root.querySelectorAll("[id]").forEach(function (el) { el.removeAttribute("id"); });
+    return root;
+  }
+  function printCurrentPage() { cleanupCombinedPrint(); closePdfMenu(); window.print(); }
+  /* Version élève (toutes les pages) puis corrigé (toutes les pages) */
+  function prepareCombined() {
+    if (!avecCorrige) { return; }
+    cleanupCombinedPrint();
+    closePdfMenu();
+    pages.forEach(function (p) { const c = stripIds(p.cloneNode(true)); c.classList.add("is-eleve"); combined.appendChild(c); });
+    pages.forEach(function (p) { const c = stripIds(p.cloneNode(true)); c.classList.add("is-corrige"); combined.appendChild(c); });
+    document.body.classList.add("printing-combined");
+    document.title = nomPdf;
+  }
+  function printCombinedPDF() {
+    prepareCombined();
+    window.addEventListener("afterprint", cleanupCombinedPrint, { once: true });
+    window.print();
+  }
+
+  if (avecCorrige) {
+    document.getElementById("btn-toggle-corrige").addEventListener("click", function () { setCorrige(!estCorrige()); });
+    pdfMenu.querySelector('[data-action="deux"]').addEventListener("click", printCombinedPDF);
+  }
+  pdfBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    const isOpen = pdfMenu.classList.toggle("open");
+    pdfBtn.setAttribute("aria-expanded", String(isOpen));
+  });
+  pdfMenu.querySelector('[data-action="vue"]').addEventListener("click", printCurrentPage);
+  document.addEventListener("click", function (e) { if (!fab.contains(e.target)) { closePdfMenu(); } });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closePdfMenu(); } });
+
+  /* ---------- 6. Figures à manipuler : repère « interactif », poignées clignotantes jusqu'au premier usage ---------- */
+  document.querySelectorAll(".animee, .trace, .convertisseur").forEach(function (figure) {
+    const repere = document.createElement("span");
+    repere.className = "repere-interactif";
+    repere.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 1.8a2 2 0 0 1 4 0V10l6 1.3a2.6 2.6 0 0 1 2 2.9l-.9 5.6A3.8 3.8 0 0 1 16.4 23h-4.6a4 4 0 0 1-3-1.3l-5.6-6.3a1.8 1.8 0 0 1 2.5-2.6L9 15.3z"/></svg>interactif';
+    const message = figure.querySelector(".pilote > .message");
+    if (message) { message.before(repere); } else { figure.appendChild(repere); }
+    figure.addEventListener("pointerdown", function (e) { if (e.target.closest(".prise")) { figure.classList.add("utilisee"); } });
+  });
+
+  /* ---------- 7. Bouton « Code » : source .qmd (documents déclarant le filtre communs/source-qmd.lua) ---------- */
+  if (source) {
+    const nom = source.dataset.nom;
+    let texte = new TextDecoder().decode(Uint8Array.from(atob(source.textContent.trim()), function (c) { return c.charCodeAt(0); }));
+    const panneau = document.createElement("dialog");
+    panneau.id = "panneau-code";
+    panneau.setAttribute("aria-label", "Source " + nom);
+    panneau.innerHTML =
+      '<div class="code-tete"><span class="code-nom"></span>' +
+      '<button type="button" data-action="copier">Copier</button>' +
+      '<button type="button" data-action="telecharger">Télécharger</button>' +
+      '<button type="button" data-action="fermer" aria-label="Fermer">✕</button></div>' +
+      '<pre tabindex="0"><code></code></pre>';
+    panneau.querySelector(".code-nom").textContent = nom;
+    document.body.appendChild(panneau);
+    const zone = panneau.querySelector("code");
+    const ecrire = function () {
+      const h = texte.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      /* repérage discret : commentaires, blocs « ::: » */
+      zone.innerHTML = h.replace(/&lt;!--[\s\S]*?--&gt;|^[ \t]*# .*$|^:{3,}.*$/gm, function (m) {
+        return '<span class="' + (m.charAt(0) === ":" ? "code-bloc" : "code-com") + '">' + m + "</span>";
+      });
+    };
+    ecrire();
+    let lu = false;
+    document.getElementById("btn-code").addEventListener("click", function () {
+      panneau.showModal();
+      /* en ligne : fichier .qmd placé à côté de la page ; à défaut (ou en ouverture locale), copie contenue dans la page */
+      if (lu || !/^https?:$/.test(location.protocol)) { return; }
+      lu = true;
+      fetch(new URL(nom, location.href)).then(function (rep) { return rep.ok ? rep.text() : ""; }).then(function (t) {
+        /* « --- » : en-tête YAML présent, donc bien le .qmd d'origine */
+        if (t.startsWith("---") && t !== texte) { texte = t; ecrire(); }
+      }).catch(function () {});
+    });
+    panneau.addEventListener("click", function (e) {
+      if (e.target === panneau) { panneau.close(); return; }
+      const b = e.target.closest("button");
+      if (!b) { return; }
+      if (b.dataset.action === "fermer") { panneau.close(); }
+      if (b.dataset.action === "telecharger") {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([texte], { type: "text/markdown;charset=utf-8" }));
+        a.download = nom;
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      }
+      if (b.dataset.action === "copier") {
+        const dire = function (m) { b.textContent = m; setTimeout(function () { b.textContent = "Copier"; }, 1500); };
+        const secours = function () {
+          const sel = window.getSelection(); sel.selectAllChildren(zone);
+          dire(document.execCommand("copy") ? "Copié ✓" : "Texte sélectionné");
+        };
+        if (navigator.clipboard) { navigator.clipboard.writeText(texte).then(function () { dire("Copié ✓"); }, secours); } else { secours(); }
+      }
+    });
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  setCorrige(avecCorrige && params.has("corrige"));
+  if (params.get("pdf") === "complet") { prepareCombined(); }
+
+  ajusterRacines();
+  controler();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () {
+      ajusterRacines();
+      controler();
+      if (document.body.classList.contains("printing-combined")) { prepareCombined(); }
+    });
+  }
+
+  window.coursQmd = { setCorrige: setCorrige, printCurrentPage: printCurrentPage, printCombinedPDF: printCombinedPDF };
+})();
+</script>
+<script>
+/* v italique pointu (police « V pointu » du préambule) et prime de f′ : formules MathML et textes des figures SVG */
+(function () {
+  "use strict";
+  const V = "\u{1D463}";
+  document.querySelectorAll("math mi").forEach(function (mi) {
+    if (mi.textContent === "v" || mi.textContent === V) {
+      mi.textContent = "v"; mi.setAttribute("mathvariant", "normal"); mi.classList.add("v-pointu");
+    }
+  });
+  /* f′ : le glyphe ′ de la police est déjà surélevé ; en exposant (msup), il serait trop haut et détaché */
+  document.querySelectorAll("math msup").forEach(function (m) {
+    const e = m.lastElementChild;
+    if (m.children.length !== 2 || !/^[\u2032\u2033]$/.test(e.textContent.trim())) { return; }
+    const r = document.createElementNS("http://www.w3.org/1998/Math/MathML", "mrow");
+    const o = document.createElementNS("http://www.w3.org/1998/Math/MathML", "mi");
+    o.setAttribute("mathvariant", "normal"); o.className = "prime"; o.textContent = e.textContent.trim();
+    /* écart avant le ′ : plus grand après f, dont le crochet déborde à droite ; repris en partie avant la parenthèse */
+    const base = m.firstElementChild.textContent.trim();
+    const estF = base === "f" || base === "\u{1D453}";
+    o.style.marginInlineStart = estF ? "0.13em" : (/\)$/.test(base) ? "-0.08em" : "0.05em");
+    o.style.marginInlineEnd = estF ? "-0.07em" : "-0.03em";
+    r.appendChild(m.firstElementChild); r.appendChild(o); m.replaceWith(r);
+  });
+  /* \overline (conjugué, événement contraire) : l'accent ¯ ne s'étire pas avec la police ; trait tracé sur toute la largeur */
+  document.querySelectorAll("math mover").forEach(function (m) {
+    if (m.children.length !== 2 || !/^[\u00AF\u203E\u0305\u0304]$/.test(m.lastElementChild.textContent.trim())) { return; }
+    const r = document.createElementNS("http://www.w3.org/1998/Math/MathML", "mrow");
+    r.setAttribute("class", "barre");
+    r.setAttribute("style", "border-top: 0.055em solid currentColor; padding-top: 0.09em; margin: 0 0.05em;");
+    r.appendChild(m.firstElementChild); m.replaceWith(r);
+    /* au dénominateur : écart avec le trait de fraction */
+    const f = r.closest("mfrac");
+    if (f && f.lastElementChild.contains(r)) { r.style.marginTop = "0.16em"; }
+  });
+  /* f italique en début de formule : son crochet déborde à gauche et mange l'espace qui précède */
+  document.querySelectorAll("math").forEach(function (m) {
+    const t = m.textContent.trim();
+    if (m.getAttribute("display") !== "block" && (t.charAt(0) === "f" || t.indexOf("\u{1D453}") === 0)) { m.style.marginInlineStart = "0.14em"; }
+  });
+  document.querySelectorAll("svg text, svg tspan").forEach(function (t) {
+    if (t.children.length === 0 && t.textContent.indexOf(V) >= 0) {
+      t.innerHTML = t.textContent.split(V).join('<tspan class="v-pointu">v</tspan>');
+    }
+  });
+})();
+</script>
