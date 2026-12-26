@@ -52,7 +52,7 @@ Les pages des 1STI proposent « Afficher le corrigé » et « PDF » ; ajouter `
 
 ### Livres du professeur
 
-Toutes les leçons d'un niveau, à feuilleter : prérequis et plan, activités, cours, synthèse, exercices, avec les corrigés.
+Toutes les leçons d'un niveau, à feuilleter : prérequis et plan, activités, cours, synthèse, exercices, avec les corrigés. En dernière page : où est traité chaque point du programme.
 
 - Première STI2D
   https://riquetmaths.github.io/travail/prof/1STI/Cours/LivreProf/index.html
@@ -63,7 +63,7 @@ Toutes les leçons d'un niveau, à feuilleter : prérequis et plan, activités, 
 
 - Les dossiers reprennent l'arborescence du dépôt de travail (`1STI/Cours/…`) ; seuls des `.html` autonomes sont publiés ici (pages Quarto, figures 3D interactives).
 - Les PDF reliés par une page (fiches, corrigés, corrections détaillées) sont rangés à côté d’elle, exactement comme dans la collection PDF locale : la même page `index.html` fonctionne ainsi en local, sur la clé USB et en ligne, sans modifier ses liens relatifs.
-- `prof/` : livres du professeur, rangés selon la même arborescence (`prof/1STI/Cours/LivreProf/`, `prof/1EDS/Cours/LivreProfSeb/`). Ils sont produits par le dépôt de travail : ne rien y modifier à la main.
+- `prof/` : livres du professeur, rangés selon la même arborescence (`prof/1STI/Cours/LivreProf/`, `prof/1EDS/Cours/LivreProfSeb/`), et programmes officiels qu'ils citent (`prof/1STI/Programme/`, `prof/1EDS/Programme/`, `prof/2de/Programme/`). Ils sont produits par le dépôt de travail : ne rien y modifier à la main.
 - `communs/` : style, scripts et filtre partagés par les cours Quarto. Inutiles pour consulter les pages, ils servent à recompiler un `.qmd` qui les déclare dans son en-tête, depuis la racine du dépôt : `quarto render 1STI/Cours/1STI_Ch03_Trigo_SPE/1STI_Ch03_Trigo_Synthese.qmd`.
 - `.nojekyll` : indispensable pour que GitHub Pages serve les dossiers commençant par `_` (`_TEDS/`).
 - `Font/` : polices partagées par toutes les pages (Source Sans 3, TeX Gyre Schola Math, α de Garamond-Math, 𝒮 de STIX Two Math, v italique de Libertinus Serif, DejaVu Sans Mono). Chaque page cherche d'abord la police installée, puis `Font/` à côté d'elle et dans les dossiers parents (jusqu'à 3 niveaux, 5 pour les livres de `prof/`), sinon les polices habituelles du navigateur. Un seul dossier `Font/` à la racine suffit donc : ne pas le déplacer.

@@ -2176,9 +2176,9 @@ vertical-align: -.125em;
 
 
 
-<section id="première-eds-1edseb-où-est-traité-le-programme" class="level1">
-<h1>Première EDS (1EDSeb) : où est traité le programme ?</h1>
-<p>Programme officiel : spécialité mathématiques de première (BO d’avril 2026). Leçons : <a href="index.html">sommaire</a>. État au 26 décembre 2026.</p>
+<section id="première-eds-où-est-traité-le-programme" class="level1">
+<h1>Première EDS : où est traité le programme ?</h1>
+<p>Programme officiel : <a href="../../../Programme/1EDS_Programme_2026-04.html">spécialité mathématiques de première</a> (BO d’avril 2026). Leçons : <a href="index.html">sommaire</a>. État au 26 décembre 2026.</p>
 <p>✅ traité · 🟡 en partie · ❌ absent</p>
 <table class="caption-top table">
 <thead>
@@ -2954,7 +2954,7 @@ vertical-align: -.125em;
 </section>
 <section id="à-changer-en-2027-2028" class="level2">
 <h2 class="anchored" data-anchor-id="à-changer-en-2027-2028">À changer en 2027-2028</h2>
-<p>En 2026-2027, les élèves de première ont suivi l’ancien programme de seconde (2019). En 2027-2028, ils auront suivi le nouveau. Le programme de première ne change pas : ce sont les acquis des élèves qui changent.</p>
+<p>En 2026-2027, les élèves de première ont suivi l’ancien programme de seconde (2019). En 2027-2028, ils auront suivi <a href="../../../../2de/Programme/2de_Programme_2026.html">le nouveau</a>. Le programme de première ne change pas : ce sont les acquis des élèves qui changent.</p>
 <p><strong>Dans toutes les leçons :</strong> la contraposée, le produit cartésien et la notation <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{Card}(A)</annotation></semantics></math> auront été vus en seconde. Ils seront à réutiliser, sans les introduire.</p>
 <table class="caption-top table">
 <thead>
@@ -3425,4 +3425,57 @@ quarto render 1EDS/CourSeb/1EDSeb_00_Sommaire/1EDSeb_Programme_Suivi.md --to htm
 
 
 
-</body></html>
+<style>
+#livre-barre { position: fixed; left: 18px; bottom: 18px; z-index: 1001; display: flex; gap: 6px; }
+#livre-barre > * { width: 42px; height: 44px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 10px; background: #1e293b; color: #fff; font: 600 20px/1 "Source Sans 3", system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+#livre-barre > :hover { background: #334155; }
+/* zone transparente autour des boutons « corrigé » et « PDF » : elle ne doit pas prendre les clics de la page */
+#fab-container { pointer-events: none; }
+#fab-container .fab-btn { pointer-events: auto; }
+#livre-pied { box-sizing: border-box; width: min(210mm, 100%); margin: 0 auto; display: flex; justify-content: space-between; gap: 12px; font: 600 15px/1.3 "Source Sans 3", system-ui, sans-serif; }
+#livre-pied a { max-width: 48%; padding: 10px 16px; border-radius: 10px; background: #fff; color: #2f557f; text-decoration: none; box-shadow: 0 1px 5px rgba(0,0,0,.18); }
+#livre-pied a:hover { background: #f0f4fa; }
+#livre-pied .suivant { margin-left: auto; text-align: right; }
+#livre-pied small { display: block; font-weight: 400; color: #64748b; }
+#livre-menu { width: min(350px, 88vw); height: 100%; max-height: none; margin: 0; padding: 14px 16px 80px; box-sizing: border-box; border: 0; overflow-y: auto; background: #fff; color: #111827; font: 15px/1.35 "Source Sans 3", system-ui, sans-serif; box-shadow: 4px 0 24px rgba(0,0,0,.25); }
+#livre-menu::backdrop { background: rgba(15,23,42,.4); }
+#livre-menu a { display: block; padding: 5px 8px; border-radius: 6px; color: #2f557f; text-decoration: none; }
+#livre-menu a:hover { background: #f0f4fa; }
+#livre-menu a[aria-current] { background: #dfe8f3; font-weight: 700; }
+#livre-menu summary { padding: 6px 0; font-weight: 700; cursor: pointer; }
+#livre-menu details { border-top: 1px solid #e5e7eb; }
+#livre-menu details > a { margin-left: 14px; }
+#livre-menu .fermer { float: right; border: 0; background: none; font-size: 24px; line-height: 1; cursor: pointer; }
+@media screen and (max-width: 840px) { #livre-barre { left: 8px; bottom: 10px; gap: 4px; } #livre-barre > * { width: 34px; height: 42px; } #livre-barre > .chapitre { display: none; } #livre-pied { padding: 0 8px; } }
+@media print { #livre-barre, #livre-menu, #livre-pied { display: none !important; } }
+</style><nav id="livre-pied" aria-label="Pages voisines"><a class="precedent" href="../1EDSeb_12_Variables-aleatoires/1EDSeb_Variables-aleatoires_Exos.html"><small>Variables aléatoires</small>‹ Exercices</a></nav><dialog id="livre-menu" aria-label="Menu du livre"><form method="dialog"><button class="fermer" aria-label="Fermer">×</button></form><a href="../1EDSeb_00_Sommaire/index.html">Sommaire</a><details><summary>Second degré : forme factorisée</summary><a href="../1EDSeb_01_Second-degre-forme-factorisee/1EDSeb_2ndegre-ff_Prerequis-et-plan.html">Prérequis et plan</a><a href="../1EDSeb_01_Second-degre-forme-factorisee/1EDSeb_2ndegre-ff_Activite-preparatoire1_Drapeau-danois.html">Activité 1</a><a href="../1EDSeb_01_Second-degre-forme-factorisee/1EDSeb_2ndegre-ff_Activite-preparatoire2_Benefice.html">Activité 2</a><a href="../1EDSeb_01_Second-degre-forme-factorisee/1EDSeb_2ndegre-ff.html">Cours</a><a href="../1EDSeb_01_Second-degre-forme-factorisee/1EDSeb_2ndegre-ff_Synthese.html">Synthèse</a><a href="../1EDSeb_01_Second-degre-forme-factorisee/1EDSeb_2ndegre-ff_Exos.html">Exercices</a></details><details><summary>Trigonométrie</summary><a href="../1EDSeb_02_Trigonometrie/1EDSeb_Trigo_Prerequis-et-plan.html">Prérequis et plan</a><a href="../1EDSeb_02_Trigonometrie/1EDSeb_Trigo.html">Cours</a><a href="../1EDSeb_02_Trigonometrie/1EDSeb_Trigo_Synthese.html">Synthèse</a><a href="../1EDSeb_02_Trigonometrie/1EDSeb_Trigo_Exos.html">Exercices</a></details><details><summary>Second degré : forme canonique</summary><a href="../1EDSeb_03_Second-degre-forme-canonique/1EDSeb_2ndegre-fc_Prerequis-et-plan.html">Prérequis et plan</a><a href="../1EDSeb_03_Second-degre-forme-canonique/1EDSeb_2ndegre-fc.html">Cours</a><a href="../1EDSeb_03_Second-degre-forme-canonique/1EDSeb_2ndegre-fc_Synthese.html">Synthèse</a><a href="../1EDSeb_03_Second-degre-forme-canonique/1EDSeb_2ndegre-fc_Exos.html">Exercices</a></details><details><summary>Suites numériques</summary><a href="../1EDSeb_04_Suites/1EDSeb_Suites_Prerequis-et-plan.html">Prérequis et plan</a><a href="../1EDSeb_04_Suites/1EDSeb_Suites_Activite-preparatoire.html">Activité</a><a href="../1EDSeb_04_Suites/1EDSeb_Suites.html">Cours</a><a href="../1EDSeb_04_Suites/1EDSeb_Suites_Synthese.html">Synthèse</a><a href="../1EDSeb_04_Suites/1EDSeb_Suites_Exos.html">Exercices</a></details><details><summary>Nombres et fonctions dérivées</summary><a href="../1EDSeb_05_Nombres-et-Fonctions-derivees/1EDSeb_Nombres-et-Fonctions-derivees_Prerequis-et-plan.html">Prérequis et plan</a><a href="../1EDSeb_05_Nombres-et-Fonctions-derivees/1EDSeb_Nombres-et-Fonctions-derivees_Activite-preparatoire.html">Activité</a><a href="../1EDSeb_05_Nombres-et-Fonctions-derivees/1EDSeb_Nombres-et-Fonctions-derivees.html">Cours</a><a href="../1EDSeb_05_Nombres-et-Fonctions-derivees/1EDSeb_Nombres-et-Fonctions-derivees_Synthese.html">Synthèse</a><a href="../1EDSeb_05_Nombres-et-Fonctions-derivees/1EDSeb_Nombres-et-Fonctions-derivees_Exos.html">Exercices</a></details><details><summary>Probabilités conditionnelles</summary><a href="../1EDSeb_06_Probabilites-conditionnelles/1EDSeb_Probas-conditionnelles_Prerequis-et-plan.html">Prérequis et plan</a><a href="../1EDSeb_06_Probabilites-conditionnelles/1EDSeb_Probas-conditionnelles_Activite-preparatoire.html">Activité</a><a href="../1EDSeb_06_Probabilites-conditionnelles/1EDSeb_Probas-conditionnelles.html">Cours</a><a href="../1EDSeb_06_Probabilites-conditionnelles/1EDSeb_Probas-conditionnelles_Synthese.html">Synthèse</a><a href="../1EDSeb_06_Probabilites-conditionnelles/1EDSeb_Probas-conditionnelles_Exos.html">Exercices</a></details><details><summary>Étude de fonction</summary><a href="../1EDSeb_07_Etude-de-fonction/1EDSeb_Etude-de-fonction_Prerequis-et-plan.html">Prérequis et plan</a><a href="../1EDSeb_07_Etude-de-fonction/1EDSeb_Etude-de-fonction.html">Cours</a><a href="../1EDSeb_07_Etude-de-fonction/1EDSeb_Etude-de-fonction_Synthese.html">Synthèse</a><a href="../1EDSeb_07_Etude-de-fonction/1EDSeb_Etude-de-fonction_Exos.html">Exercices</a><a href="../1EDSeb_07_Etude-de-fonction/1EDSeb_Etude-de-fonction_TP_Newton.html">TP : méthode de Newton</a></details><details><summary>Produit scalaire</summary><a href="../1EDSeb_08_Produit-scalaire/1EDSeb_Produit-scalaire_Prerequis-et-plan.html">Prérequis et plan</a><a href="../1EDSeb_08_Produit-scalaire/1EDSeb_Produit-scalaire_Activite-preparatoire.html">Activité</a><a href="../1EDSeb_08_Produit-scalaire/1EDSeb_Produit-scalaire.html">Cours</a><a href="../1EDSeb_08_Produit-scalaire/1EDSeb_Produit-scalaire_Synthese.html">Synthèse</a><a href="../1EDSeb_08_Produit-scalaire/1EDSeb_Produit-scalaire_Exos.html">Exercices</a></details><details><summary>Suites arithmétiques et géométriques</summary><a href="../1EDSeb_09_Suites-arithmetiques-geometriques/1EDSeb_Suites-AG_Prerequis-et-plan.html">Prérequis et plan</a><a href="../1EDSeb_09_Suites-arithmetiques-geometriques/1EDSeb_Suites-AG_Activite-preparatoire.html">Activité</a><a href="../1EDSeb_09_Suites-arithmetiques-geometriques/1EDSeb_Suites-AG.html">Cours</a><a href="../1EDSeb_09_Suites-arithmetiques-geometriques/1EDSeb_Suites-AG_Synthese.html">Synthèse</a><a href="../1EDSeb_09_Suites-arithmetiques-geometriques/1EDSeb_Suites-AG_Exos.html">Exercices</a></details><details><summary>Fonction exponentielle</summary><a href="../1EDSeb_10_Exponentielle/1EDSeb_Exponentielle_Prerequis-et-plan.html">Prérequis et plan</a><a href="../1EDSeb_10_Exponentielle/1EDSeb_Exponentielle_Activite-preparatoire.html">Activité</a><a href="../1EDSeb_10_Exponentielle/1EDSeb_Exponentielle.html">Cours</a><a href="../1EDSeb_10_Exponentielle/1EDSeb_Exponentielle_Synthese.html">Synthèse</a><a href="../1EDSeb_10_Exponentielle/1EDSeb_Exponentielle_Exos.html">Exercices</a></details><details><summary>Équations de droites et de cercles</summary><a href="../1EDSeb_11_Equations-droites-cercles/1EDSeb_Droites-cercles_Prerequis-et-plan.html">Prérequis et plan</a><a href="../1EDSeb_11_Equations-droites-cercles/1EDSeb_Droites-cercles_Activite-preparatoire.html">Activité</a><a href="../1EDSeb_11_Equations-droites-cercles/1EDSeb_Droites-cercles.html">Cours</a><a href="../1EDSeb_11_Equations-droites-cercles/1EDSeb_Droites-cercles_Synthese.html">Synthèse</a><a href="../1EDSeb_11_Equations-droites-cercles/1EDSeb_Droites-cercles_Exos.html">Exercices</a></details><details><summary>Variables aléatoires</summary><a href="../1EDSeb_12_Variables-aleatoires/1EDSeb_Variables-aleatoires_Prerequis-et-plan.html">Prérequis et plan</a><a href="../1EDSeb_12_Variables-aleatoires/1EDSeb_Variables-aleatoires_Activite-preparatoire.html">Activité</a><a href="../1EDSeb_12_Variables-aleatoires/1EDSeb_Variables-aleatoires.html">Cours</a><a href="../1EDSeb_12_Variables-aleatoires/1EDSeb_Variables-aleatoires_Synthese.html">Synthèse</a><a href="../1EDSeb_12_Variables-aleatoires/1EDSeb_Variables-aleatoires_Exos.html">Exercices</a></details><a href="../1EDSeb_00_Sommaire/1EDSeb_Programme_Suivi.html" aria-current="page">Où est traité le programme ?</a></dialog><nav id="livre-barre" aria-label="Navigation du livre"><button type="button" title="Menu" aria-label="Menu">☰</button><a class="chapitre" href="../1EDSeb_12_Variables-aleatoires/1EDSeb_Variables-aleatoires_Prerequis-et-plan.html" title="Variables aléatoires : Prérequis et plan" aria-label="Variables aléatoires : Prérequis et plan">«</a><a class="prec" href="../1EDSeb_12_Variables-aleatoires/1EDSeb_Variables-aleatoires_Exos.html" title="Variables aléatoires : Exercices" aria-label="Variables aléatoires : Exercices">‹</a></nav><script>(function () {
+  var menu = document.getElementById("livre-menu"), barre = document.getElementById("livre-barre");
+  var feuilles = document.querySelector(".viewer-wrapper");
+  if (feuilles) { feuilles.appendChild(document.getElementById("livre-pied")); }   /* juste sous la dernière feuille */
+  barre.querySelector("button").onclick = function () {
+    menu.showModal();
+    var ici = menu.querySelector("[aria-current]");
+    if (ici) { ici.scrollIntoView({ block: "center" }); ici.focus(); }
+  };
+  menu.onclick = function (e) { if (e.target === menu) { menu.close(); } };
+  /* corrigé affiché : il le reste sur la page suivante */
+  function corrige() {
+    var page = document.querySelector(".page");
+    return document.getElementById("btn-toggle-corrige") && !(page && page.dataset.depart === "corrige")
+      ? document.body.classList.contains("show-corrige") : /[?&]corrige/.test(location.search);
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href");
+    if (!h || /^([a-z]+:|#|\/)/i.test(h)) { return; }
+    var m = /^([^?#]+\.html)(\?corrige)?(#.*)?$/.exec(h);
+    if (m) { a.setAttribute("href", m[1] + (corrige() ? "?corrige" : "") + (m[3] || "")); }
+  }, true);
+  /* flèches du clavier, sauf dans une figure à manipuler, un champ, le menu ou en pleine page */
+  document.addEventListener("keydown", function (e) {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || menu.open || document.querySelector(".pleine-page")) { return; }
+    var actif = document.activeElement;
+    if (actif && actif !== document.body && !actif.closest("#livre-barre, #livre-pied, #fab-container")) { return; }
+    var a = barre.querySelector(e.key === "ArrowRight" ? ".suiv" : e.key === "ArrowLeft" ? ".prec" : ".aucun");
+    if (a) { a.click(); }
+  });
+})();</script></body></html>
