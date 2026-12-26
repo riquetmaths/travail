@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>1EDSeb_Produit-scalaire_Activite-preparatoire</title>
+<style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+width: 0.8em;
+margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
+}
+</style>
+
+
+<!-- =====================================================================
+     communs/preamble-cours-qmd.html — PRÉAMBULE COMMUN DES COURS EN QUARTO (.qmd)
+     Style et polices des pages HTML de cours : activité, cours, exercices.
+     Appelé dans l'en-tête YAML du .qmd :
+       include-in-header:
+         - file: ../../../communs/preamble-cours-qmd.html
+       include-after-body:
+         - file: ../../../communs/scripts-cours-qmd.html
+     Avec embed-resources: true, Quarto RECOPIE ce fichier dans le .html produit :
+     la page reste autonome ; pour la publication web (dépôt travail), seul le
+     .html est à copier (et le dossier Font/ à la racine du site, déjà présent).
+
+     Charte (comme communs/preamble-cours.typ) : Définition bleu, Propriété rouge,
+     Exemple vert, Méthode violet, À retenir orange, Exercice vert.
+
+     Trois modes, choisis par l'attribut mode="…" de la première .page :
+       cours     : document complet, rien de masqué ; bouton PDF.
+       activite  : feuilles A4 à compléter ; réponses .corrige masquées
+                   (même mise en page) ; boutons Corrigé / PDF.
+       exos      : texte continu (classe .flux sur la page), corrigés
+                   ::: corrige-bloc masqués dans la version élève.
+                   Avec corrige-par-exo="oui" sur la .page : case « corrigé »
+                   dans le bandeau de chaque exercice (à l'écran seulement).
+     ===================================================================== -->
+<style>
+:root {
+--bg-app: #e5e7eb;
+--bg-page: #ffffff;
+--texte: #111827;
+--texte-secondaire: #4b5563;
+--bordure: #cbd5e1;
+--corrige-couleur: #14532d;
+--fab-bg: #1e293b;
+--fab-texte: #ffffff;
+
+--accent-bord: #507080;
+--accent-fond: #f0f4fa;
+--def: #5b7fa5; --def-fond: #f0f4fa;
+--prop: #b35050; --prop-fond: #f7eded;
+--ex: #5a8a5a; --ex-fond: #f5faf5;
+--meth: #4d004d; --meth-fond: #f9f2f9;
+--imp: #b07030; --imp-fond: #f5ede3;
+--gris-cadre: #646464;
+--courbe: #2563a6;
+--courbe2: #b35050;
+--courbe3: #2d8a4e;
+--courbe4: #b07030;
+}
+* { box-sizing: border-box; }
+html, body {
+margin: 0;
+padding: 0;
+background-color: var(--bg-app);
+color: var(--texte);
+-webkit-font-smoothing: antialiased;
+}
+.viewer-wrapper {
+width: 100%;
+min-height: 100vh;
+padding: 14px 10px 88px;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 14px;
+overflow-x: auto;
+-webkit-overflow-scrolling: touch;
+}
+
+.page {
+width: 210mm;
+min-width: 210mm;
+height: 297mm;
+min-height: 297mm;
+max-height: 297mm;
+padding: 5mm 10mm 6mm;
+background-color: var(--bg-page);
+color: var(--texte);
+box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+border-radius: 3px;
+display: flex;
+flex-direction: column;
+overflow: hidden;
+flex-shrink: 0;
+font-size: 11.8px;
+line-height: 1.36;
+}
+
+.page.flux {
+height: auto;
+max-height: none;
+min-height: 297mm;
+overflow: visible;
+display: block;
+}
+.page p { margin: 0; }
+.page p + p { margin-top: 1mm; }
+
+.petit-entete {
+display: flex;
+justify-content: space-between;
+align-items: baseline;
+font-size: 8pt;
+font-weight: 400;
+color: var(--texte-secondaire);
+border-bottom: 0.5pt solid var(--gris-cadre);
+padding-bottom: 1mm;
+margin-bottom: 5mm; 
+}
+.petit-entete .badge-version { font-weight: 700; color: var(--corrige-couleur); display: none; }
+body.show-corrige .petit-entete .badge-version,
+.page.is-corrige .petit-entete .badge-version { display: inline; }
+.page.is-eleve .petit-entete .badge-version { display: none !important; }
+
+
+.titre-cours {
+align-self: center;
+width: 85%;
+margin: 0 auto 1mm;
+background-color: var(--accent-fond);
+border: 1.5pt solid var(--accent-bord);
+border-radius: 6px;
+padding: 1.2mm 4mm 1.6mm;
+text-align: center;
+}
+.titre-cours .niveau {
+display: flex;
+justify-content: space-between;
+font-size: 12.5px;
+color: var(--texte-secondaire);
+}
+.titre-cours .titre { font-size: 22px; font-weight: 700; line-height: 1.15; margin-top: 0.5mm; }
+
+.titre-doc {
+font-size: 17px;
+font-weight: 700;
+line-height: 1.2;
+margin: 0 0 2.5mm;
+white-space: nowrap;
+}
+.intro { color: var(--texte-secondaire); margin-bottom: 2.5mm !important; }
+
+.rangee {
+display: grid;
+grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+column-gap: 5mm;
+align-items: start;
+}
+.rangee.interne { column-gap: 4mm; }
+.rangee.fig-droite { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.rangee.fig-gauche { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+.rangee.trois { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rangee > *, .pile > * { min-width: 0; }
+.pile { display: flex; flex-direction: column; }
+.pile > h3.sous-partie:first-child, .pile > h2.partie:first-child { margin-top: 0; }
+
+.cols {
+display: grid;
+grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+gap: 4mm;
+flex: 1;
+min-height: 0;
+}
+.col { display: flex; flex-direction: column; gap: 2.5mm; min-width: 0; }
+.col > .remplir { flex: 1; }
+
+.page h2.partie {
+font-size: 16px;
+font-weight: 700;
+line-height: 1.2;
+margin: 4mm 0 2mm;
+padding-bottom: 0.6mm;
+border-bottom: 1.2pt solid var(--accent-bord);
+}
+.petit-entete + h2.partie, .titre-cours + h2.partie { margin-top: 2mm; }
+.page h3.sous-partie { font-size: 13.5px; font-weight: 700; line-height: 1.2; margin: 2.6mm 0 1.6mm; }
+
+.bloc {
+--c: var(--def);
+--f: var(--def-fond);
+border: 1pt solid var(--c);
+border-radius: 4px;
+background-color: var(--f);
+margin: 0 0 2.4mm;
+padding: 0 0 1.6mm;
+break-inside: avoid;
+-webkit-print-color-adjust: exact;
+print-color-adjust: exact;
+}
+.bloc::before {
+display: block;
+background-color: var(--c);
+color: #ffffff;
+font-weight: 700;
+font-size: 11px;
+line-height: 1.2;
+padding: 0.35mm 2.1mm 0.45mm;
+margin-bottom: 1mm;
+border-radius: 2.5px 2.5px 0 0;
+}
+.bloc > * { margin-left: 2.1mm !important; margin-right: 2.1mm !important; }
+.bloc > * + * { margin-top: 1mm !important; }
+.bloc ul, .bloc ol { padding-left: 4.5mm; margin-top: 0; margin-bottom: 0; }
+.bloc li + li { margin-top: 0.6mm; }
+.definition { --c: var(--def); --f: var(--def-fond); }
+.definition::before { content: "Définition " attr(data-suffixe); }
+.propriete { --c: var(--prop); --f: var(--prop-fond); }
+.propriete::before { content: "Propriété " attr(data-suffixe); }
+.methode { --c: var(--meth); --f: var(--meth-fond); }
+.methode::before { content: "Méthode " attr(data-suffixe); }
+.exemple { --c: var(--ex); --f: var(--ex-fond); }
+.exemple::before { content: "Exemple " attr(data-suffixe); }
+.demo { --c: var(--gris-cadre); --f: #fafafa; }
+.demo::before { content: "Démonstration " attr(data-suffixe); }
+
+.exercice { --c: var(--ex); --f: #ffffff; }
+.exercice::before { content: attr(data-titre); }
+
+.exo-block {
+border: 1px solid var(--bordure);
+border-radius: 7px;
+padding: 1.6mm 2.3mm;
+background-color: var(--bg-page);
+display: flex;
+flex-direction: column;
+gap: 1mm;
+}
+.exo-block > h2 {
+margin: 0 0 0.5mm;
+font-size: 12px;
+font-weight: 700;
+line-height: 1.3;
+text-transform: uppercase;
+letter-spacing: 0.03em;
+color: var(--accent-bord);
+display: flex;
+align-items: center;
+gap: 5px;
+}
+.exo-block > h2::before {
+content: "";
+display: inline-block;
+width: 3.5px;
+height: 10px;
+background-color: var(--accent-bord);
+border-radius: 2px;
+}
+.exo-block p + p { margin-top: 0; }
+
+.retenir {
+--c: var(--imp);
+--f: var(--imp-fond);
+padding: 1.2mm 0;
+color: var(--imp);
+font-weight: 700;
+}
+.retenir::before { display: none; }
+.retenir math { color: var(--imp); }
+
+.rappel {
+border-left: 3px solid var(--def);
+background-color: var(--def-fond);
+border-radius: 0 5px 5px 0;
+padding: 0.8mm 2mm;
+font-size: 11.2px;
+}
+.rappel p + p { margin-top: 0.4mm; }
+
+.remarque { font-style: italic; font-size: 10.6px; color: #374151; }
+.remarque::before { content: "Remarque : "; font-weight: 600; }
+.attention { font-size: 10.6px; color: #7f1d1d; }
+.attention::before { content: "Attention : "; font-weight: 700; }
+.remarque > p:first-child, .attention > p:first-child { display: inline; }
+.sous-titre { font-weight: 700; color: var(--texte-secondaire); }
+.aeree { padding: 2mm 0 !important; } 
+.centre { text-align: center; }
+.nowrap { white-space: nowrap; }
+.petit { font-size: 10.6px; }
+
+.lignes { display: flex; flex-direction: column; gap: 0.4mm; }
+.lignes > p { display: flex; align-items: baseline; gap: 5px; flex-wrap: nowrap; margin: 0 !important; }
+.q-idx { font-weight: 700; flex-shrink: 0; }
+.blank-slot {
+display: inline-flex;
+align-items: flex-end;
+justify-content: flex-start;
+min-height: 7mm;
+border-bottom: 1.2px dotted #6b7280;
+padding: 0 3px 1px;
+vertical-align: baseline;
+}
+.blank-slot.grow { flex: 1; min-width: 14mm; }
+.blank-slot.w-xs { width: 9mm; flex-shrink: 0; justify-content: center; }
+.blank-slot.w-sm { width: 14mm; flex-shrink: 0; justify-content: center; }
+.blank-slot.w-md { width: 24mm; flex-shrink: 0; justify-content: center; }
+.blank-slot.w-lg { width: 36mm; flex-shrink: 0; justify-content: center; }
+.blank-slot .corrige { white-space: normal; line-height: 1.3; }
+
+.resultat {
+background-color: #dcfce7;
+border: 1.3px solid #14532d;
+border-radius: 3px;
+display: inline-block;
+padding: 0.3mm 3px;
+line-height: 1.3;
+font-weight: 800;
+white-space: nowrap;
+-webkit-print-color-adjust: exact;
+print-color-adjust: exact;
+}
+.resultat math { font-weight: 700; }
+
+.write-frame {
+border: 1px solid var(--bordure);
+border-radius: 6px;
+padding: 1mm 2mm;
+background-color: var(--bg-page);
+display: flex;
+flex-direction: column;
+overflow: hidden;
+}
+.frame-enonce { padding-bottom: 0.6mm; border-bottom: 1px dashed var(--bordure); flex-shrink: 0; }
+.frame-body { position: relative; flex: 1; padding-top: 0.6mm; overflow: hidden; }
+.student-ruled-lines {
+position: absolute;
+inset: 2px 0 0 0;
+display: flex;
+flex-direction: column;
+justify-content: space-evenly;
+pointer-events: none;
+}
+.student-ruled-lines span { display: block; width: 100%; border-bottom: 1px dotted #cbd5e1; height: 1px; }
+.frame-corrige-text { position: relative; z-index: 1; font-size: 9.2pt; line-height: 1.3; }
+.frame-corrige-text > * + * { margin-top: 0.5mm !important; }
+
+.corrige, .corrige math { color: var(--corrige-couleur) !important; }
+
+.corrige { font-weight: 600; opacity: 0; visibility: hidden; }
+.corrige-svg { opacity: 0; visibility: hidden; }
+body.show-corrige .corrige, body.show-corrige .corrige-svg,
+.page.is-corrige .corrige, .page.is-corrige .corrige-svg,
+.page[data-mode="cours"] .corrige, .page[data-mode="cours"] .corrige-svg { opacity: 1; visibility: visible; }
+.page.is-eleve .corrige, .page.is-eleve .corrige-svg { opacity: 0 !important; visibility: hidden !important; }
+body.show-corrige .student-ruled-lines, .page.is-corrige .student-ruled-lines { opacity: 0; visibility: hidden; }
+.page.is-eleve .student-ruled-lines { opacity: 1 !important; visibility: visible !important; }
+
+.si-corrige { display: none; }
+body.show-corrige .si-corrige, .page.is-corrige .si-corrige { display: inline; }
+body.show-corrige .si-eleve, .page.is-corrige .si-eleve { display: none; }
+.page.is-eleve .si-corrige { display: none !important; }
+.page.is-eleve .si-eleve { display: inline !important; }
+
+.corrige-bloc { display: none; }
+body.show-corrige .corrige-bloc, .page.is-corrige .corrige-bloc { display: block; }
+.page.is-eleve .corrige-bloc { display: none !important; }
+.corrige-bloc {
+border-top: 0.8pt solid #111827;
+margin-top: 1.6mm !important;
+padding-top: 1.2mm;
+font-size: 9pt;
+line-height: 1.35;
+}
+.corrige-bloc::before { content: "Corrigé : "; color: #c00000; font-weight: 700; }
+.corrige-bloc > p:first-child { display: inline; }
+.corrige-bloc > * + * { margin-top: 0.8mm !important; }
+.corrige-bloc .corrige { opacity: 1; visibility: visible; }
+
+.exercice.montre-corrige .corrige-bloc { display: block; }
+:is(.exercice, .exo-block).montre-corrige .frame-body:has(> .corrige:not(.reponse-cachee)) .student-ruled-lines { opacity: 0; visibility: hidden; }
+:is(.exercice, .exo-block).montre-corrige .corrige, :is(.exercice, .exo-block).montre-corrige .corrige-svg { opacity: 1; visibility: visible; }
+.case-corrige { display: none; }
+@media screen {
+.avec-case { position: relative; }
+.avec-case::before { padding-right: 22mm; }
+.case-corrige {
+position: absolute;
+top: 0;
+right: 0;
+margin: 0 !important;
+padding: 0.35mm 1.6mm 0.45mm 4mm;
+display: flex;
+align-items: center;
+gap: 1mm;
+color: #ffffff;
+font-size: 11px;
+line-height: 1.2;
+cursor: pointer;
+user-select: none;
+}
+.case-corrige input { width: 11px; height: 11px; margin: 0; accent-color: #ffffff; cursor: pointer; }
+.case-corrige:hover { text-decoration: underline; }
+.case-corrige:focus-within { outline: 1.5px solid #ffffff; outline-offset: -2px; }
+}
+
+.cases-questions { display: none; }
+.viewer-wrapper .question-cachee { display: none !important; }
+
+.viewer-wrapper .reponse-cachee :is(.corrige, .corrige-svg), .viewer-wrapper .corrige.reponse-cachee { visibility: hidden !important; }
+
+svg [data-solo]:not([data-papier]) { display: none; }
+
+@media screen { .viewer-wrapper svg [data-papier]:not(.solo-visible) { display: none; } }
+.viewer-wrapper svg [data-solo].solo-visible { display: inline; }
+svg [data-solo] text { paint-order: stroke; stroke: #ffffff; stroke-width: 0.9px; stroke-linejoin: round; }
+@media screen {
+.cases-questions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 0.5mm 3mm; margin-top: 1mm !important; font-size: 10.5px; line-height: 1.2; color: #3f6b3f; user-select: none; }
+.cases-questions.nombreuses { column-gap: 1.8mm; } 
+.cases-questions label { display: flex; align-items: center; gap: 1mm; font-weight: 700; cursor: pointer; }
+.groupe-parties { display: flex; align-items: center; gap: 2mm; font-weight: 700; }
+.groupe-parties label { font-weight: 400; }
+.cases-questions.serrees { column-gap: 1.6mm; } .cases-questions.serrees label { gap: 0.4mm; } 
+.cases-questions .nom-maths { font-weight: 400; font-family: "Maths Schola", math, serif; font-size: 1.1em; }
+.cases-questions input { width: 11px; height: 11px; margin: 0; accent-color: #3f6b3f; cursor: pointer; }
+}
+
+.propriete-corrige {
+border: 0.6pt solid #c00000;
+padding: 1mm;
+margin: 0.8mm 0;
+font-size: 8pt;
+line-height: 1.3;
+width: fit-content;
+max-width: 100%;
+}
+.propriete-corrige, .propriete-corrige p, .propriete-corrige math { color: var(--texte) !important; font-weight: 400; }
+
+.avec-rappel { display: grid; grid-template-columns: minmax(0, 1fr) fit-content(42%); column-gap: 7mm; align-items: center; }
+.avec-rappel > .propriete-corrige { position: relative; margin: 0; }
+.avec-rappel > .propriete-corrige::before {
+content: "";
+position: absolute;
+left: -6mm;
+top: 50%;
+width: 5.2mm;
+height: 3.2mm;
+border-left: 0.8pt solid #c00000;
+border-bottom: 0.8pt solid #c00000;
+border-radius: 0 0 0 3.2mm;
+transform: translateY(-100%);
+}
+.avec-rappel > .propriete-corrige::after {
+content: "";
+position: absolute;
+left: -6.95mm;
+top: calc(50% - 3.5mm);
+border: 1mm solid transparent;
+border-bottom: 1.6mm solid #c00000;
+border-top: 0;
+}
+
+.tableau table { border-collapse: collapse; margin: 0.6mm auto; }
+.tableau th, .tableau td { border: 0.8px solid #374151; padding: 0.6mm 2.4mm; text-align: center; font-weight: 400; }
+.tableau thead th { background: var(--accent-fond); }
+.tableau tbody td:first-child { background: var(--accent-fond); }
+.tableau.gauche table { margin-left: 0; }
+/* ================= TABLEUR ET PYTHON (comme le DS de suites) =================
+<table class="tableur"><tr><td></td><th>A</th></tr><tr><td>1</td><td>5</td></tr>…</table>
+   <pre class="py"><span class="kw">def</span> <span class="fn">terme</span>(n): …</pre>
+   <span class="case"></span> case à cocher */
+table.tableur { border-collapse: collapse; line-height: 1.25; margin: 0.6mm auto; }
+.tableur td, .tableur th { border: 0.5pt solid #374151; padding: 0.2mm 1.8mm; text-align: right; min-width: 7mm; font-weight: 400; }
+.tableur tr > :first-child, .tableur tr:first-child > * { background: #e9edef; text-align: center; }
+.tableur td.vide { background: #fff; }
+.tableur .formule { font-family: "DejaVu Sans Mono", ui-monospace, Menlo, monospace; font-size: 0.88em; }
+pre.py { margin: 1mm 0; font-size: 9pt; line-height: 1.35; background: #f2f3f4; padding: 0.8mm 2.5mm; white-space: pre; border-radius: 1mm; }
+.py .kw { color: #13852c; font-weight: 700; } .py .fn { color: #153db5; } .py .cm { color: #6b7280; font-style: italic; }
+.case { display: inline-block; width: 2.7mm; height: 2.7mm; border: 0.6pt solid #000; margin-right: 1mm; vertical-align: -0.3mm; }
+
+/* ================= FIGURES SVG ================= */
+.fig-wrap { display: flex; justify-content: center; align-items: center; gap: 3mm; }
+.fig-wrap svg { display: block; height: auto; }
+/* Figures à manipuler : classe .animee (figure), .trace (programme pas à pas) ou .convertisseur (saisie).
+   scripts-cours-qmd.html y ajoute seul le repère « interactif » (coin haut droit ;
+   coin gauche avec la classe .repere-gauche, au-dessus de la figure avec .repere-haut). Les poignées .prise clignotent jusqu'au
+   premier déplacement. Rien de tout cela n'est imprimé. */
+.animee { position: relative; }
+.animee svg text { pointer-events: none; user-select: none; -webkit-user-select: none; }
+.repere-interactif { display: inline-flex; align-items: center; gap: 0.8mm; padding: 0.5mm 1.5mm 0.5mm 1.1mm; border-radius: 3mm; background: #1e3a8a; color: #fff; font: 600 9px/1.2 "Source Sans 3", system-ui, sans-serif; white-space: nowrap; }
+.repere-interactif svg { display: block; margin: 0 !important; width: 10px; height: 10px; }
+.animee > .repere-interactif { position: absolute; top: 0; right: 0; z-index: 2; pointer-events: none; }
+.animee.repere-gauche > .repere-interactif { right: auto; left: 0; } .animee.repere-haut > .repere-interactif { top: -4mm; }
+@keyframes appel-prise { 50% { fill-opacity: 0.45; } }
+.prise { animation: appel-prise 1.6s ease-in-out infinite; }
+.utilisee .prise { animation: none; }
+@media (prefers-reduced-motion: reduce) { .prise { animation: none; } }
+@media print { .repere-interactif, .bouton-plein { display: none !important; } }
+/* Logo « pleine page » des encadrés (pleine-page="oui" sur la .page) : à droite du bandeau */
+.bouton-encadre, .coin-bandeau { display: none; }
+@media screen {
+  .avec-logo { position: relative; }
+  .avec-logo::before { padding-right: 7mm; }
+  .bouton-encadre { position: absolute; top: 0; right: 0; z-index: 3; margin: 0 !important; width: 6.5mm; height: 3.9mm; padding: 0; display: flex; align-items: center; justify-content: center; border: 0; background: none; color: #fff; opacity: 0.75; cursor: pointer; }
+  .bouton-encadre:hover, .bouton-encadre:focus-visible { opacity: 1; }
+  .bouton-encadre svg { display: block; width: 2.9mm; height: 2.9mm; margin: 0; }
+  /* exercice avec case « corrigé » : logo à gauche de la case ; agrandi, la croix passe dans le coin */
+  .avec-case.avec-logo::before { padding-right: 27mm; }
+  .avec-case > .coin-bandeau { position: absolute; top: 0; right: 0; z-index: 3; margin: 0 !important; display: flex; align-items: stretch; }
+  .coin-bandeau > .case-corrige { position: static; padding-left: 1.2mm; }
+  .coin-bandeau > .bouton-encadre { position: static; height: auto; width: 6mm; }
+  .pleine-page > .coin-bandeau > .bouton-encadre { order: 1; }
+  /* activité : mêmes commandes à droite du titre de l'encadré ; la feuille s'allonge pour les cases des questions */
+  .page.avec-questions { height: auto; max-height: none; }
+  .exo-block.avec-case > h2, .exo-block.avec-logo > h2 { padding-right: 26mm; }
+  .exo-block > .coin-bandeau { top: 1.2mm; right: 1mm; height: 5mm; }
+  .exo-block .case-corrige, .exo-block .bouton-encadre { color: var(--accent-bord); }
+  .exo-block .case-corrige input { accent-color: #3f6b3f; }
+  .exo-block .case-corrige:focus-within { outline-color: var(--accent-bord); }
+  .exo-block.pleine-page { padding: 2mm 3mm; border: 0; }
+  .exo-block.pleine-page .write-frame { flex: 1 0 auto !important; height: auto !important; min-height: 17mm; }
+  :is(.bloc, .exo-block).pleine-page { position: fixed; inset: 0; z-index: 2000; margin: 0 !important; border-radius: 0; box-sizing: border-box; overflow: auto; zoom: var(--agrandissement, 1); }
+  .bloc.pleine-page::before { border-radius: 0; }
+}
+/* Même logo sur les figures à manipuler (.animee), à côté du repère « interactif » */
+.animee > .coin-figure { position: absolute; top: 0; right: 0; z-index: 2; display: flex; align-items: stretch; gap: 1mm; pointer-events: none; }
+.animee.repere-gauche > .coin-figure { right: auto; left: 0; } .animee.repere-haut > .coin-figure { top: -4mm; }
+.bloc .animee.repere-haut > .coin-figure { top: -1.4mm; }
+.fig-wrap[data-plein] > .coin-figure { min-height: 3.9mm; }
+.bouton-plein { display: flex; align-items: center; justify-content: center; width: 5.4mm; padding: 0; border: 0; border-radius: 3mm; background: #1e3a8a; color: #fff; cursor: pointer; pointer-events: auto; }
+.bouton-plein:hover { background: #2f55c4; }
+.bouton-plein svg { display: block; width: 2.9mm; height: 2.9mm; margin: 0 !important; }
+@media screen {
+  .animee.pleine-page { position: fixed; inset: 0; z-index: 2000; width: 100%; height: 100%; margin: 0; padding: 12px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px; background: #fff; overflow: auto; }
+  .animee.pleine-page > svg { width: var(--largeur-dessin, 90vw) !important; height: auto !important; max-width: none !important; margin: 0 !important; flex: none; }
+  .animee.pleine-page > svg .axes line { stroke-width: 0.12; }
+  .animee.pleine-page > svg .grille line { stroke-width: 0.09; }
+  .animee.pleine-page > .coin-figure { top: 14px !important; right: 16px; left: auto; }
+  .animee.pleine-page .repere-interactif { display: none; }
+  /* figure ouverte depuis un encadré déjà agrandi : annule l'agrandissement de l'encadré */
+  :is(.bloc, .exo-block).pleine-page .animee.pleine-page { zoom: calc(1 / var(--agrandissement, 1)); }
+  .animee.pleine-page .bouton-plein { width: 42px; height: 42px; border-radius: 50%; }
+  .animee.pleine-page .bouton-plein svg { width: 22px; height: 22px; }
+  .animee.pleine-page .commandes { flex: none; width: 100%; min-width: 0; margin: 0 !important; font-size: clamp(16px, 1.6vw, 28px); gap: 10px 16px; }
+  .animee.pleine-page .commandes button, .animee.pleine-page .commandes select { width: auto; height: auto; padding: 0.45em 1em; border-radius: 0.5em; font-size: clamp(16px, 1.5vw, 26px); }
+  .animee.pleine-page .commandes input[type=range] { width: clamp(140px, 20vw, 340px); height: 26px; }
+  .animee.pleine-page .commandes input[type=checkbox] { width: 1em; height: 1em; }
+  .animee.pleine-page .lecture, .animee.pleine-page .calcul { flex: none; width: 100%; min-width: 0; height: auto !important; min-height: 1.4em; margin: 0; font-size: clamp(16px, 1.6vw, 28px) !important; white-space: normal; }
+  .animee.pleine-page .lecture .ecart { width: 1.4em; } .animee.pleine-page > [id$="-outils"] { flex: none; width: 100%; }
+  .animee.pleine-page .termes { font-size: clamp(14px, 1.4vw, 24px); } .animee.pleine-page .termes :is(th, td) { width: 3.6em; height: 1.8em; }
+  .animee.pleine-page .tableau { flex: none; }
+  .animee.pleine-page .cases-questions { flex: none; justify-content: center; margin: 0 !important; gap: 0.3em 1.6em; font-size: clamp(16px, 1.8vw, 30px); }
+  .animee.pleine-page .cases-questions label { gap: 0.4em; }
+  .animee.pleine-page .groupe-parties { gap: 1em; }
+  .animee.pleine-page .cases-questions input { font-size: inherit; width: 0.95em; height: 0.95em; }
+  .animee.pleine-page .tableau :is(th, td) { font-size: clamp(15px, 1.5vw, 26px) !important; padding: 0.2em 1em; }
+}
+.legende { font-size: 10.4px; color: #374151; text-align: center; }
+
+svg .grille line { stroke: #dbe3ee; stroke-width: 0.18; }
+svg .axes line { stroke: #374151; stroke-width: 0.22; }
+svg .axes polygon { fill: #374151; }
+svg text { fill: var(--texte); }
+svg .courbe { fill: none; stroke: var(--courbe); stroke-width: 0.45; }
+svg .courbe.c2 { stroke: var(--courbe2); }
+svg .courbe.c3 { stroke: var(--courbe3); }
+svg .courbe.c4 { stroke: var(--courbe4); }
+svg .secante { stroke: var(--prop); stroke-width: 0.35; stroke-dasharray: 1.6 1; fill: none; }
+svg .tir { stroke: #374151; stroke-width: 0.22; stroke-dasharray: 1 0.8; fill: none; }
+svg .delta { stroke: var(--courbe3); stroke-width: 0.35; fill: none; }
+svg .pt { fill: var(--texte); }
+svg .pt-rouge { fill: var(--prop); }
+svg text.lab-c1 { fill: var(--courbe); }
+svg text.lab-c2 { fill: var(--courbe2); }
+svg text.lab-c3 { fill: var(--courbe3); }
+svg text.lab-c4 { fill: var(--courbe4); }
+svg text.lab-rouge { fill: var(--prop); }
+svg text.lab-vert { fill: var(--courbe3); }
+svg .cadre rect, svg .cadre line { fill: none; stroke: #374151; stroke-width: 0.2; }
+svg .fl { stroke: var(--texte); stroke-width: 0.3; fill: none; }
+svg .fleches polygon { fill: var(--texte); }
+svg .fond-blanc { fill: #ffffff; }
+/* cercle trigonométrique */
+svg .cercle-trigo { fill: none; stroke: var(--texte); stroke-width: 0.35; }
+svg .rayon { stroke: var(--texte); stroke-width: 0.25; }
+svg .rayon.c1 { stroke: var(--courbe); } svg .rayon.c2 { stroke: var(--courbe2); } svg .rayon.c3 { stroke: var(--courbe3); }
+svg .arc-angle { fill: none; stroke: var(--prop); stroke-width: 0.3; }
+svg .arc-angle-pointe { fill: var(--prop); }
+svg .arc-cercle { fill: none; stroke: var(--courbe3); stroke-width: 0.9; stroke-linecap: round; }
+svg .pointe { fill: var(--texte); }
+svg .droite-reels { stroke: #374151; stroke-width: 0.3; }
+svg .branche { stroke: #374151; stroke-width: 0.3; }
+svg .trait-frac { stroke: currentColor; stroke-width: 0.17; }
+svg g.lab-c1, svg g.lab-c1 text { fill: var(--courbe); color: var(--courbe); }
+svg g.lab-c2, svg g.lab-c2 text { fill: var(--courbe2); color: var(--courbe2); }
+svg g.lab-c3, svg g.lab-c3 text { fill: var(--courbe3); color: var(--courbe3); }
+svg g.lab-c4, svg g.lab-c4 text { fill: var(--courbe4); color: var(--courbe4); }
+svg g.lab-rouge, svg g.lab-rouge text { fill: var(--prop); color: var(--prop); }
+svg g.lab-gris, svg g.lab-gris text, svg text.lab-gris { fill: #4b5563; color: #4b5563; }
+svg .pt-c1 { fill: var(--courbe); } svg .pt-c2 { fill: var(--courbe2); } svg .pt-c3 { fill: var(--courbe3); } svg .pt-c4 { fill: var(--courbe4); }
+svg g.corrige-svg, svg g.corrige-svg text { fill: var(--corrige-couleur); color: var(--corrige-couleur); }
+svg .corrige-svg text, svg text.corrige-svg, svg .corrige-svg circle, svg .corrige-svg polygon { fill: var(--corrige-couleur); }
+svg .corrige-svg line, svg .corrige-svg polyline, svg line.corrige-svg, svg polyline.corrige-svg { stroke: var(--corrige-couleur); }
+svg .corrige-svg .fond-blanc { fill: #ffffff; }
+
+/* ================= BOUTONS FLOTTANTS ================= */
+#fab-container {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 9px;
+}
+.fab-row { display: flex; gap: 9px; }
+.fab-btn {
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 9999px;
+  border: none;
+  background-color: var(--fab-bg);
+  color: var(--fab-texte);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+.fab-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.34); }
+.fab-btn:active { transform: scale(0.96); }
+.fab-btn.is-active { background-color: #14532d; }
+#pdf-menu {
+  width: 250px;
+  background-color: var(--fab-bg);
+  color: var(--fab-texte);
+  border-radius: 13px;
+  padding: 9px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transform-origin: bottom right;
+  opacity: 0;
+  transform: translateY(8px) scale(0.96);
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+#pdf-menu.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+.fab-menu-title {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.72;
+  padding: 2px 6px 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  margin-bottom: 2px;
+}
+.fab-action {
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  padding: 8.5px 10px;
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--fab-texte);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.14s ease;
+}
+.fab-action:hover { background: rgba(255, 255, 255, 0.18); }
+.fab-action small { display: block; font-weight: 400; opacity: 0.7; font-size: 11px; }
+#print-combined-container { display: none; }
+
+/* ================= PANNEAU « CODE » (source .qmd) ================= */
+#panneau-code {
+  width: min(1000px, 94vw);
+  height: 88vh;
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  overflow: hidden;
+  color: #1e293b;
+  background: #ffffff;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.4);
+}
+#panneau-code[open] { display: flex; flex-direction: column; }
+#panneau-code::backdrop { background: rgba(15, 23, 42, 0.55); }
+.code-tete { display: flex; align-items: center; gap: 7px; padding: 8px 10px; background: var(--fab-bg); color: var(--fab-texte); font-size: 13px; }
+.code-nom { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+.code-tete button { height: 32px; padding: 0 11px; border: none; border-radius: 7px; background: rgba(255, 255, 255, 0.14); color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.code-tete button:hover { background: rgba(255, 255, 255, 0.26); }
+#panneau-code pre { flex: 1; min-height: 0; margin: 0; padding: 12px 14px; overflow: auto; background: #f8fafc; border: none; }
+#panneau-code code { font-family: "DejaVu Sans Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; background: none; padding: 0; color: inherit; }
+#panneau-code .code-com { color: #15803d; }
+#panneau-code .code-bloc { color: #1d4ed8; font-weight: 600; }
+
+/* ================= TÉLÉPHONE ================= */
+@media screen and (max-width: 840px) {
+  .viewer-wrapper { padding: 8px 6px 96px; overflow-x: visible; }
+  .page, .page.flux {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    padding: 12px 11px;
+    overflow: visible;
+    border-radius: 6px;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .petit-entete { font-size: 11px; }
+  .titre-cours { width: 100%; }
+  .titre-doc { white-space: normal; font-size: 19px; }
+  .rangee, .rangee.fig-droite, .rangee.fig-gauche, .rangee.trois, .cols { grid-template-columns: minmax(0, 1fr); }
+  .lignes > p { flex-wrap: wrap; }
+  .page h2.partie { font-size: 19px; }
+  .page h3.sous-partie { font-size: 16.5px; }
+  .remarque, .attention, .legende, .rappel { font-size: 13.5px; }
+  .blank-slot { min-height: 9mm; }
+  .write-frame { height: auto !important; min-height: 26mm; }
+  .frame-corrige-text, .corrige-bloc { font-size: 14px; }
+  .propriete-corrige { font-size: 12.5px; }
+  .avec-case::before { padding: 2mm 27mm 2mm 2.1mm; font-size: 13px; }
+  .avec-case.avec-logo::before { padding-right: 34mm; }
+  .case-corrige { font-size: 13px; padding: 2mm 2.5mm 2mm 5mm; gap: 1.5mm; }
+  .coin-bandeau > .case-corrige { padding-left: 2mm; }
+  .exo-block .tableau { overflow-x: auto; }  /* tableau plus large que l'écran : il défile */
+  .cases-questions { font-size: 13px; gap: 2mm 5mm; margin-top: 2mm !important; }
+  .cases-questions.nombreuses { column-gap: 2.4mm; }
+  .cases-questions label { gap: 1.5mm; padding: 1mm 0; }
+  .cases-questions.serrees { column-gap: 2.1mm; } .cases-questions.serrees label { gap: 0.8mm; }
+  .cases-questions input { width: 16px; height: 16px; }
+  .coin-bandeau > .bouton-encadre { width: 8mm; }
+  .coin-bandeau > .bouton-encadre svg { width: 3.6mm; height: 3.6mm; }
+  .case-corrige input { width: 16px; height: 16px; }
+  .avec-rappel { grid-template-columns: minmax(0, 1fr); row-gap: 1.5mm; }
+  .avec-rappel > .propriete-corrige::before, .avec-rappel > .propriete-corrige::after { display: none; }
+  .fig-wrap { flex-wrap: wrap; }
+  .fig-wrap svg { max-width: 100%; }
+  #fab-container { right: 8px; bottom: 10px; }
+  .fab-row { gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .fab-btn { height: 42px; padding: 0 11px; font-size: 12px; }
+}
+
+/* ================= IMPRESSION A4 ================= */
+@page { size: A4 portrait; margin: 0; }
+/* Texte continu : marges haute et basse sur chaque feuille imprimée */
+@page flux { size: A4 portrait; margin: 9mm 0 10mm; }
+
+@media print {
+  :root { --bg-app: #ffffff !important; --bg-page: #ffffff !important; }
+  html, body {
+    width: 210mm;
+    height: auto;
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  #fab-container, #pdf-menu, #panneau-code { display: none !important; }
+  .viewer-wrapper {
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+    display: block !important;
+    overflow: visible !important;
+  }
+  body.printing-combined .viewer-wrapper { display: none !important; }
+  body.printing-combined #print-combined-container { display: block !important; }
+  .page {
+    width: 210mm !important;
+    min-width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+  }
+  .page.flux {
+    page: flux;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  .page + .page { break-before: page; page-break-before: always; }
+  .bloc, .exo-block, .write-frame, .fig-wrap, .avec-rappel, .propriete-corrige, tr { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+}
+
+/* ================= POLICES : comme les .typ, replis système ================= */
+html, body, .page, button {
+  font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+code, pre, kbd, samp {
+  font-family: "DejaVu Sans Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 1em;
+}
+pre code, pre { font-size: 0.9em; }
+math { font-family: "Maths Schola", math; font-size: 1.08em; }
+/* v italique pointu (Libertinus Serif italique), pour ne pas le confondre avec le u :
+   le script de fin (scripts-cours-qmd.html) pose la classe .v-pointu sur les <mi>v</mi> et les 𝑣 des figures */
+math .v-pointu, svg .v-pointu { font-family: "V pointu", "Maths Schola", math; font-style: italic; }
+</style>
+<script>
+/* =====================================================================
+   polices — mêmes polices que les modèles Typst :
+     texte  Source Sans 3     code  DejaVu Sans Mono
+     maths  TeX Gyre Schola Math (α de Garamond-Math, 𝒮 de STIX Two Math,
+            v italique pointu de Libertinus Serif, agrandi à 107 % : même hauteur d'x que Schola)
+   Ordre : police installée ; sinon dossier Font/ à côté du .html ou dans un
+   dossier parent (jusqu'à 3 niveaux : un seul Font/ à la racine du site web) ;
+   sinon police habituelle du navigateur. Déclaration par script : Quarto
+   (embed-resources) n'intègre pas les polices et l'absence du dossier ne gêne rien.
+   ===================================================================== */
+(function () {
+  "use strict";
+  const dossiers = ["Font/", "../Font/", "../../Font/", "../../../Font/", "../../../../Font/", "../../../../../Font/"];
+  const faces = [
+    ["Source Sans 3", "Source Sans 3", "SourceSans3-Regular", "SourceSans3-Regular", 400, "normal"],
+    ["Source Sans 3", "Source Sans 3 Italic", "SourceSans3-It", "SourceSans3-RegularIt", 400, "italic"],
+    ["Source Sans 3", "Source Sans 3 Semibold", "SourceSans3-Semibold", "SourceSans3-Semibold", 600, "normal"],
+    ["Source Sans 3", "Source Sans 3 Semibold Italic", "SourceSans3-SemiboldIt", "SourceSans3-SemiboldIt", 600, "italic"],
+    ["Source Sans 3", "Source Sans 3 Bold", "SourceSans3-Bold", "SourceSans3-Bold", 700, "normal"],
+    ["Source Sans 3", "Source Sans 3 Bold Italic", "SourceSans3-BoldIt", "SourceSans3-BoldIt", 700, "italic"],
+    ["Maths Schola", "TeX Gyre Schola Math", "TeXGyreScholaMath-Regular", "texgyreschola-math", 400, "normal"],
+    ["Maths Schola", "Garamond-Math", "Garamond-Math", "Garamond-Math", 400, "normal", "unicode-range: U+03B1, U+1D6FC; size-adjust: 115%;"],
+    ["Maths Schola", "STIX Two Math", "STIXTwoMath-Regular", "STIXTwoMath-Regular", 400, "normal", "unicode-range: U+1D4AE;"],
+    ["V pointu", "Libertinus Serif Italic", "LibertinusSerif-Italic", "LibertinusSerif-Italic", 400, "italic", "size-adjust: 107%;"],
+    ["DejaVu Sans Mono", "DejaVu Sans Mono", "DejaVuSansMono", "DejaVuSansMono", 400, "normal"]
+  ];
+  const css = faces.map(function (f) {
+    const urls = dossiers.map(function (d) {
+      const u = d + f[3];
+      return 'url("' + u + '.woff2") format("woff2"), url("' + u + '.otf") format("opentype"), url("' + u + '.ttf") format("truetype")';
+    }).join(", ");
+    return '@font-face { font-family: "' + f[0] + '"; ' +
+      'src: local("' + f[1] + '"), local("' + f[2] + '"), ' + urls + "; " +
+      "font-weight: " + f[4] + "; font-style: " + f[5] + "; font-display: swap;" + (f[6] ? " " + f[6] : "") + " }";
+  }).join("\n");
+  const style = document.createElement("style");
+  style.id = "polices-projet";
+  style.textContent = css;
+  document.head.appendChild(style);
+})();
+</script>
+<style>@media screen and (max-width: 840px) { .rangee.interne { grid-template-columns: minmax(0, 1fr) !important; } .rangee.interne > * { min-width: 0; } }</style>
+<style>.page p math, .page li math { margin-inline-start: 0.07em; } .page .exo-block + .exo-block, .page .exo-block + .cols, .page .cols + .exo-block { margin-top: 2.2mm; } .page .exo-block + .rappel { margin-top: 2.6mm; } .page .rappel ul { margin: 0.6mm 0; padding-left: 4mm; } .page .rappel + .lignes, .page .rappel + .rangee { margin-top: 2.4mm; } .t { white-space: nowrap; } .p2 .aere .lignes { gap: 7mm; } .tableau.large table { width: 100%; } .tableau.large td, .tableau.large th { height: 6.6mm; } .aere .lignes { gap: 5.6mm; } .aere2 .lignes { gap: 2.6mm; } .aere p + .lignes, .aere .lignes + p { margin-top: 4mm; } .tableau.entete td:first-child { white-space: nowrap; text-align: left; }</style>
+
+
+</head>
+
+<body>
+
+
+
+
+
+<!-- ===================================================================== -->
+<!-- PAGE 1 — VECTEURS                                                      -->
+<!-- ===================================================================== -->
+<div class="page" data-mode="activite" data-corrige-par-exo="oui" data-corrige-par-question="oui" data-pleine-page="oui" data-pdf="1EDSeb_Produit-scalaire_Activite-preparatoire" data-pdf-eleve="1EDSeb_Produit-scalaire_Activite-preparatoire_ELEVE" data-pdf-corrige="1EDSeb_Produit-scalaire_Activite-preparatoire_CORRIGE">
+<div class="petit-entete">
+<span>Première EDS <span class="badge-version">· corrigé</span></span><span>Produit scalaire</span>
+</div>
+<div class="titre-doc">
+Activité : ce qu’il faut savoir sur les vecteurs
+</div>
+<!-- 1. Coordonnées, égalité -->
+<section id="coordonnées-et-égalité-de-vecteurs" class="exo-block aere">
+<h2>1. Coordonnées et égalité de vecteurs</h2>
+<div class="rappel">
+<p><strong>Coordonnées.</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo accent="true">→</mo></mover><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>B</mi></msub><mo>−</mo><msub><mi>x</mi><mi>A</mi></msub><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><msub><mi>y</mi><mi>B</mi></msub><mo>−</mo><msub><mi>y</mi><mi>A</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\overrightarrow{AB}\,(x_B - x_A \,;\, y_B - y_A)</annotation></semantics></math>. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mspace width="1.0em"></mspace><annotation encoding="application/x-tex">\quad</annotation></semantics></math> Deux vecteurs sont <strong>égaux</strong> lorsqu’ils ont la même direction, le même sens et la même longueur, c’est-à-dire les mêmes coordonnées. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mspace width="1.0em"></mspace><annotation encoding="application/x-tex">\quad</annotation></semantics></math> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mrow><mi>A</mi><mi>A</mi></mrow><mo accent="true">→</mo></mover><mo>=</mo><mover><mn>0</mn><mo accent="true">→</mo></mover></mrow><annotation encoding="application/x-tex">\overrightarrow{AA} = \vec{0}</annotation></semantics></math> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mspace width="0.278em"></mspace><annotation encoding="application/x-tex">\;</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mspace width="0.278em"></mspace><annotation encoding="application/x-tex">\;</annotation></semantics></math> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mrow><mi>B</mi><mi>A</mi></mrow><mo accent="true">→</mo></mover><mo>=</mo><mi>−</mi><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo accent="true">→</mo></mover></mrow><annotation encoding="application/x-tex">\overrightarrow{BA} = -\overrightarrow{AB}</annotation></semantics></math>.</p>
+<p><strong>Parallélogramme.</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo accent="true">→</mo></mover><mo>=</mo><mover><mrow><mi>D</mi><mi>C</mi></mrow><mo accent="true">→</mo></mover></mrow><annotation encoding="application/x-tex">\overrightarrow{AB} = \overrightarrow{DC}</annotation></semantics></math> si et seulement si <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></mrow><annotation encoding="application/x-tex">ABCD</annotation></semantics></math> est un parallélogramme.</p>
+</div>
+<div class="rangee interne" style="grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 6mm;">
+<div class="lignes">
+<p><span class="q-idx">a)</span> Lire : <span class="t"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> (<span class="blank-slot w-sm"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mn>1</mn></mrow><annotation encoding="application/x-tex">1 \,;\, 1</annotation></semantics></math></span></span>)</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mspace width="0.278em"></mspace><annotation encoding="application/x-tex">\;</annotation></semantics></math> <span class="t"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> (<span class="blank-slot w-sm"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mn>3</mn></mrow><annotation encoding="application/x-tex">5 \,;\, 3</annotation></semantics></math></span></span>)</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mspace width="0.278em"></mspace><annotation encoding="application/x-tex">\;</annotation></semantics></math> <span class="t"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> (<span class="blank-slot w-sm"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mn>6</mn></mrow><annotation encoding="application/x-tex">6 \,;\, 6</annotation></semantics></math></span></span>)</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mspace width="0.278em"></mspace><annotation encoding="application/x-tex">\;</annotation></semantics></math> <span class="t"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> (<span class="blank-slot w-sm"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mn>4</mn></mrow><annotation encoding="application/x-tex">2 \,;\, 4</annotation></semantics></math></span></span>)</span></p>
+<p><span class="q-idx">b)</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo accent="true">→</mo></mover><annotation encoding="application/x-tex">\overrightarrow{AB}</annotation></semantics></math> a pour coordonnées <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo>−</mo><mn>1</mn><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mn>3</mn><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(5 - 1 \,;\, 3 - 1) = (4 \,;\, 2)</annotation></semantics></math></span></span></p>
+<p><span class="q-idx"></span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mrow><mi>D</mi><mi>C</mi></mrow><mo accent="true">→</mo></mover><annotation encoding="application/x-tex">\overrightarrow{DC}</annotation></semantics></math> a pour coordonnées <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>6</mn><mo>−</mo><mn>2</mn><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mn>6</mn><mo>−</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(6 - 2 \,;\, 6 - 4) = (4 \,;\, 2)</annotation></semantics></math></span></span></p>
+<p><span class="q-idx">c)</span> On en déduit que <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo accent="true">→</mo></mover><mo>=</mo><mover><mrow><mi>D</mi><mi>C</mi></mrow><mo accent="true">→</mo></mover></mrow><annotation encoding="application/x-tex">\overrightarrow{AB} = \overrightarrow{DC}</annotation></semantics></math>, donc <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></mrow><annotation encoding="application/x-tex">ABCD</annotation></semantics></math> est un parallélogramme.</span></span></p>
+<p><span class="q-idx">d)</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mrow><mi>B</mi><mi>A</mi></mrow><mo accent="true">→</mo></mover><annotation encoding="application/x-tex">\overrightarrow{BA}</annotation></semantics></math> a pour coordonnées <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>4</mn><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mrow><mi>−</mi><mn>2</mn></mrow><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-4 \,;\, {-2})</annotation></semantics></math></span></span></p>
+</div>
+<div class="fig-wrap" data-plein="oui">
+<!--SVG:a-para--><svg viewbox="-5.00 -41.50 46.50 47.00" style="width:46.50mm" role="img" aria-label="Points A, B, C, D dans un repère orthonormé"><g class="grille"><line x1="0.00" y1="0.00" x2="0.00" y2="-36.40"></line><line x1="5.20" y1="0.00" x2="5.20" y2="-36.40"></line><line x1="10.40" y1="0.00" x2="10.40" y2="-36.40"></line><line x1="15.60" y1="0.00" x2="15.60" y2="-36.40"></line><line x1="20.80" y1="0.00" x2="20.80" y2="-36.40"></line><line x1="26.00" y1="0.00" x2="26.00" y2="-36.40"></line><line x1="31.20" y1="0.00" x2="31.20" y2="-36.40"></line><line x1="36.40" y1="0.00" x2="36.40" y2="-36.40"></line><line x1="0.00" y1="0.00" x2="36.40" y2="0.00"></line><line x1="0.00" y1="-5.20" x2="36.40" y2="-5.20"></line><line x1="0.00" y1="-10.40" x2="36.40" y2="-10.40"></line><line x1="0.00" y1="-15.60" x2="36.40" y2="-15.60"></line><line x1="0.00" y1="-20.80" x2="36.40" y2="-20.80"></line><line x1="0.00" y1="-26.00" x2="36.40" y2="-26.00"></line><line x1="0.00" y1="-31.20" x2="36.40" y2="-31.20"></line><line x1="0.00" y1="-36.40" x2="36.40" y2="-36.40"></line></g><g class="axes"><line x1="-2.00" y1="0.00" x2="38.60" y2="0.00"></line><polygon points="38.6,-1 40.6,0 38.6,1"></polygon><line x1="0.00" y1="2.00" x2="0.00" y2="-38.60"></line><polygon points="-1,-38.6 0,-40.6 1,-38.6"></polygon></g><text x="-1.60" y="3.40" font-size="2.8" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">𝑂</text><line x1="0.00" y1="0.00" x2="3.28" y2="0.00" style="stroke:var(--courbe4);stroke-width:0.55;fill:none"></line><polygon style="fill:var(--courbe4);stroke:none" points="5.20,0.00 2.80,0.96 2.80,-0.96"></polygon><line x1="0.00" y1="0.00" x2="0.00" y2="-3.28" style="stroke:var(--courbe4);stroke-width:0.55;fill:none"></line><polygon style="fill:var(--courbe4);stroke:none" points="0.00,-5.20 0.96,-2.80 -0.96,-2.80"></polygon><g><text x="2.60" y="4.60" font-size="2.9" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif" class="lab-c4">𝑖</text><path d="M 1.65 2.34 H 3.85 m -0.8 -0.45 l 0.8 0.45 l -0.8 0.45" style="fill:none;stroke:var(--courbe4);stroke-width:0.2" /></g><g><text x="-2.60" y="-1.60" font-size="2.9" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif" class="lab-c4">𝑗</text><path d="M -3.55 -3.86 H -1.35 m -0.8 -0.45 l 0.8 0.45 l -0.8 0.45" style="fill:none;stroke:var(--courbe4);stroke-width:0.2" /></g><line x1="26.00" y1="-15.60" x2="31.20" y2="-31.20" style="stroke:#9ca3af;stroke-width:0.3;fill:none;stroke-dasharray:1 0.9"></line><line x1="5.20" y1="-5.20" x2="10.40" y2="-20.80" style="stroke:#9ca3af;stroke-width:0.3;fill:none;stroke-dasharray:1 0.9"></line><line x1="5.20" y1="-5.20" x2="24.28" y2="-14.74" style="stroke:var(--courbe);stroke-width:0.6;fill:none"></line><polygon style="fill:var(--courbe);stroke:none" points="26.00,-15.60 24.28,-13.67 23.42,-15.39"></polygon><line x1="10.40" y1="-20.80" x2="29.48" y2="-30.34" style="stroke:var(--courbe);stroke-width:0.6;fill:none"></line><polygon style="fill:var(--courbe);stroke:none" points="31.20,-31.20 29.48,-29.27 28.62,-30.99"></polygon><circle cx="5.20" cy="-5.20" r="0.6" style="fill:var(--texte)"></circle><text x="3.30" y="-4.60" font-size="3" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">𝐴</text><circle cx="26.00" cy="-15.60" r="0.6" style="fill:var(--texte)"></circle><text x="28.10" y="-14.00" font-size="3" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">𝐵</text><circle cx="31.20" cy="-31.20" r="0.6" style="fill:var(--texte)"></circle><text x="32.40" y="-32.90" font-size="3" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">𝐶</text><circle cx="10.40" cy="-20.80" r="0.6" style="fill:var(--texte)"></circle><text x="9.20" y="-22.50" font-size="3" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">𝐷</text></svg><!--/SVG-->
+</div>
+</div>
+</section>
+<!-- 2. Somme, Chasles -->
+<section id="somme-de-vecteurs-et-relation-de-chasles" class="exo-block aere">
+<h2>2. Somme de vecteurs et relation de Chasles</h2>
+<div class="rappel">
+<p><strong>Relation de Chasles.</strong> Pour tous points <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> : <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo accent="true">→</mo></mover><mo>+</mo><mover><mrow><mi>B</mi><mi>C</mi></mrow><mo accent="true">→</mo></mover><mo>=</mo><mover><mrow><mi>A</mi><mi>C</mi></mrow><mo accent="true">→</mo></mover></mrow><annotation encoding="application/x-tex">\overrightarrow{AB} + \overrightarrow{BC} = \overrightarrow{AC}</annotation></semantics></math>. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mspace width="1.0em"></mspace><annotation encoding="application/x-tex">\quad</annotation></semantics></math> On peut donc <strong>introduire un point</strong> dans un vecteur.</p>
+<p><strong>Milieu.</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math> est le milieu de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>A</mi><mi>B</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[AB]</annotation></semantics></math> si et seulement si <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mrow><mi>I</mi><mi>A</mi></mrow><mo accent="true">→</mo></mover><mo>+</mo><mover><mrow><mi>I</mi><mi>B</mi></mrow><mo accent="true">→</mo></mover><mo>=</mo><mover><mn>0</mn><mo accent="true">→</mo></mover></mrow><annotation encoding="application/x-tex">\overrightarrow{IA} + \overrightarrow{IB} = \vec{0}</annotation></semantics></math>.</p>
+</div>
+<div class="rangee interne">
+<div class="lignes">
+<p><span class="q-idx">a)</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mrow><mi>M</mi><mi>I</mi></mrow><mo accent="true">→</mo></mover><mo>+</mo><mover><mrow><mi>I</mi><mi>A</mi></mrow><mo accent="true">→</mo></mover><mo>=</mo></mrow><annotation encoding="application/x-tex">\overrightarrow{MI} + \overrightarrow{IA} =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mrow><mi>M</mi><mi>A</mi></mrow><mo accent="true">→</mo></mover><annotation encoding="application/x-tex">\overrightarrow{MA}</annotation></semantics></math></span></span></p>
+<p><span class="q-idx"></span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mrow><mi>B</mi><mi>C</mi></mrow><mo accent="true">→</mo></mover><mo>=</mo><mover><mrow><mi>B</mi><mi>A</mi></mrow><mo accent="true">→</mo></mover><mo>+</mo></mrow><annotation encoding="application/x-tex">\overrightarrow{BC} = \overrightarrow{BA} +</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mrow><mi>A</mi><mi>C</mi></mrow><mo accent="true">→</mo></mover><annotation encoding="application/x-tex">\overrightarrow{AC}</annotation></semantics></math></span></span></p>
+<p><span class="q-idx"></span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo accent="true">→</mo></mover><mo>−</mo><mover><mrow><mi>A</mi><mi>C</mi></mrow><mo accent="true">→</mo></mover><mo>=</mo><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo accent="true">→</mo></mover><mo>+</mo><mover><mrow><mi>C</mi><mi>A</mi></mrow><mo accent="true">→</mo></mover><mo>=</mo></mrow><annotation encoding="application/x-tex">\overrightarrow{AB} - \overrightarrow{AC} = \overrightarrow{AB} + \overrightarrow{CA} =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mrow><mi>C</mi><mi>B</mi></mrow><mo accent="true">→</mo></mover><annotation encoding="application/x-tex">\overrightarrow{CB}</annotation></semantics></math></span></span></p>
+</div>
+<div class="lignes">
+<p><span class="q-idx">b)</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math> est le milieu de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>A</mi><mi>B</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[AB]</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> un point quelconque.</p>
+<p><span class="q-idx"></span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mrow><mi>M</mi><mi>A</mi></mrow><mo accent="true">→</mo></mover><mo>+</mo><mover><mrow><mi>M</mi><mi>B</mi></mrow><mo accent="true">→</mo></mover><mo>=</mo><mover><mrow><mi>M</mi><mi>I</mi></mrow><mo accent="true">→</mo></mover><mo>+</mo><mover><mrow><mi>I</mi><mi>A</mi></mrow><mo accent="true">→</mo></mover><mo>+</mo><mover><mrow><mi>M</mi><mi>I</mi></mrow><mo accent="true">→</mo></mover><mo>+</mo></mrow><annotation encoding="application/x-tex">\overrightarrow{MA} + \overrightarrow{MB} = \overrightarrow{MI} + \overrightarrow{IA} + \overrightarrow{MI} +</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mrow><mi>I</mi><mi>B</mi></mrow><mo accent="true">→</mo></mover><annotation encoding="application/x-tex">\overrightarrow{IB}</annotation></semantics></math></span></span></p>
+<p><span class="q-idx"></span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mphantom><mrow><mover><mrow><mi>M</mi><mi>A</mi></mrow><mo accent="true">→</mo></mover><mo>+</mo><mover><mrow><mi>M</mi><mi>B</mi></mrow><mo accent="true">→</mo></mover></mrow></mphantom><mo>=</mo></mrow><annotation encoding="application/x-tex">\phantom{\overrightarrow{MA} + \overrightarrow{MB}} =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mover><mrow><mi>M</mi><mi>I</mi></mrow><mo accent="true">→</mo></mover><mo>+</mo><mover><mn>0</mn><mo accent="true">→</mo></mover><mo>=</mo><mn>2</mn><mover><mrow><mi>M</mi><mi>I</mi></mrow><mo accent="true">→</mo></mover></mrow><annotation encoding="application/x-tex">2\overrightarrow{MI} + \vec{0} = 2\overrightarrow{MI}</annotation></semantics></math></span></span></p>
+</div>
+</div>
+</section>
+<div class="cols">
+<div class="col">
+<!-- 3. Norme -->
+<section id="norme-dun-vecteur" class="exo-block remplir aere">
+<h2>3. Norme d’un vecteur</h2>
+<div class="rappel">
+<p>Dans un repère <strong>orthonormé</strong> :</p>
+<ul>
+<li>si <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>u</mi><mo accent="true">→</mo></mover><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\vec{u}\,(x \,;\, y)</annotation></semantics></math>, alors <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">‖</mo><mover><mi>u</mi><mo accent="true">→</mo></mover><mo stretchy="true" form="postfix">‖</mo></mrow><mo>=</mo><msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">\lVert \vec{u} \rVert = \sqrt{x^2 + y^2}</annotation></semantics></math> ;</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">‖</mo><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo accent="true">→</mo></mover><mo stretchy="true" form="postfix">‖</mo></mrow><mo>=</mo><mi>A</mi><mi>B</mi><mo>=</mo><msqrt><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>B</mi></msub><mo>−</mo><msub><mi>x</mi><mi>A</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>y</mi><mi>B</mi></msub><mo>−</mo><msub><mi>y</mi><mi>A</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">\lVert \overrightarrow{AB} \rVert = AB = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}</annotation></semantics></math>.</li>
+</ul>
+</div>
+<div class="lignes">
+<p><span class="q-idx">a)</span> Avec le vecteur <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo accent="true">→</mo></mover><annotation encoding="application/x-tex">\overrightarrow{AB}</annotation></semantics></math> de la question 1 :</p>
+<p><span class="q-idx"></span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>B</mi><mo>=</mo></mrow><annotation encoding="application/x-tex">AB =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><msup><mn>4</mn><mn>2</mn></msup><mo>+</mo><msup><mn>2</mn><mn>2</mn></msup></mrow></msqrt><mo>=</mo><msqrt><mn>20</mn></msqrt><mo>=</mo><mn>2</mn><msqrt><mn>5</mn></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{4^2 + 2^2} = \sqrt{20} = 2\sqrt{5}</annotation></semantics></math></span></span></p>
+<p><span class="q-idx">b)</span> <span class="t"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>u</mi><mo accent="true">→</mo></mover><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mrow><mi>−</mi><mn>4</mn></mrow><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\vec{u}\,(3 \,;\, {-4})</annotation></semantics></math> :</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">‖</mo><mover><mi>u</mi><mo accent="true">→</mo></mover><mo stretchy="true" form="postfix">‖</mo></mrow><mo>=</mo></mrow><annotation encoding="application/x-tex">\lVert \vec{u} \rVert =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mn>9</mn><mo>+</mo><mn>16</mn></mrow></msqrt><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\sqrt{9 + 16} = 5</annotation></semantics></math></span></span></p>
+<p><span class="q-idx"></span> <span class="t"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>v</mi><mo accent="true">→</mo></mover><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>3</mn><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\vec{v}\,(-3 \,;\, 0)</annotation></semantics></math> :</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">‖</mo><mover><mi>v</mi><mo accent="true">→</mo></mover><mo stretchy="true" form="postfix">‖</mo></mrow><mo>=</mo></mrow><annotation encoding="application/x-tex">\lVert \vec{v} \rVert =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mn>9</mn><mo>+</mo><mn>0</mn></mrow></msqrt><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\sqrt{9 + 0} = 3</annotation></semantics></math></span></span></p>
+<p><span class="q-idx">c)</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>u</mi><mo accent="true">→</mo></mover><mo>+</mo><mover><mi>v</mi><mo accent="true">→</mo></mover></mrow><annotation encoding="application/x-tex">\vec{u} + \vec{v}</annotation></semantics></math> a pour coordonnées <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mrow><mi>−</mi><mn>4</mn></mrow><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0 \,;\, {-4})</annotation></semantics></math></span></span></p>
+<p><span class="q-idx"></span> donc <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">‖</mo><mover><mi>u</mi><mo accent="true">→</mo></mover><mo>+</mo><mover><mi>v</mi><mo accent="true">→</mo></mover><mo stretchy="true" form="postfix">‖</mo></mrow><mo>=</mo></mrow><annotation encoding="application/x-tex">\lVert \vec{u} + \vec{v} \rVert =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math></span></span></p>
+<p><span class="q-idx">d)</span> <span class="t">A-t-on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">‖</mo><mover><mi>u</mi><mo accent="true">→</mo></mover><mo>+</mo><mover><mi>v</mi><mo accent="true">→</mo></mover><mo stretchy="true" form="postfix">‖</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">‖</mo><mover><mi>u</mi><mo accent="true">→</mo></mover><mo stretchy="true" form="postfix">‖</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">‖</mo><mover><mi>v</mi><mo accent="true">→</mo></mover><mo stretchy="true" form="postfix">‖</mo></mrow></mrow><annotation encoding="application/x-tex">\lVert \vec{u} + \vec{v} \rVert = \lVert \vec{u} \rVert + \lVert \vec{v} \rVert</annotation></semantics></math> ?</span> <span class="blank-slot grow"><span class="corrige">non : <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>≠</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">4 \neq 8</annotation></semantics></math></span></span></p>
+</div>
+</section>
+</div>
+<div class="col">
+<!-- 4. Colinéarité -->
+<section id="vecteurs-colinéaires" class="exo-block remplir aere">
+<h2>4. Vecteurs colinéaires</h2>
+<div class="rappel">
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>u</mi><mo accent="true">→</mo></mover><annotation encoding="application/x-tex">\vec{u}</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>v</mi><mo accent="true">→</mo></mover><annotation encoding="application/x-tex">\vec{v}</annotation></semantics></math> non nuls sont <strong>colinéaires</strong> lorsqu’il existe un réel <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> tel que <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>v</mi><mo accent="true">→</mo></mover><mo>=</mo><mi>k</mi><mover><mi>u</mi><mo accent="true">→</mo></mover></mrow><annotation encoding="application/x-tex">\vec{v} = k\vec{u}</annotation></semantics></math> : <strong>même sens</strong> si <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k &gt; 0</annotation></semantics></math>, <strong>sens contraire</strong> si <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k &lt; 0</annotation></semantics></math>.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>u</mi><mo accent="true">→</mo></mover><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\vec{u}\,(x \,;\, y)</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>v</mi><mo accent="true">→</mo></mover><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mo>′</mo></msup><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><msup><mi>y</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\vec{v}\,(x&#39; \,;\, y&#39;)</annotation></semantics></math> sont colinéaires si et seulement si <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><msup><mi>y</mi><mo>′</mo></msup><mo>−</mo><msup><mi>x</mi><mo>′</mo></msup><mi>y</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">xy&#39; - x&#39;y = 0</annotation></semantics></math>.</li>
+</ul>
+</div>
+<div class="lignes">
+<p><span class="q-idx">a)</span> <span class="t"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>u</mi><mo accent="true">→</mo></mover><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mrow><mi>−</mi><mn>3</mn></mrow><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\vec{u}\,(2 \,;\, {-3})</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>v</mi><mo accent="true">→</mo></mover><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>4</mn><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mn>6</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\vec{v}\,(-4 \,;\, 6)</annotation></semantics></math> :</span></p>
+<p><span class="q-idx"></span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><msup><mi>y</mi><mo>′</mo></msup><mo>−</mo><msup><mi>x</mi><mo>′</mo></msup><mi>y</mi><mo>=</mo></mrow><annotation encoding="application/x-tex">xy&#39; - x&#39;y =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>6</mn><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo>×</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">2 \times 6 - (-4) \times (-3) = 0</annotation></semantics></math></span></span></p>
+<p><span class="q-idx"></span> donc <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>u</mi><mo accent="true">→</mo></mover><annotation encoding="application/x-tex">\vec{u}</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>v</mi><mo accent="true">→</mo></mover><annotation encoding="application/x-tex">\vec{v}</annotation></semantics></math> sont <span class="blank-slot grow"><span class="corrige">colinéaires.</span></span></p>
+<p><span class="q-idx">b)</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>v</mi><mo accent="true">→</mo></mover><mo>=</mo><mi>k</mi><mover><mi>u</mi><mo accent="true">→</mo></mover></mrow><annotation encoding="application/x-tex">\vec{v} = k\vec{u}</annotation></semantics></math> avec <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo></mrow><annotation encoding="application/x-tex">k =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math></span></span></p>
+<p><span class="q-idx"></span> donc <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>u</mi><mo accent="true">→</mo></mover><annotation encoding="application/x-tex">\vec{u}</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>v</mi><mo accent="true">→</mo></mover><annotation encoding="application/x-tex">\vec{v}</annotation></semantics></math> sont de sens <span class="blank-slot grow"><span class="corrige">contraire.</span></span></p>
+<p><span class="q-idx">c)</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>u</mi><mo accent="true">→</mo></mover><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mrow><mi>−</mi><mn>3</mn></mrow><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\vec{u}\,(2 \,;\, {-3})</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>w</mi><mo accent="true">→</mo></mover><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><mn>5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\vec{w}\,(3 \,;\, 5)</annotation></semantics></math> sont-ils colinéaires ?</p>
+<p><span class="q-idx"></span> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>5</mn><mo>−</mo><mn>3</mn><mo>×</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>19</mn><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">2 \times 5 - 3 \times (-3) = 19 \neq 0</annotation></semantics></math> : non.</span></span></p>
+</div>
+</section>
+</div>
+</div>
+</div>
+<!-- ===================================================================== -->
+<!-- PAGE 2 — ANGLES, PROJETÉ, PYTHAGORE                                    -->
+<!-- ===================================================================== -->
+<div class="page p2">
+<div class="petit-entete">
+<span>Première EDS <span class="badge-version">· corrigé</span></span><span>Produit scalaire</span>
+</div>
+<div class="titre-doc">
+Activité : angles, projeté orthogonal, triangle rectangle
+</div>
+<!-- 5. Cosinus et projeté -->
+<section id="cosinus-et-projeté-orthogonal" class="exo-block aere">
+<h2>5. Cosinus et projeté orthogonal</h2>
+<div class="rappel">
+<p><strong>Projeté orthogonal.</strong> Le projeté orthogonal d’un point <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> sur une droite <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> est le point <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> tel que <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mi>H</mi><mo stretchy="false" form="postfix">)</mo><mo>⟂</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">(CH) \perp d</annotation></semantics></math>. Si <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> est sur <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>, alors <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">H = C</annotation></semantics></math>.</p>
+<p><strong>Triangle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>C</mi><mi>H</mi></mrow><annotation encoding="application/x-tex">ACH</annotation></semantics></math> rectangle en <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>.</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mspace width="0.167em"></mspace><mover><mrow><mi>C</mi><mi>A</mi><mi>H</mi></mrow><mo accent="true">̂</mo></mover><mo>=</mo><mstyle displaystyle="true"><mfrac><mtext mathvariant="normal">côté adjacent</mtext><mtext mathvariant="normal">hypoténuse</mtext></mfrac></mstyle><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mi>A</mi><mi>H</mi></mrow><mrow><mi>A</mi><mi>C</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\cos\, \widehat{CAH} = \dfrac{\text{côté adjacent}}{\text{hypoténuse}} = \dfrac{AH}{AC}</annotation></semantics></math>.</p>
+</div>
+<p><strong>a)</strong> Compléter le tableau des valeurs remarquables.</p>
+<div class="tableau large entete" data-q="a)">
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Angle en degrés</th>
+<th style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></th>
+<th style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>30</mn><annotation encoding="application/x-tex">30</annotation></semantics></math></th>
+<th style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>45</mn><annotation encoding="application/x-tex">45</annotation></semantics></math></th>
+<th style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>60</mn><annotation encoding="application/x-tex">60</annotation></semantics></math></th>
+<th style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>90</mn><annotation encoding="application/x-tex">90</annotation></semantics></math></th>
+<th style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>120</mn><annotation encoding="application/x-tex">120</annotation></semantics></math></th>
+<th style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>135</mn><annotation encoding="application/x-tex">135</annotation></semantics></math></th>
+<th style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>180</mn><annotation encoding="application/x-tex">180</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Angle en radians</td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
+<td style="text-align: center;"><span class="blank-slot w-sm"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><mi>π</mi><mn>6</mn></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{\pi}{6}</annotation></semantics></math></span></span></td>
+<td style="text-align: center;"><span class="blank-slot w-sm"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><mi>π</mi><mn>4</mn></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{\pi}{4}</annotation></semantics></math></span></span></td>
+<td style="text-align: center;"><span class="blank-slot w-sm"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><mi>π</mi><mn>3</mn></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{\pi}{3}</annotation></semantics></math></span></span></td>
+<td style="text-align: center;"><span class="blank-slot w-sm"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><mi>π</mi><mn>2</mn></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{\pi}{2}</annotation></semantics></math></span></span></td>
+<td style="text-align: center;"><span class="blank-slot w-sm"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mn>3</mn></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{2\pi}{3}</annotation></semantics></math></span></span></td>
+<td style="text-align: center;"><span class="blank-slot w-sm"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><mrow><mn>3</mn><mi>π</mi></mrow><mn>4</mn></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{3\pi}{4}</annotation></semantics></math></span></span></td>
+<td style="text-align: center;"><span class="blank-slot w-sm"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math></span></span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cosinus</td>
+<td style="text-align: center;"><span class="blank-slot w-sm"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math></span></span></td>
+<td style="text-align: center;"><span class="blank-slot w-sm"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><msqrt><mn>3</mn></msqrt><mn>2</mn></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{\sqrt{3}}{2}</annotation></semantics></math></span></span></td>
+<td style="text-align: center;"><span class="blank-slot w-sm"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><msqrt><mn>2</mn></msqrt><mn>2</mn></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{\sqrt{2}}{2}</annotation></semantics></math></span></span></td>
+<td style="text-align: center;"><span class="blank-slot w-sm"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{1}{2}</annotation></semantics></math></span></span></td>
+<td style="text-align: center;"><span class="blank-slot w-sm"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></span></span></td>
+<td style="text-align: center;"><span class="blank-slot w-sm"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">-\dfrac{1}{2}</annotation></semantics></math></span></span></td>
+<td style="text-align: center;"><span class="blank-slot w-sm"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mstyle displaystyle="true"><mfrac><msqrt><mn>2</mn></msqrt><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">-\dfrac{\sqrt{2}}{2}</annotation></semantics></math></span></span></td>
+<td style="text-align: center;"><span class="blank-slot w-sm"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="rangee interne" style="grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 7mm;">
+<div class="fig-wrap" data-plein="oui">
+<!--SVG:a-proj--><svg viewbox="-5.50 -37.50 62.10 50.00" style="width:62.10mm" role="img" aria-label="Triangle ABC et projeté orthogonal H de C sur (AB)"><line x1="-4.00" y1="0.00" x2="55.60" y2="0.00" style="stroke:var(--texte);stroke-width:0.3"></line><line x1="0.00" y1="0.00" x2="18.60" y2="-32.22" style="stroke:var(--courbe);stroke-width:0.5;fill:none"></line><line x1="18.60" y1="-32.22" x2="18.60" y2="0.00" style="stroke:var(--courbe3);stroke-width:0.4;fill:none;stroke-dasharray:1.2 0.9"></line><polyline points="20.80,0.00 20.80,-2.20 18.60,-2.20" style="fill:none;stroke:var(--prop);stroke-width:0.3"></polyline><path d="M 6.00 0.00 A 6 6 0 0 0 3.00 -5.20" style="fill:none;stroke:var(--texte);stroke-width:0.3" /><text x="8.40" y="-3.60" font-size="2.9" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">60°</text><circle cx="0.00" cy="0.00" r="0.6" style="fill:var(--texte)"></circle><text x="-1.60" y="4.00" font-size="3" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">𝐴</text><circle cx="49.60" cy="0.00" r="0.6" style="fill:var(--texte)"></circle><text x="49.60" y="4.00" font-size="3" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">𝐵</text><circle cx="18.60" cy="-32.22" r="0.6" style="fill:var(--texte)"></circle><text x="18.60" y="-34.02" font-size="3" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">𝐶</text><circle cx="18.60" cy="0.00" r="0.6" style="fill:var(--courbe3)"></circle><text x="18.60" y="4.00" font-size="3" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">𝐻</text><text x="5.70" y="-16.11" font-size="3.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">6</text><path d="M 0 7.6 H 49.6" style="stroke:var(--texte);stroke-width:0.22" /><polygon points="0,7.6 1.6,7.0 1.6,8.2" style="fill:var(--texte)"></polygon><polygon points="49.6,7.6 48.0,7.0 48.0,8.2" style="fill:var(--texte)"></polygon><text x="24.80" y="11.20" font-size="3.2" text-anchor="middle" font-family="&#39;Maths Schola&#39;, math, serif">8</text></svg><!--/SVG-->
+</div>
+<div class="lignes">
+<p><span class="q-idx">b)</span> Le projeté orthogonal de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> sur <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mi>B</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(AB)</annotation></semantics></math> est <span class="blank-slot w-sm"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math></span></span></p>
+<p><span class="q-idx">c)</span> Dans <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>C</mi><mi>H</mi></mrow><annotation encoding="application/x-tex">ACH</annotation></semantics></math> rectangle en <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> : <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mspace width="0.167em"></mspace><mn>60</mn><mi>°</mi><mo>=</mo></mrow><annotation encoding="application/x-tex">\cos\, 60° =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true"><mfrac><mrow><mi>A</mi><mi>H</mi></mrow><mrow><mi>A</mi><mi>C</mi></mrow></mfrac></mstyle><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mi>A</mi><mi>H</mi></mrow><mn>6</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\dfrac{AH}{AC} = \dfrac{AH}{6}</annotation></semantics></math></span></span></p>
+<p><span class="q-idx"></span> donc <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>H</mi><mo>=</mo></mrow><annotation encoding="application/x-tex">AH =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>×</mo><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mspace width="0.167em"></mspace><mn>60</mn><mi>°</mi><mo>=</mo><mn>6</mn><mo>×</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">6 \times \cos\, 60° = 6 \times \dfrac{1}{2} = 3</annotation></semantics></math></span></span></p>
+<p><span class="q-idx">d)</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>B</mi><mo>×</mo><mi>A</mi><mi>C</mi><mo>×</mo><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mspace width="0.167em"></mspace><mover><mrow><mi>B</mi><mi>A</mi><mi>C</mi></mrow><mo accent="true">̂</mo></mover><mo>=</mo></mrow><annotation encoding="application/x-tex">AB \times AC \times \cos\, \widehat{BAC} =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>×</mo><mn>6</mn><mo>×</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>=</mo><mn>24</mn></mrow><annotation encoding="application/x-tex">8 \times 6 \times \dfrac{1}{2} = 24</annotation></semantics></math></span></span></p>
+<p><span class="q-idx"></span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>B</mi><mo>×</mo><mi>A</mi><mi>H</mi><mo>=</mo></mrow><annotation encoding="application/x-tex">AB \times AH =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>24</mn></mrow><annotation encoding="application/x-tex">8 \times 3 = 24</annotation></semantics></math></span></span></p>
+<p><span class="q-idx">e)</span> Que remarque-t-on ? <span class="blank-slot grow"><span class="corrige">Les deux nombres sont égaux.</span></span></p>
+</div>
+</div>
+</section>
+<!-- 6. Pythagore -->
+<section id="théorème-de-pythagore-et-réciproque" class="exo-block aere">
+<h2>6. Théorème de Pythagore et réciproque</h2>
+<div class="rappel">
+<p>Un triangle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>B</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">ABC</annotation></semantics></math> est rectangle en <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> si et seulement si <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><msup><mi>C</mi><mn>2</mn></msup><mo>=</mo><mi>A</mi><msup><mi>B</mi><mn>2</mn></msup><mo>+</mo><mi>A</mi><msup><mi>C</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">BC^2 = AB^2 + AC^2</annotation></semantics></math>.</p>
+</div>
+<div class="rangee interne">
+<div class="lignes">
+<p><span class="q-idx">a)</span> <span class="t"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>B</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">AB = 6</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>C</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">AC = 8</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>C</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">BC = 10</annotation></semantics></math>.</span></p>
+<p><span class="q-idx"></span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><msup><mi>C</mi><mn>2</mn></msup><mo>=</mo></mrow><annotation encoding="application/x-tex">BC^2 =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mn>2</mn></msup><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">10^2 = 100</annotation></semantics></math></span></span></p>
+<p><span class="q-idx"></span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msup><mi>B</mi><mn>2</mn></msup><mo>+</mo><mi>A</mi><msup><mi>C</mi><mn>2</mn></msup><mo>=</mo></mrow><annotation encoding="application/x-tex">AB^2 + AC^2 =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>36</mn><mo>+</mo><mn>64</mn><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">36 + 64 = 100</annotation></semantics></math></span></span></p>
+<p><span class="q-idx"></span> Donc <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>B</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">ABC</annotation></semantics></math> est <span class="blank-slot grow"><span class="corrige">rectangle en <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>.</span></span></p>
+</div>
+<div class="lignes">
+<p><span class="q-idx">b)</span> <span class="t"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>B</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">AB = 6</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>C</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">AC = 8</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>C</mi><mo>=</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">BC = 9</annotation></semantics></math>.</span></p>
+<p><span class="q-idx"></span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><msup><mi>C</mi><mn>2</mn></msup><mo>=</mo></mrow><annotation encoding="application/x-tex">BC^2 =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>9</mn><mn>2</mn></msup><mo>=</mo><mn>81</mn></mrow><annotation encoding="application/x-tex">9^2 = 81</annotation></semantics></math></span></span></p>
+<p><span class="q-idx"></span> <span class="t"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>B</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">ABC</annotation></semantics></math> est-il rectangle en <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> ?</span> <span class="blank-slot grow"><span class="corrige">Non : <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>81</mn><mo>≠</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">81 \neq 100</annotation></semantics></math>.</span></span></p>
+<p><span class="q-idx"></span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><msup><mi>C</mi><mn>2</mn></msup><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>A</mi><msup><mi>B</mi><mn>2</mn></msup><mo>+</mo><mi>A</mi><msup><mi>C</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo></mrow><annotation encoding="application/x-tex">BC^2 - (AB^2 + AC^2) =</annotation></semantics></math> <span class="blank-slot grow"><span class="corrige"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>81</mn><mo>−</mo><mn>100</mn><mo>=</mo><mi>−</mi><mn>19</mn></mrow><annotation encoding="application/x-tex">81 - 100 = -19</annotation></semantics></math></span></span></p>
+</div>
+</div>
+<p><strong>c)</strong> Et l’angle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mrow><mi>B</mi><mi>A</mi><mi>C</mi></mrow><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\widehat{BAC}</annotation></semantics></math> ? Compléter par « aigu », « droit » ou « obtus ».</p>
+<div class="lignes">
+<p><span class="q-idx"></span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><msup><mi>C</mi><mn>2</mn></msup><mo>=</mo><mi>A</mi><msup><mi>B</mi><mn>2</mn></msup><mo>+</mo><mi>A</mi><msup><mi>C</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">BC^2 = AB^2 + AC^2</annotation></semantics></math> : angle <span class="blank-slot grow"><span class="corrige">droit</span></span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><msup><mi>C</mi><mn>2</mn></msup><mo>&lt;</mo><mi>A</mi><msup><mi>B</mi><mn>2</mn></msup><mo>+</mo><mi>A</mi><msup><mi>C</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">BC^2 &lt; AB^2 + AC^2</annotation></semantics></math> : angle <span class="blank-slot grow"><span class="corrige">aigu</span></span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><msup><mi>C</mi><mn>2</mn></msup><mo>&gt;</mo><mi>A</mi><msup><mi>B</mi><mn>2</mn></msup><mo>+</mo><mi>A</mi><msup><mi>C</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">BC^2 &gt; AB^2 + AC^2</annotation></semantics></math> : angle <span class="blank-slot grow"><span class="corrige">obtus</span></span></p>
+</div>
+</section>
+<div class="rappel">
+<p><strong>Vers le cours.</strong> Question 5 : le nombre <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>B</mi><mo>×</mo><mi>A</mi><mi>C</mi><mo>×</mo><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mspace width="0.167em"></mspace><mover><mrow><mi>B</mi><mi>A</mi><mi>C</mi></mrow><mo accent="true">̂</mo></mover></mrow><annotation encoding="application/x-tex">AB \times AC \times \cos\, \widehat{BAC}</annotation></semantics></math> est le <strong>produit scalaire</strong> des vecteurs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo accent="true">→</mo></mover><annotation encoding="application/x-tex">\overrightarrow{AB}</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mrow><mi>A</mi><mi>C</mi></mrow><mo accent="true">→</mo></mover><annotation encoding="application/x-tex">\overrightarrow{AC}</annotation></semantics></math> ; on peut le calculer en remplaçant <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> par son <strong>projeté orthogonal</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>. Question 6 : quand le triangle n’est pas rectangle, il manque un terme dans l’égalité de Pythagore ; le <strong>théorème d’Al-Kashi</strong> donnera ce terme.</p>
+</div>
+</div>
+
+<!-- =====================================================================
+     communs/scripts-cours-qmd.html — SCRIPTS COMMUNS DES COURS EN QUARTO (.qmd)
+     À appeler après le corps (include-after-body), avec le préambule
+     communs/preamble-cours-qmd.html. Recopié dans le .html (embed-resources).
+     Attributs lus sur la première .page :
+       mode="cours | activite | exos"   pdf="Nom"   pdf-eleve="…"   pdf-corrige="…"
+       corrige-par-exo="oui" (modes exos et activite) : une case « corrigé » par exercice ou encadré .exo-block
+       corrige-par-question="oui" (avec corrige-par-exo) : sous l'énoncé, une case par question du corrigé ;
+         questions = numéros 1, 2, 3… (ou « **1.** … »), à défaut paragraphes « a) … », « b) … » ;
+         ce qui suit une question va avec elle (un rappel placé juste avant une question, avec cette question), sauf q="n" ;
+         dans l'énoncé, q="n" (data-q="n" dans une figure SVG) rattache une réponse à une question,
+         {.tableau q-lignes="1 2 3"} : une question par ligne du tableau ;
+         activité : une réponse .corrige ou .corrige-svg sans q va avec le dernier « a) », « b) »… qui la précède ;
+         q="a)/𝐷₁" : réponse 𝐷₁ de la question a), avec sa case ;
+         {.corrige-bloc partie="A"} : exercice à plusieurs corrigés, questions A1, A2… ;
+         [réponse]{.partie nom="𝐷₁"} dans une question : une case par partie, à la place de celle de la question
+         (de même pour une liste a, b, c dans la question ; sans question numérotée, chaque partie est une question) ;
+         data-seul="n" ou data-seul="n/𝐷₁" dans une figure de l'énoncé : dès qu'une case est cochée, l'élément
+         n'est visible qu'avec la sienne (sans case cochée : figure entière) ;
+         data-solo="n" ou "n/𝐷₁" : annotations visibles seulement quand cette case est la seule cochée
+         (avec data-papier="oui" et data-q="n" : aussi sur le corrigé imprimé)
+       depart="corrige" : la page s'ouvre en version complète ; ?eleve ouvre la version élève
+       pleine-page="oui" : logo « pleine page » sur les encadrés et les figures à manipuler ;
+         {.fig-wrap plein="oui"} : aussi sur cette figure fixe (avec, sous le dessin agrandi, les cases des questions)
+     Adresse : ?corrige ouvre le corrigé ; ?pdf=complet prépare l'export
+     élève puis corrigé (modes activite et exos) ; avec depart="corrige", complète puis élève.
+     ===================================================================== -->
+<script>
+(function () {
+  "use strict";
+
+  const pages = Array.prototype.slice.call(document.querySelectorAll(".page"));
+  if (!pages.length) { return; }
+  const n = pages.length;
+  const d = pages[0].dataset;
+  const mode = d.mode || "cours";
+  pages.forEach(function (p) { p.dataset.mode = mode; });
+  const avecCorrige = mode !== "cours";
+  /* exercices des fiches et, dans une activité, encadrés à compléter */
+  const EXERCICES = mode === "activite" ? ".exercice, .exo-block" : ".exercice";
+  const nomPdf = d.pdf || document.title || "Document";
+  const nomEleve = d.pdfEleve || nomPdf + "_ELEVE";
+  const nomCorrige = d.pdfCorrige || nomPdf + "_CORRIGE";
+
+  /* ---------- 1. Feuilles centrées ---------- */
+  const viewer = document.createElement("div");
+  viewer.className = "viewer-wrapper";
+  document.body.prepend(viewer);
+  pages.forEach(function (p) { viewer.appendChild(p); });
+
+  /* ---------- 2. Cadres de rédaction (1er paragraphe = énoncé, :::: corrige = réponse) ---------- */
+  document.querySelectorAll(".write-frame").forEach(function (frame) {
+    const enonce = frame.firstElementChild;
+    if (enonce && !enonce.classList.contains("corrige")) { enonce.classList.add("frame-enonce"); }
+    const body = document.createElement("div");
+    body.className = "frame-body";
+    const lignes = document.createElement("div");
+    lignes.className = "student-ruled-lines";
+    lignes.setAttribute("aria-hidden", "true");
+    const k = parseInt(frame.dataset.lignes || "3", 10);
+    for (let i = 0; i < k; i += 1) { lignes.appendChild(document.createElement("span")); }
+    body.appendChild(lignes);
+    frame.querySelectorAll(":scope > .corrige").forEach(function (c) {
+      c.classList.add("frame-corrige-text");
+      body.appendChild(c);
+    });
+    frame.appendChild(body);
+  });
+
+  /* ---------- 3. Racines carrées (MathML : vide à droite avec certaines polices) ---------- */
+  function ajusterRacines() {
+    document.querySelectorAll("msqrt").forEach(function (r) {
+      const dernier = r.lastElementChild;
+      if (!dernier || !r.getClientRects().length) { return; }
+      r.style.marginInlineEnd = "";
+      const fs = parseFloat(getComputedStyle(r).fontSize) || 16;
+      const vide = (r.getBoundingClientRect().right - dernier.getBoundingClientRect().right) / fs;
+      if (vide > 0.06) { r.style.marginInlineEnd = (-(vide - 0.06)).toFixed(3) + "em"; }
+    });
+  }
+
+  /* ---------- 4. Contrôle : contenu qui dépasse une feuille A4 fixe (attribut data-deborde) ---------- */
+  function controler() {
+    if (window.matchMedia("(max-width: 840px)").matches) { return; }
+    pages.forEach(function (p, i) {
+      if (p.classList.contains("flux")) { p.dataset.deborde = "non"; return; }
+      let deborde = p.scrollHeight > p.clientHeight + 1;
+      p.querySelectorAll(".col, .write-frame .frame-body").forEach(function (c) {
+        if (c.scrollHeight > c.clientHeight + 1) { deborde = true; }
+      });
+      p.dataset.deborde = deborde ? "oui" : "non";
+      if (deborde) { console.warn("Page " + (i + 1) + " : le contenu dépasse la feuille A4."); }
+    });
+  }
+
+  /* ---------- 5. Boutons flottants ---------- */
+  const icones = {
+    oeil: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>',
+    code: '<polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline>',
+    imprimante: '<polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect>',
+    page: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline>',
+    pages: '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>'
+  };
+  function svg(nom, taille) {
+    return '<svg width="' + taille + '" height="' + taille + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + icones[nom] + "</svg>";
+  }
+  const flux = pages.some(function (p) { return p.classList.contains("flux"); });
+  const nbPages = flux ? "" : " (" + n + (n > 1 ? " pages)" : " page)");
+
+  const combined = document.createElement("div");
+  combined.id = "print-combined-container";
+  combined.setAttribute("aria-hidden", "true");
+  document.body.appendChild(combined);
+
+  const source = document.getElementById("source-qmd");
+  const fab = document.createElement("div");
+  fab.id = "fab-container";
+  fab.innerHTML =
+    '<div id="pdf-menu" role="menu" aria-label="Export PDF">' +
+    '  <div class="fab-menu-title">Export PDF</div>' +
+    '  <button type="button" class="fab-action" role="menuitem" data-action="vue">' + svg("page", 16) +
+    '    <span>Vue en cours<small id="pdf-current-label"></small></span></button>' +
+    (avecCorrige ? '  <button type="button" class="fab-action" role="menuitem" data-action="deux">' + svg("pages", 16) +
+      "    <span>" + (d.depart === "corrige" ? "Complète + élève" : "Élève + corrigé") + "<small>" + (flux ? "à la suite" : 2 * n + " pages") + "</small></span></button>" : "") +
+    "</div>" +
+    '<div class="fab-row">' +
+    (avecCorrige ? '  <button type="button" class="fab-btn" id="btn-toggle-corrige" aria-pressed="false">' + svg("oeil", 18) +
+      '    <span id="btn-corr-label">Afficher le corrigé</span></button>' : "") +
+    (source ? '  <button type="button" class="fab-btn" id="btn-code" title="Source Quarto (.qmd) de cette page">' + svg("code", 18) + "    <span>Code</span></button>" : "") +
+    '  <button type="button" class="fab-btn" id="btn-pdf" aria-haspopup="menu" aria-expanded="false" aria-controls="pdf-menu">' + svg("imprimante", 18) +
+    "    <span>PDF</span></button>" +
+    "</div>";
+  document.body.appendChild(fab);
+
+  const pdfBtn = document.getElementById("btn-pdf");
+  const pdfMenu = document.getElementById("pdf-menu");
+  function closePdfMenu() { pdfMenu.classList.remove("open"); pdfBtn.setAttribute("aria-expanded", "false"); }
+  function estCorrige() { return document.body.classList.contains("show-corrige"); }
+  /* Cases « corrigé » : une par exercice (corrige-par-exo="oui") */
+  const cases = [];
+  function nbCoches() { return cases.filter(function (c) { return c.checked; }).length; }
+  function nbMontres() { return cases.filter(function (c) { return c.checked || c.indeterminate; }).length; }
+  function titreVue() {
+    if (!avecCorrige) { return nomPdf; }
+    return estCorrige() ? nomCorrige : (nbMontres() ? nomCorrige + "_partiel" : nomEleve);
+  }
+  function cleanupCombinedPrint() {
+    document.body.classList.remove("printing-combined");
+    combined.innerHTML = "";
+    document.title = titreVue();
+  }
+  /* cochees : les cases viennent d'être réglées à la main, ne pas les changer */
+  function setCorrige(oui, cochees) {
+    document.body.classList.toggle("show-corrige", oui);
+    cases.forEach(function (c) {
+      if (!cochees) { c.checked = oui; c.indeterminate = false; c.questions.forEach(function (q) { q.checked = oui; }); }
+      c.closest(EXERCICES).classList.toggle("montre-corrige", c.checked || c.indeterminate);
+      c.parties.forEach(function (p) {
+        if (p.solo) {
+          const cochees = c.questions.filter(function (q) { return q.checked; });
+          p.element.classList.toggle("solo-visible", cochees.length === 1 && p.cases.indexOf(cochees[0]) >= 0);
+          return;
+        }
+        const visible = p.cases.some(function (q) { return q.checked; }) || (p.seul && !c.checked && !c.indeterminate);
+        p.element.classList.toggle(p.reponse ? "reponse-cachee" : "question-cachee", !visible);
+      });
+    });
+    cleanupCombinedPrint();
+    ajusterRacines();
+    document.title = titreVue();
+    const lab = document.getElementById("pdf-current-label");
+    if (!avecCorrige) { lab.textContent = "Cours" + nbPages; return; }
+    lab.textContent = (oui ? (d.depart === "corrige" ? "Version complète" : "Corrigé") : (nbMontres() ? "Énoncés + corrigés cochés" : "Version élève")) + nbPages;
+    document.getElementById("btn-corr-label").textContent = d.depart === "corrige" ? (oui ? "Version élève" : "Version complète") : (oui ? "Masquer le corrigé" : "Afficher le corrigé");
+    const btn = document.getElementById("btn-toggle-corrige");
+    btn.classList.toggle("is-active", oui);
+    btn.setAttribute("aria-pressed", String(oui));
+  }
+  function stripIds(root) {
+    root.removeAttribute("id");
+    root.querySelectorAll("[id]").forEach(function (el) { el.removeAttribute("id"); });
+    return root;
+  }
+  function printCurrentPage() { cleanupCombinedPrint(); closePdfMenu(); window.print(); }
+  /* Version élève (toutes les pages) puis corrigé (toutes les pages) ; ordre inverse avec depart="corrige" */
+  function prepareCombined() {
+    if (!avecCorrige) { return; }
+    cleanupCombinedPrint();
+    closePdfMenu();
+    (d.depart === "corrige" ? ["is-corrige", "is-eleve"] : ["is-eleve", "is-corrige"]).forEach(function (version) {
+      pages.forEach(function (p) { const c = stripIds(p.cloneNode(true)); c.classList.add(version); combined.appendChild(c); });
+    });
+    document.body.classList.add("printing-combined");
+    document.title = nomPdf;
+  }
+  function printCombinedPDF() {
+    window.dispatchEvent(new Event("beforeprint"));  /* figures à manipuler : position initiale avant la copie */
+    prepareCombined();
+    window.addEventListener("afterprint", cleanupCombinedPrint, { once: true });
+    window.print();
+  }
+
+  /* corrige-par-question="oui" : une case par question du corrigé (1, 2, 3… ou a), b), c)…), sous l'énoncé */
+  function ajouterQuestions(exo, c, apres) {
+    const blocs = Array.prototype.slice.call(exo.querySelectorAll(".corrige-bloc")), questions = [], parties = [], parts = [];
+    const lireCles = function (texte) { return texte.split(/[ ,]+/).filter(Boolean); };
+    const noter = function (element, cles, reponse) { parties.push({ element: element, cles: cles, reponse: reponse }); };
+    const declarer = function (cle, seule) {
+      if (cle.indexOf("/") < 0 && !questions.some(function (q) { return q.cle === cle; })) { questions.push({ cle: cle, seule: seule }); }
+    };
+
+    blocs.forEach(function (bloc) {
+      const prefixe = bloc.dataset.partie || "";
+      /* sans question numérotée, les paragraphes « a) … », « b) … » sont les questions */
+      const lettres = !bloc.querySelector("ol") && !Array.prototype.some.call(bloc.querySelectorAll("p > strong:first-child"), function (e) { return /^\d+\.$/.test(e.textContent.trim()); });
+      /* questions commencées par un paragraphe : « a) … », « **2.** … », ou plusieurs réponses .partie sur la même ligne */
+      const commence = function (p) {
+        if (p.tagName !== "P") { return []; }
+        if (lettres && p.querySelector(".partie[data-nom]")) { return Array.prototype.map.call(p.querySelectorAll(".partie[data-nom]"), function (e) { return e.dataset.nom; }); }
+        const m = lettres ? /^\s*([a-h]\))/.exec(p.textContent) : (p.firstElementChild && p.firstElementChild.tagName === "STRONG" && /^\s*(\d+)\.(?=\s)/.exec(p.textContent));
+        return m ? [m[1]] : [];
+      };
+      const debute = function (e) { return Boolean(e) && (e.tagName === "OL" || commence(e).length > 0 || (e.tagName === "DIV" && !e.matches(".propriete-corrige") && Array.prototype.some.call(e.children, debute))); };
+      /* clés des questions contenues dans un bloc ; ce qui suit une question va avec elle */
+      let attente = null;
+      const parcourir = function (parent) {
+        let courante = "", trouvees = [];
+        Array.prototype.forEach.call(parent.children, function (e) {
+          let cles = [];
+          if (e.dataset.q) {
+            cles = lireCles(e.dataset.q).map(function (q) { return prefixe + q; });
+            cles.forEach(function (q) { declarer(q); });
+            noter(e, cles);
+          } else if (e.tagName === "OL") {
+            const debut = e.start;
+            cles = Array.prototype.filter.call(e.children, function (li) { return li.tagName === "LI"; }).map(function (li, i) {
+              /* numéro inscrit dans l'élément : il reste juste quand les questions précédentes sont masquées */
+              li.value = debut + i;
+              declarer(prefixe + li.value);
+              noter(li, [prefixe + li.value]);
+              return prefixe + li.value;
+            });
+            courante = cles[cles.length - 1];
+          } else if (commence(e).length) {
+            cles = commence(e).map(function (q) { return prefixe + q; });
+            cles.forEach(function (q) { declarer(q, lettres); });
+            noter(e, cles);
+            if (lettres) { e.querySelectorAll(".partie[data-nom]").forEach(function (p) { noter(p, [prefixe + p.dataset.nom]); }); }
+            courante = cles[cles.length - 1];
+          } else if (debute(e)) {
+            cles = parcourir(e);
+            noter(e, cles);
+            courante = cles[cles.length - 1];
+          } else if (courante) {
+            /* un rappel placé juste avant une question va avec elle */
+            const suivante = e.matches(".propriete-corrige") && debute(e.nextElementSibling);
+            if (suivante) { attente = e; } else { noter(e, [courante]); }
+          }
+          if (cles.length && attente && attente !== e) { noter(attente, [cles[0]]); attente = null; }
+          trouvees = trouvees.concat(cles);
+        });
+        return trouvees;
+      };
+      const toutes = parcourir(bloc);
+      /* plusieurs corrigés dans l'exercice : seuls ceux des questions cochées s'affichent */
+      if (blocs.length > 1 && toutes.length) { noter(bloc, toutes); }
+    });
+
+    /* réponses placées dans l'énoncé (figure, tableau, pointillés) : q="…" ; q-lignes="…" : une question par ligne du tableau */
+    exo.querySelectorAll("[data-q-lignes]").forEach(function (e) {
+      const lignes = e.querySelectorAll("tbody tr");
+      lireCles(e.dataset.qLignes).forEach(function (q, i) { if (lignes[i]) { declarer(q); noter(lignes[i], [q], true); } });
+    });
+    exo.querySelectorAll("[data-q]").forEach(function (e) {
+      if (e.closest(".corrige-bloc") && !e.closest("svg")) { return; }
+      const cles = lireCles(e.dataset.q);
+      /* q="a)/𝐷₁" : réponse 𝐷₁ de la question a), avec sa propre case */
+      if (!blocs.length && cles[0].indexOf("/") > 0) {
+        const m = cles[0].split("/");
+        declarer(m[0]);
+        parts.push({ cle: m[0], nom: m[1], element: e, reponse: !e.closest("svg") });
+        return;
+      }
+      if (!blocs.length) { cles.forEach(function (q) { declarer(q); }); }
+      noter(e, cles, !e.closest("svg"));
+    });
+    /* réponses sans q="…" : elles vont avec le dernier numéro qui les précède (« a) » en .q-idx ou en gras) */
+    if (!blocs.length) {
+      let cle = "";
+      exo.querySelectorAll(".q-idx, strong, .corrige, .corrige-svg").forEach(function (e) {
+        if (e.parentElement.closest(".corrige, .corrige-svg")) { return; }
+        if (e.matches(".q-idx, strong")) {
+          const m = e === e.parentElement.firstElementChild && /^([a-h]\)|\d+)\.?$/.exec(e.textContent.trim());
+          if (m) { cle = m[1]; }
+          return;
+        }
+        if (!cle || e.closest("[data-q], [data-q-lignes], [data-solo]") || e.querySelector("[data-q]")) { return; }
+        declarer(cle);
+        noter(e, [cle], !e.closest("svg"));
+      });
+    }
+    if (questions.length < 2) { return; }
+    questions.sort(function (a, b) { return a.cle.localeCompare(b.cle, "fr", { numeric: true }); });
+
+    const rangee = document.createElement("div"), casesDe = {}, morceaux = [];
+    /* encadré étroit (demi-page, téléphone) : cases plus serrées, pour tenir sur une ligne */
+    const etroit = exo.offsetWidth < 500;
+    rangee.className = "cases-questions" + (etroit && questions.length > 5 ? " nombreuses" : "") + (etroit && questions.length > 7 ? " serrees" : "");
+    rangee.append(questions.every(function (q) { return /^([A-Z]?\d+|[a-z]\))$/.test(q.cle); }) ? "corrigé de la question" : "corrigé :");
+    const reunir = function (cles) { return cles.reduce(function (l, q) { return l.concat(casesDe[q] || []); }, []); };
+    const ajouterCase = function (cle, nom, dans) {
+      const etiquette = document.createElement("label"), q = document.createElement("input");
+      q.type = "checkbox";
+      q.autocomplete = "off";
+      q.setAttribute("aria-label", "Afficher le corrigé de la question " + cle + (nom ? ", " + nom : ""));
+      etiquette.append(q, nom || cle);
+      if (/[^\x00-\x7f]/.test(nom || cle)) { etiquette.className = "nom-maths"; }
+      dans.appendChild(etiquette);
+      casesDe[cle] = (casesDe[cle] || []).concat(q);
+      if (nom) { casesDe[cle + "/" + nom] = [q]; }
+      c.questions.push(q);
+      q.addEventListener("change", function () {
+        const k = c.questions.filter(function (x) { return x.checked; }).length;
+        c.checked = k === c.questions.length;
+        c.indeterminate = k > 0 && !c.checked;
+        apres();
+      });
+      return q;
+    };
+    questions.forEach(function (question) {
+      let noms = [];
+      if (!question.seule) {
+        const siens = parties.filter(function (p) { return !p.reponse && p.cles.length === 1 && p.cles[0] === question.cle; }).map(function (p) { return p.element; });
+        siens.forEach(function (e) {
+          if (e.matches(".partie[data-nom]")) { noms.push(e); }
+          noms = noms.concat(Array.prototype.slice.call(e.querySelectorAll(".partie[data-nom]")));
+        });
+        noms = noms.filter(function (e, k) { return noms.indexOf(e) === k; });
+        /* sous-questions a, b, c… (liste dans la question) : une case chacune */
+        const li = siens.find(function (e) { return e.tagName === "LI"; }), sous = li && li.querySelector(":scope > ol");
+        if (!noms.length && sous && sous.children.length > 1) {
+          const debut = sous.start;
+          noms = Array.prototype.map.call(sous.children, function (e, k) {
+            e.value = debut + k;
+            e.dataset.nom = String.fromCharCode(96 + debut + k) + ")";
+            return e;
+          });
+        }
+      }
+      const siennes = parts.filter(function (p) { return p.cle === question.cle; });
+      if (!noms.length && !siennes.length) { ajouterCase(question.cle, "", rangee); return; }
+      const groupe = document.createElement("span");
+      groupe.className = "groupe-parties";
+      groupe.append(question.cle + " :");
+      rangee.appendChild(groupe);
+      noms.forEach(function (e) { morceaux.push({ element: e, cases: [ajouterCase(question.cle, e.dataset.nom, groupe)] }); });
+      siennes.forEach(function (p) {
+        const cle = p.cle + "/" + p.nom;
+        morceaux.push({ element: p.element, cases: casesDe[cle] || [ajouterCase(p.cle, p.nom, groupe)], reponse: p.reponse });
+      });
+    });
+    c.parties = parties.map(function (p) { return { element: p.element, cases: reunir(p.cles), reponse: p.reponse }; }).concat(morceaux);
+    exo.querySelectorAll("svg [data-seul], svg [data-solo]").forEach(function (e) {
+      const siennes = reunir(lireCles(e.dataset.solo || e.dataset.seul));
+      if (siennes.length) { c.parties.push({ element: e, cases: siennes, seul: true, solo: Boolean(e.dataset.solo) }); }
+    });
+    if (blocs.length !== 1) { exo.appendChild(rangee); return; }
+    (blocs[0].parentElement.matches(".rangee") ? blocs[0].parentElement : blocs[0]).before(rangee);
+  }
+
+  if (avecCorrige && d.corrigeParExo === "oui") {
+    if (d.corrigeParQuestion === "oui" && mode === "activite") { pages.forEach(function (p) { p.classList.add("avec-questions"); }); }
+    viewer.querySelectorAll(EXERCICES).forEach(function (exo) {
+      if (!exo.querySelector(".corrige-bloc, .corrige, .corrige-svg")) { return; }
+      const etiquette = document.createElement("label");
+      etiquette.className = "case-corrige";
+      const c = document.createElement("input");
+      c.type = "checkbox";
+      c.autocomplete = "off";
+      c.setAttribute("aria-label", "Afficher le corrigé : " + (exo.dataset.titre || (exo.querySelector("h2") || {}).textContent || "exercice"));
+      etiquette.append(c, "corrigé");
+      exo.classList.add("avec-case");
+      exo.appendChild(etiquette);
+      cases.push(c);
+      c.questions = [];
+      c.parties = [];
+      /* tous cochés = corrigé complet ; sinon, seuls les exercices cochés */
+      const apres = function () {
+        setCorrige(nbCoches() === cases.length, true);
+        /* exercice agrandi : nouvel ajustement à la fenêtre */
+        if (exo.classList.contains("pleine-page")) { window.dispatchEvent(new Event("resize")); }
+      };
+      c.addEventListener("change", function () {
+        c.questions.forEach(function (q) { q.checked = c.checked; });
+        apres();
+      });
+      if (d.corrigeParQuestion === "oui") { ajouterQuestions(exo, c, apres); }
+    });
+  }
+
+  if (avecCorrige) {
+    document.getElementById("btn-toggle-corrige").addEventListener("click", function () { setCorrige(!estCorrige()); });
+    pdfMenu.querySelector('[data-action="deux"]').addEventListener("click", printCombinedPDF);
+  }
+  pdfBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    const isOpen = pdfMenu.classList.toggle("open");
+    pdfBtn.setAttribute("aria-expanded", String(isOpen));
+  });
+  pdfMenu.querySelector('[data-action="vue"]').addEventListener("click", printCurrentPage);
+  document.addEventListener("click", function (e) { if (!fab.contains(e.target)) { closePdfMenu(); } });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closePdfMenu(); } });
+
+  /* Pleine page : l'élément remplit la fenêtre du navigateur (pas de plein écran) ; retour par le bouton ou Échap */
+  function pleinePage(element, bouton, regler) {
+    const parent = element.parentElement;
+    let defilement = 0;
+    const ouverte = function () { return element.classList.contains("pleine-page"); };
+    const basculer = function (oui) {
+      if (oui) { defilement = window.scrollY; parent.style.minHeight = parent.offsetHeight + "px"; }
+      const largeur = element.offsetWidth;
+      element.classList.toggle("pleine-page", oui);
+      document.documentElement.style.overflow = document.querySelector(".pleine-page") ? "hidden" : "";
+      regler(oui, largeur);
+      if (!oui) { parent.style.minHeight = ""; window.scrollTo(0, defilement); }
+    };
+    const fermer = function () { if (ouverte()) { basculer(false); } };
+    element.appendChild(bouton);
+    bouton.type = "button";
+    bouton.addEventListener("click", function () { basculer(!ouverte()); });
+    /* Échap : ferme d'abord la figure ouverte dans un encadré agrandi, puis l'encadré */
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !e.defaultPrevented && ouverte() && !element.querySelector(".pleine-page")) { e.preventDefault(); basculer(false); }
+    });
+    window.addEventListener("beforeprint", fermer);
+  }
+  const tracer = function (chemin) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + chemin + '"/></svg>'; };
+  const agrandir = tracer("M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"), reduire = tracer("M5 5l14 14M19 5L5 19");
+  function nommer(bouton, oui) { bouton.innerHTML = oui ? reduire : agrandir; bouton.title = oui ? "Fermer (Échap)" : "Pleine page"; bouton.setAttribute("aria-label", bouton.title); }
+
+  /* Logo « pleine page » d'une figure à manipuler, à côté du repère « interactif » */
+  function ajouterPleinePage(figure, coin) {
+    const dessin = figure.querySelector(":scope > svg"), bouton = document.createElement("button");
+    const v = dessin.viewBox.baseVal;
+    /* dessin le plus grand possible, en laissant la place des commandes et des tableaux */
+    const ajuster = function () {
+      let reste = 44;
+      Array.prototype.forEach.call(figure.children, function (e) { if (e !== dessin && e !== coin && e.offsetHeight) { reste += e.offsetHeight + 14; } });
+      figure.style.setProperty("--largeur-dessin", Math.floor(Math.max(200, Math.min(0.92 * figure.clientWidth, (figure.clientHeight - reste) * v.width / v.height))) + "px");
+    };
+    bouton.className = "bouton-plein";
+    nommer(bouton, false);
+    /* data-outils="#id" : commandes placées ailleurs dans la page, ramenées sous le dessin en pleine page */
+    const exo = figure.dataset.plein ? figure.closest(EXERCICES) : null;
+    const outils = figure.dataset.outils ? document.querySelector(figure.dataset.outils) : (exo && exo.querySelector(".cases-questions")), place = document.createComment("outils");
+    pleinePage(figure, bouton, function (oui) {
+      nommer(bouton, oui);
+      if (outils && oui) { outils.before(place); figure.appendChild(outils); }
+      if (outils && !oui) { place.replaceWith(outils); }
+      if (oui) { ajuster(); window.addEventListener("resize", ajuster); return; }
+      window.removeEventListener("resize", ajuster);
+      if (figure.closest(".bloc.pleine-page, .exo-block.pleine-page")) { window.dispatchEvent(new Event("resize")); }
+    });
+    coin.appendChild(bouton);
+  }
+
+  /* Logo « pleine page » dans le bandeau des encadrés (pleine-page="oui" sur la première .page) */
+  if (d.pleinePage === "oui") {
+    viewer.querySelectorAll(".bloc:not(.retenir), .exo-block").forEach(function (bloc) {
+      const bouton = document.createElement("button");
+      let large = 0;
+      /* le plus grand agrandissement qui tient dans la fenêtre ; un encadré large sans figure, tableau ni programme
+         peut passer à des lignes plus courtes (370 px, largeur d'une demi-page) */
+      const souple = !bloc.querySelector(".rangee, table, pre, svg");
+      const ajuster = function () {
+        if (bloc.querySelector(".pleine-page")) { return; }
+        const maxi = Math.max(1, Math.min(6, 0.98 * window.innerWidth / (souple ? Math.min(large, 370) : large)));
+        let bas = 1, haut = maxi;
+        const tient = function (z) { bloc.style.setProperty("--agrandissement", z); return bloc.scrollHeight <= bloc.clientHeight + 1 && bloc.scrollWidth <= bloc.clientWidth + 1; };
+        if (tient(maxi)) { return; }
+        for (let i = 0; i < 9; i += 1) { const z = (bas + haut) / 2; if (tient(z)) { bas = z; } else { haut = z; } }
+        bloc.style.setProperty("--agrandissement", bas);
+      };
+      bouton.className = "bouton-encadre";
+      nommer(bouton, false);
+      pleinePage(bloc, bouton, function (oui, largeur) {
+        nommer(bouton, oui);
+        if (oui) { large = largeur; ajuster(); window.addEventListener("resize", ajuster); } else { window.removeEventListener("resize", ajuster); }
+      });
+      bloc.classList.add("avec-logo");
+      const etiquette = bloc.querySelector(":scope > .case-corrige");
+      if (etiquette) {
+        const coin = document.createElement("span");
+        coin.className = "coin-bandeau";
+        coin.append(bouton, etiquette);
+        bloc.appendChild(coin);
+      }
+    });
+  }
+
+  if (d.pleinePage === "oui") {
+    document.querySelectorAll(".viewer-wrapper .fig-wrap[data-plein]").forEach(function (figure) {
+      const coin = document.createElement("span");
+      coin.className = "coin-figure";
+      figure.classList.add("animee");
+      figure.appendChild(coin);
+      ajouterPleinePage(figure, coin);
+    });
+  }
+
+  /* ---------- 6. Figures à manipuler : repère « interactif », poignées clignotantes jusqu'au premier usage ---------- */
+  document.querySelectorAll(".animee:not([data-plein]), .trace, .convertisseur").forEach(function (figure) {
+    const repere = document.createElement("span");
+    repere.className = "repere-interactif";
+    repere.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 1.8a2 2 0 0 1 4 0V10l6 1.3a2.6 2.6 0 0 1 2 2.9l-.9 5.6A3.8 3.8 0 0 1 16.4 23h-4.6a4 4 0 0 1-3-1.3l-5.6-6.3a1.8 1.8 0 0 1 2.5-2.6L9 15.3z"/></svg>interactif';
+    const message = figure.querySelector(".pilote > .message");
+    if (message) { message.before(repere); } else { figure.appendChild(repere); }
+    if (d.pleinePage === "oui" && figure.matches(".animee") && figure.querySelector(":scope > svg")) {
+      const coin = document.createElement("span");
+      coin.className = "coin-figure";
+      figure.appendChild(coin);
+      coin.appendChild(repere);
+      ajouterPleinePage(figure, coin);
+    }
+    figure.addEventListener("pointerdown", function (e) { if (e.target.closest(".prise")) { figure.classList.add("utilisee"); } });
+  });
+
+  /* ---------- 7. Bouton « Code » : source .qmd (documents déclarant le filtre communs/source-qmd.lua) ---------- */
+  if (source) {
+    const nom = source.dataset.nom;
+    let texte = new TextDecoder().decode(Uint8Array.from(atob(source.textContent.trim()), function (c) { return c.charCodeAt(0); }));
+    const panneau = document.createElement("dialog");
+    panneau.id = "panneau-code";
+    panneau.setAttribute("aria-label", "Source " + nom);
+    panneau.innerHTML =
+      '<div class="code-tete"><span class="code-nom"></span>' +
+      '<button type="button" data-action="copier">Copier</button>' +
+      '<button type="button" data-action="telecharger">Télécharger</button>' +
+      '<button type="button" data-action="fermer" aria-label="Fermer">✕</button></div>' +
+      '<pre tabindex="0"><code></code></pre>';
+    panneau.querySelector(".code-nom").textContent = nom;
+    document.body.appendChild(panneau);
+    const zone = panneau.querySelector("code");
+    const ecrire = function () {
+      const h = texte.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      /* repérage discret : commentaires, blocs « ::: » */
+      zone.innerHTML = h.replace(/&lt;!--[\s\S]*?--&gt;|^[ \t]*# .*$|^:{3,}.*$/gm, function (m) {
+        return '<span class="' + (m.charAt(0) === ":" ? "code-bloc" : "code-com") + '">' + m + "</span>";
+      });
+    };
+    ecrire();
+    let lu = false;
+    document.getElementById("btn-code").addEventListener("click", function () {
+      panneau.showModal();
+      /* en ligne : fichier .qmd placé à côté de la page ; à défaut (ou en ouverture locale), copie contenue dans la page */
+      if (lu || !/^https?:$/.test(location.protocol)) { return; }
+      lu = true;
+      fetch(new URL(nom, location.href)).then(function (rep) { return rep.ok ? rep.text() : ""; }).then(function (t) {
+        /* « --- » : en-tête YAML présent, donc bien le .qmd d'origine */
+        if (t.startsWith("---") && t !== texte) { texte = t; ecrire(); }
+      }).catch(function () {});
+    });
+    panneau.addEventListener("click", function (e) {
+      if (e.target === panneau) { panneau.close(); return; }
+      const b = e.target.closest("button");
+      if (!b) { return; }
+      if (b.dataset.action === "fermer") { panneau.close(); }
+      if (b.dataset.action === "telecharger") {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([texte], { type: "text/markdown;charset=utf-8" }));
+        a.download = nom;
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      }
+      if (b.dataset.action === "copier") {
+        const dire = function (m) { b.textContent = m; setTimeout(function () { b.textContent = "Copier"; }, 1500); };
+        const secours = function () {
+          const sel = window.getSelection(); sel.selectAllChildren(zone);
+          dire(document.execCommand("copy") ? "Copié ✓" : "Texte sélectionné");
+        };
+        if (navigator.clipboard) { navigator.clipboard.writeText(texte).then(function () { dire("Copié ✓"); }, secours); } else { secours(); }
+      }
+    });
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  setCorrige(avecCorrige && (params.has("corrige") || (d.depart === "corrige" && !params.has("eleve"))));
+  if (params.get("pdf") === "complet") { prepareCombined(); }
+
+  ajusterRacines();
+  controler();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () {
+      ajusterRacines();
+      controler();
+      if (document.body.classList.contains("printing-combined")) { prepareCombined(); }
+    });
+  }
+
+  window.coursQmd = { setCorrige: setCorrige, printCurrentPage: printCurrentPage, printCombinedPDF: printCombinedPDF };
+})();
+</script>
+<script>
+/* v italique pointu (police « V pointu » du préambule) et prime de f′ : formules MathML et textes des figures SVG */
+(function () {
+  "use strict";
+  const V = "\u{1D463}";
+  document.querySelectorAll("math mi").forEach(function (mi) {
+    if (mi.textContent === "v" || mi.textContent === V) {
+      mi.textContent = "v"; mi.setAttribute("mathvariant", "normal"); mi.classList.add("v-pointu");
+    }
+  });
+  /* f′ : le glyphe ′ de la police est déjà surélevé ; en exposant (msup), il serait trop haut et détaché */
+  document.querySelectorAll("math msup").forEach(function (m) {
+    const e = m.lastElementChild;
+    if (m.children.length !== 2 || !/^[\u2032\u2033]$/.test(e.textContent.trim())) { return; }
+    const r = document.createElementNS("http://www.w3.org/1998/Math/MathML", "mrow");
+    const o = document.createElementNS("http://www.w3.org/1998/Math/MathML", "mi");
+    o.setAttribute("mathvariant", "normal"); o.className = "prime"; o.textContent = e.textContent.trim();
+    /* écart avant le ′ : plus grand après f, dont le crochet déborde à droite ; repris en partie avant la parenthèse */
+    const base = m.firstElementChild.textContent.trim();
+    const estF = base === "f" || base === "\u{1D453}";
+    o.style.marginInlineStart = estF ? "0.13em" : (/\)$/.test(base) ? "-0.08em" : "0.05em");
+    o.style.marginInlineEnd = estF ? "-0.07em" : "-0.03em";
+    r.appendChild(m.firstElementChild); r.appendChild(o); m.replaceWith(r);
+  });
+  /* \overline (conjugué, événement contraire) : l'accent ¯ ne s'étire pas avec la police ; trait tracé sur toute la largeur */
+  document.querySelectorAll("math mover").forEach(function (m) {
+    if (m.children.length !== 2 || !/^[\u00AF\u203E\u0305\u0304]$/.test(m.lastElementChild.textContent.trim())) { return; }
+    const r = document.createElementNS("http://www.w3.org/1998/Math/MathML", "mrow");
+    r.setAttribute("class", "barre");
+    r.setAttribute("style", "border-top: 0.055em solid currentColor; padding-top: 0.09em; margin: 0 0.05em;");
+    r.appendChild(m.firstElementChild); m.replaceWith(r);
+    /* au dénominateur : écart avec le trait de fraction */
+    const f = r.closest("mfrac");
+    if (f && f.lastElementChild.contains(r)) { r.style.marginTop = "0.16em"; }
+  });
+  /* f italique en début de formule : son crochet déborde à gauche et mange l'espace qui précède */
+  document.querySelectorAll("math").forEach(function (m) {
+    const t = m.textContent.trim();
+    if (m.getAttribute("display") !== "block" && (t.charAt(0) === "f" || t.indexOf("\u{1D453}") === 0)) { m.style.marginInlineStart = "0.14em"; }
+  });
+  document.querySelectorAll("svg text, svg tspan").forEach(function (t) {
+    if (t.children.length === 0 && t.textContent.indexOf(V) >= 0) {
+      t.innerHTML = t.textContent.split(V).join('<tspan class="v-pointu">v</tspan>');
+    }
+  });
+})();
+</script>
+
+
+
+
+<style>
+#livre-barre { position: fixed; left: 18px; bottom: 18px; z-index: 1001; display: flex; gap: 6px; }
+#livre-barre > * { width: 42px; height: 44px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 10px; background: #1e293b; color: #fff; font: 600 20px/1 "Source Sans 3", system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+#livre-barre > :hover { background: #334155; }
+/* zone transparente autour des boutons « corrigé » et « PDF » : elle ne doit pas prendre les clics de la page */
+#fab-container { pointer-events: none; }
+#fab-container .fab-btn { pointer-events: auto; }
+#livre-pied { box-sizing: border-box; width: min(210mm, 100%); margin: 0 auto; display: flex; justify-content: space-between; gap: 12px; font: 600 15px/1.3 "Source Sans 3", system-ui, sans-serif; }
+#livre-pied a { max-width: 48%; padding: 10px 16px; border-radius: 10px; background: #fff; color: #2f557f; text-decoration: none; box-shadow: 0 1px 5px rgba(0,0,0,.18); }
+#livre-pied a:hover { background: #f0f4fa; }
+#livre-pied .suivant { margin-left: auto; text-align: right; }
+#livre-pied small { display: block; font-weight: 400; color: #64748b; }
+#livre-menu { width: min(350px, 88vw); height: 100%; max-height: none; margin: 0; padding: 14px 16px 80px; box-sizing: border-box; border: 0; overflow-y: auto; background: #fff; color: #111827; font: 15px/1.35 "Source Sans 3", system-ui, sans-serif; box-shadow: 4px 0 24px rgba(0,0,0,.25); }
+#livre-menu::backdrop { background: rgba(15,23,42,.4); }
+#livre-menu a { display: block; padding: 5px 8px; border-radius: 6px; color: #2f557f; text-decoration: none; }
+#livre-menu a:hover { background: #f0f4fa; }
+#livre-menu a[aria-current] { background: #dfe8f3; font-weight: 700; }
+#livre-menu summary { padding: 6px 0; font-weight: 700; cursor: pointer; }
+#livre-menu details { border-top: 1px solid #e5e7eb; }
+#livre-menu details > a { margin-left: 14px; }
+#livre-menu .fermer { float: right; border: 0; background: none; font-size: 24px; line-height: 1; cursor: pointer; }
+@media screen and (max-width: 840px) { #livre-barre { left: 8px; bottom: 10px; gap: 4px; } #livre-barre > * { width: 34px; height: 42px; } #livre-barre > .chapitre { display: none; } #livre-pied { padding: 0 8px; } }
+@media print { #livre-barre, #livre-menu, #livre-pied { display: none !important; } }
+</style><nav id="livre-pied" aria-label="Pages voisines"><a class="precedent" href="../1EDSeb_08_Produit-scalaire/1EDSeb_Produit-scalaire_Prerequis-et-plan.html"><small>Produit scalaire</small>‹ Prérequis et plan</a><a class="suivant" href="../1EDSeb_08_Produit-scalaire/1EDSeb_Produit-scalaire.html"><small>Produit scalaire</small>Cours ›</a></nav><dialog id="livre-menu" aria-label="Menu du livre"><form method="dialog"><button class="fermer" aria-label="Fermer">×</button></form><a href="../1EDSeb_00_Sommaire/index.html">Sommaire</a><details><summary>Second degré : forme factorisée</summary><a href="../1EDSeb_01_Second-degre-forme-factorisee/1EDSeb_2ndegre-ff_Prerequis-et-plan.html">Prérequis et plan</a><a href="../1EDSeb_01_Second-degre-forme-factorisee/1EDSeb_2ndegre-ff_Activite-preparatoire1_Drapeau-danois.html">Activité 1</a><a href="../1EDSeb_01_Second-degre-forme-factorisee/1EDSeb_2ndegre-ff_Activite-preparatoire2_Benefice.html">Activité 2</a><a href="../1EDSeb_01_Second-degre-forme-factorisee/1EDSeb_2ndegre-ff.html">Cours</a><a href="../1EDSeb_01_Second-degre-forme-factorisee/1EDSeb_2ndegre-ff_Synthese.html">Synthèse</a><a href="../1EDSeb_01_Second-degre-forme-factorisee/1EDSeb_2ndegre-ff_Exos.html">Exercices</a></details><details><summary>Trigonométrie</summary><a href="../1EDSeb_02_Trigonometrie/1EDSeb_Trigo_Prerequis-et-plan.html">Prérequis et plan</a><a href="../1EDSeb_02_Trigonometrie/1EDSeb_Trigo.html">Cours</a><a href="../1EDSeb_02_Trigonometrie/1EDSeb_Trigo_Synthese.html">Synthèse</a><a href="../1EDSeb_02_Trigonometrie/1EDSeb_Trigo_Exos.html">Exercices</a></details><details><summary>Second degré : forme canonique</summary><a href="../1EDSeb_03_Second-degre-forme-canonique/1EDSeb_2ndegre-fc_Prerequis-et-plan.html">Prérequis et plan</a><a href="../1EDSeb_03_Second-degre-forme-canonique/1EDSeb_2ndegre-fc.html">Cours</a><a href="../1EDSeb_03_Second-degre-forme-canonique/1EDSeb_2ndegre-fc_Synthese.html">Synthèse</a><a href="../1EDSeb_03_Second-degre-forme-canonique/1EDSeb_2ndegre-fc_Exos.html">Exercices</a></details><details><summary>Suites numériques</summary><a href="../1EDSeb_04_Suites/1EDSeb_Suites_Prerequis-et-plan.html">Prérequis et plan</a><a href="../1EDSeb_04_Suites/1EDSeb_Suites_Activite-preparatoire.html">Activité</a><a href="../1EDSeb_04_Suites/1EDSeb_Suites.html">Cours</a><a href="../1EDSeb_04_Suites/1EDSeb_Suites_Synthese.html">Synthèse</a><a href="../1EDSeb_04_Suites/1EDSeb_Suites_Exos.html">Exercices</a></details><details><summary>Nombres et fonctions dérivées</summary><a href="../1EDSeb_05_Nombres-et-Fonctions-derivees/1EDSeb_Nombres-et-Fonctions-derivees_Prerequis-et-plan.html">Prérequis et plan</a><a href="../1EDSeb_05_Nombres-et-Fonctions-derivees/1EDSeb_Nombres-et-Fonctions-derivees_Activite-preparatoire.html">Activité</a><a href="../1EDSeb_05_Nombres-et-Fonctions-derivees/1EDSeb_Nombres-et-Fonctions-derivees.html">Cours</a><a href="../1EDSeb_05_Nombres-et-Fonctions-derivees/1EDSeb_Nombres-et-Fonctions-derivees_Synthese.html">Synthèse</a><a href="../1EDSeb_05_Nombres-et-Fonctions-derivees/1EDSeb_Nombres-et-Fonctions-derivees_Exos.html">Exercices</a></details><details><summary>Probabilités conditionnelles</summary><a href="../1EDSeb_06_Probabilites-conditionnelles/1EDSeb_Probas-conditionnelles_Prerequis-et-plan.html">Prérequis et plan</a><a href="../1EDSeb_06_Probabilites-conditionnelles/1EDSeb_Probas-conditionnelles_Activite-preparatoire.html">Activité</a><a href="../1EDSeb_06_Probabilites-conditionnelles/1EDSeb_Probas-conditionnelles.html">Cours</a><a href="../1EDSeb_06_Probabilites-conditionnelles/1EDSeb_Probas-conditionnelles_Synthese.html">Synthèse</a><a href="../1EDSeb_06_Probabilites-conditionnelles/1EDSeb_Probas-conditionnelles_Exos.html">Exercices</a></details><details><summary>Étude de fonction</summary><a href="../1EDSeb_07_Etude-de-fonction/1EDSeb_Etude-de-fonction_Prerequis-et-plan.html">Prérequis et plan</a><a href="../1EDSeb_07_Etude-de-fonction/1EDSeb_Etude-de-fonction.html">Cours</a><a href="../1EDSeb_07_Etude-de-fonction/1EDSeb_Etude-de-fonction_Synthese.html">Synthèse</a><a href="../1EDSeb_07_Etude-de-fonction/1EDSeb_Etude-de-fonction_Exos.html">Exercices</a><a href="../1EDSeb_07_Etude-de-fonction/1EDSeb_Etude-de-fonction_TP_Newton.html">TP : méthode de Newton</a></details><details open><summary>Produit scalaire</summary><a href="../1EDSeb_08_Produit-scalaire/1EDSeb_Produit-scalaire_Prerequis-et-plan.html">Prérequis et plan</a><a href="../1EDSeb_08_Produit-scalaire/1EDSeb_Produit-scalaire_Activite-preparatoire.html" aria-current="page">Activité</a><a href="../1EDSeb_08_Produit-scalaire/1EDSeb_Produit-scalaire.html">Cours</a><a href="../1EDSeb_08_Produit-scalaire/1EDSeb_Produit-scalaire_Synthese.html">Synthèse</a><a href="../1EDSeb_08_Produit-scalaire/1EDSeb_Produit-scalaire_Exos.html">Exercices</a></details><details><summary>Suites arithmétiques et géométriques</summary><a href="../1EDSeb_09_Suites-arithmetiques-geometriques/1EDSeb_Suites-AG_Prerequis-et-plan.html">Prérequis et plan</a><a href="../1EDSeb_09_Suites-arithmetiques-geometriques/1EDSeb_Suites-AG_Activite-preparatoire.html">Activité</a><a href="../1EDSeb_09_Suites-arithmetiques-geometriques/1EDSeb_Suites-AG.html">Cours</a><a href="../1EDSeb_09_Suites-arithmetiques-geometriques/1EDSeb_Suites-AG_Synthese.html">Synthèse</a><a href="../1EDSeb_09_Suites-arithmetiques-geometriques/1EDSeb_Suites-AG_Exos.html">Exercices</a></details><details><summary>Fonction exponentielle</summary><a href="../1EDSeb_10_Exponentielle/1EDSeb_Exponentielle_Prerequis-et-plan.html">Prérequis et plan</a><a href="../1EDSeb_10_Exponentielle/1EDSeb_Exponentielle_Activite-preparatoire.html">Activité</a><a href="../1EDSeb_10_Exponentielle/1EDSeb_Exponentielle.html">Cours</a><a href="../1EDSeb_10_Exponentielle/1EDSeb_Exponentielle_Synthese.html">Synthèse</a><a href="../1EDSeb_10_Exponentielle/1EDSeb_Exponentielle_Exos.html">Exercices</a></details><details><summary>Équations de droites et de cercles</summary><a href="../1EDSeb_11_Equations-droites-cercles/1EDSeb_Droites-cercles_Prerequis-et-plan.html">Prérequis et plan</a><a href="../1EDSeb_11_Equations-droites-cercles/1EDSeb_Droites-cercles_Activite-preparatoire.html">Activité</a><a href="../1EDSeb_11_Equations-droites-cercles/1EDSeb_Droites-cercles.html">Cours</a><a href="../1EDSeb_11_Equations-droites-cercles/1EDSeb_Droites-cercles_Synthese.html">Synthèse</a><a href="../1EDSeb_11_Equations-droites-cercles/1EDSeb_Droites-cercles_Exos.html">Exercices</a></details><details><summary>Variables aléatoires</summary><a href="../1EDSeb_12_Variables-aleatoires/1EDSeb_Variables-aleatoires_Prerequis-et-plan.html">Prérequis et plan</a><a href="../1EDSeb_12_Variables-aleatoires/1EDSeb_Variables-aleatoires_Activite-preparatoire.html">Activité</a><a href="../1EDSeb_12_Variables-aleatoires/1EDSeb_Variables-aleatoires.html">Cours</a><a href="../1EDSeb_12_Variables-aleatoires/1EDSeb_Variables-aleatoires_Synthese.html">Synthèse</a><a href="../1EDSeb_12_Variables-aleatoires/1EDSeb_Variables-aleatoires_Exos.html">Exercices</a></details></dialog><nav id="livre-barre" aria-label="Navigation du livre"><button type="button" title="Menu" aria-label="Menu">☰</button><a class="chapitre" href="../1EDSeb_08_Produit-scalaire/1EDSeb_Produit-scalaire_Prerequis-et-plan.html" title="Produit scalaire : Prérequis et plan" aria-label="Produit scalaire : Prérequis et plan">«</a><a class="prec" href="../1EDSeb_08_Produit-scalaire/1EDSeb_Produit-scalaire_Prerequis-et-plan.html" title="Produit scalaire : Prérequis et plan" aria-label="Produit scalaire : Prérequis et plan">‹</a><a class="suiv" href="../1EDSeb_08_Produit-scalaire/1EDSeb_Produit-scalaire.html" title="Produit scalaire : Cours" aria-label="Produit scalaire : Cours">›</a><a class="chapitre" href="../1EDSeb_09_Suites-arithmetiques-geometriques/1EDSeb_Suites-AG_Prerequis-et-plan.html" title="Suites arithmétiques et géométriques : Prérequis et plan" aria-label="Suites arithmétiques et géométriques : Prérequis et plan">»</a></nav><script>(function () {
+  var menu = document.getElementById("livre-menu"), barre = document.getElementById("livre-barre");
+  var feuilles = document.querySelector(".viewer-wrapper");
+  if (feuilles) { feuilles.appendChild(document.getElementById("livre-pied")); }   /* juste sous la dernière feuille */
+  barre.querySelector("button").onclick = function () {
+    menu.showModal();
+    var ici = menu.querySelector("[aria-current]");
+    if (ici) { ici.scrollIntoView({ block: "center" }); ici.focus(); }
+  };
+  menu.onclick = function (e) { if (e.target === menu) { menu.close(); } };
+  /* corrigé affiché : il le reste sur la page suivante */
+  function corrige() {
+    var page = document.querySelector(".page");
+    return document.getElementById("btn-toggle-corrige") && !(page && page.dataset.depart === "corrige")
+      ? document.body.classList.contains("show-corrige") : /[?&]corrige/.test(location.search);
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href");
+    if (!h || /^([a-z]+:|#|\/)/i.test(h)) { return; }
+    var m = /^([^?#]+\.html)(\?corrige)?(#.*)?$/.exec(h);
+    if (m) { a.setAttribute("href", m[1] + (corrige() ? "?corrige" : "") + (m[3] || "")); }
+  }, true);
+  /* flèches du clavier, sauf dans une figure à manipuler, un champ, le menu ou en pleine page */
+  document.addEventListener("keydown", function (e) {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || menu.open || document.querySelector(".pleine-page")) { return; }
+    var actif = document.activeElement;
+    if (actif && actif !== document.body && !actif.closest("#livre-barre, #livre-pied, #fab-container")) { return; }
+    var a = barre.querySelector(e.key === "ArrowRight" ? ".suiv" : e.key === "ArrowLeft" ? ".prec" : ".aucun");
+    if (a) { a.click(); }
+  });
+})();</script></body></html>
